@@ -2,6 +2,38 @@
 
 This directory contains the reproducible, repository-safe parts of the audit behind [`RANKING.md`](../RANKING.md). Generated builds, copied `node_modules` trees, temporary web servers, browser profiles, and timestamped Playwright artifacts are intentionally excluded.
 
+## Gemini 4 Neon medium, Junie — November 29, 2026
+
+The [independent GPT-6.1 Sol xhigh audit](gemini-4-neon-medium-review.md)
+scores `gemini-4-neon-medium-junie` **8.25**: correctness8.5 / own tests7.0 /
+code8.5 / simplicity9.0 / UX8.5. Three minors: missing PC bonus, Down-entry
+burst through pause/resume, and clipped phone supporting panels. Low's mini
+classifier and lower-descent reset findings are fixed; ordinary Down entry
+also passes. Build and all13 unchanged delivered smoke tests pass.
+
+The [evidence](gemini-4-neon-medium-evidence.json) records verified own native
+model/effort/session,15 unchanged file hashes (statistics excluded), fresh
+workflows, Node and desktop/390×844 served Chromium engines, real host keys/R,
+six inspected baseline/controlled/overlay screenshots and cleanup. Coverage
+includes28 states/48 kick lists/576 rotations,100 live bags, hold/ghost/drop,
+lock clocks/reset renewal, gravity/levels, normal/mini/full/B2B/combo/PC,
+HD-SPIN-1, hidden/partial/blocked top-out, restart and pause. All108 earlier
+ranking entries remain unchanged.
+
+```sh
+python3 .audit/run-gemini-4-neon-medium-audit.py --offline --engine-only
+```
+
+[Runner](run-gemini-4-neon-medium-audit.py),
+[engine](gemini-4-neon-medium-audit.mjs),
+[browser](gemini-4-neon-medium-browser.cjs). This audit used host-required
+shared preview with `--preview --review --record`; default full mode offers
+installed Playwright and downloads nothing. Temporary source remains
+unchanged except the restored server port literal; only emitted accessors,
+RNG and frame scheduling are instrumented. Free port49158, owned tab,
+server groups and all random copies were cleaned up. Passing reproduces
+known defects as well as conforming behavior.
+
 ## Gemini 4 Neon low, Junie — November 29, 2026
 
 The [independent GPT-6.1 Sol xhigh audit](gemini-4-neon-low-review.md) scores

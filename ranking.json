@@ -3752,6 +3752,35 @@
         }
       ],
       "summary": "Playable canonical Tetris; mini/PC scoring, soft-entry burst, lower-row reset allowance and phone support clipping"
+    },
+    {
+      "run_id": "gemini-4-neon-medium-junie",
+      "audited": "2026-11-29",
+      "scores": {
+        "correctness": 8.5,
+        "tests": 7.0,
+        "code": 8.5,
+        "simplicity": 9.0,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "Perfect-clear bonuses are absent",
+          "detail": "PC1\u20134 leave an empty board but award100/300/500/800 rather than900/1500/2300/2800. Tetris/no-clear/Tetris-PC totals2000 rather than5200; normal/mini/full/B2B/combo paths otherwise pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Down pressed during pause spends old gravity time on resume",
+          "detail": "O0(3,0),800ms normal callbacks,P,hold Down,Esc,1ms: actual y16/score16 instead ofy0/score0 before a fresh50ms interval. Paused softDropStep cannot clear the saved gravity timer. Both Chromium controllers reproduce it; ordinary Down entry passes."
+        },
+        {
+          "severity": "minor",
+          "title": "Supporting panels are clipped on phones",
+          "detail": "At390\u00d7844 document width534px; left/right panels x\u2212159.5/364.5 and hold/next canvases x\u2212129.5/394.5. The300\u00d7600 board fits at x37.5,y141, but hold/stats/controls and next contents are outside the viewport."
+        }
+      ],
+      "summary": "Playable canonical Tetris with correct mini spins and lower-row resets; missing PC bonuses, pause-to-soft burst and clipped phone supporting panels"
     }
   ]
 }

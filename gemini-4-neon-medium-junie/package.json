@@ -1,0 +1,14 @@
+{
+  "name": "tetris-js",
+  "version": "1.0.0",
+  "description": "Browser-based Guideline Tetris implemented in dependency-free TypeScript",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node server.mjs",
+    "test": "npm run build && node dist/tests/smoke.test.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}
