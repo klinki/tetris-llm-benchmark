@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TetrisJS</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="side-panel left-panel">
+        <div class="card">
+          <h2 class="panel-title">HOLD</h2>
+          <canvas id="hold-canvas" aria-label="Hold piece"></canvas>
+        </div>
+
+        <div class="card stats-card">
+          <div class="stat">
+            <span class="stat-label">SCORE</span>
+            <span id="score-value" class="stat-value">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">LEVEL</span>
+            <span id="level-value" class="stat-value">1</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">LINES</span>
+            <span id="lines-value" class="stat-value">0</span>
+          </div>
+        </div>
+
+        <div id="callout" class="callout" aria-live="polite"></div>
+      </section>
+
+      <section class="board-section">
+        <header class="game-header">
+          <h1 class="game-title">TETRIS</h1>
+        </header>
+        <div class="board-frame">
+          <canvas id="board-canvas" aria-label="Tetris playfield"></canvas>
+          <div id="board-overlay" class="board-overlay" hidden>
+            <div class="overlay-card">
+              <h2 id="overlay-title">GAME OVER</h2>
+              <p id="overlay-subtitle">Press R to Restart</p>
+              <button id="overlay-button" type="button">Restart (R)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="side-panel right-panel">
+        <div class="card">
+          <h2 class="panel-title">NEXT</h2>
+          <canvas id="next-canvas" aria-label="Next pieces"></canvas>
+        </div>
+
+        <div class="card controls-card">
+          <h2 class="panel-title">CONTROLS</h2>
+          <dl class="controls-list">
+            <div class="control-row">
+              <dt>← / →</dt>
+              <dd>Move</dd>
+            </div>
+            <div class="control-row">
+              <dt>↑ / X</dt>
+              <dd>Rotate CW</dd>
+            </div>
+            <div class="control-row">
+              <dt>Z / LCtrl</dt>
+              <dd>Rotate CCW</dd>
+            </div>
+            <div class="control-row">
+              <dt>↓</dt>
+              <dd>Soft drop</dd>
+            </div>
+            <div class="control-row">
+              <dt>Space</dt>
+              <dd>Hard drop</dd>
+            </div>
+            <div class="control-row">
+              <dt>C</dt>
+              <dd>Hold</dd>
+            </div>
+            <div class="control-row">
+              <dt>P / Esc</dt>
+              <dd>Pause</dd>
+            </div>
+            <div class="control-row">
+              <dt>R</dt>
+              <dd>Restart</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./dist/main.js"></script>
+  </body>
+</html>

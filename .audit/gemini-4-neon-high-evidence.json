@@ -1,0 +1,3084 @@
+{
+  "runs": {
+    "high": {
+      "run_id": "gemini-4-neon-high-junie",
+      "audited": "2026-11-29",
+      "hashes": {
+        "README.md": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "index.html": "e474a1dbfbe8e8b3ea7284135d4f05ed57a4ef1e1fcb220393157e2cc9579100",
+        "package-lock.json": "17e523d628b1d9498bba749acf2c9de3fadb1febe8489ad9201bd93e4290fb2f",
+        "package.json": "bacf4bb7b4f5ce56a976769dde0f58dee2bc711e4ecebd143a2a9abacfcdd4f8",
+        "server.mjs": "4d5e404ab95caf3accb37c6a9d38f8b14c5040d1d48175c78aa0fcb94ec52a89",
+        "src/game.ts": "468e16c83bdd985310b607280eee0531c2ba151f473d41105ab7b1e0fd4fbf5e",
+        "src/input.ts": "498fc6c2ed382fbe68ea953aaf44086de3a7eb1764cb28c67cfd2fca1266a626",
+        "src/main.ts": "eb88e51362e14fdef3e34af0dcb54bc00e2c7d84d6a4e619f750866d05e0f470",
+        "src/randomizer.ts": "9f4f14a7ea58dd7318feefbbcf5d71b36ee7d5ea2c5f2f3e10c40187877cb6a2",
+        "src/renderer.ts": "183070edc948b28a382a0234c1bd0dcff6935db25567daa7a768ba31209f01ed",
+        "src/rules.ts": "440265b6df6d50b1a15bfdbbcddf7190305a058bbfd4af79e0c30ebf9d6c77fc",
+        "src/tetrominoes.ts": "cbdd921901fc16abc0678a41e0299b68d29a74af692a9e6a0aa733aa5a95e1b1",
+        "src/types.ts": "ce8675f4f0246ee81f46faa152947ed982b9340e9449478d6ca5b8eac35a9980",
+        "styles.css": "162ff606da32a969c14a92f88f6116843b7dd89d4251cda9e2f6f68586ee7f6c",
+        "test/game.test.mjs": "d35f3c786ed47f50d5c1fc452c100eedd0b66ee4384e9958d1257e1e03239a11",
+        "tsconfig.json": "7123e214306dd5ac5b7a3e540a23e6bdc546f26d268e1b8db8e867dfd589af24"
+      },
+      "workflow": {
+        "install": "\nadded 2 packages, and audited 3 packages in 334ms\n\nfound 0 vulnerabilities\n",
+        "build": "\n> tetrisjs@1.0.0 build\n> tsc\n\n",
+        "unchanged_npm_test": "\n> tetrisjs@1.0.0 test\n> npm run build && node --test test/game.test.mjs\n\n\n> tetrisjs@1.0.0 build\n> tsc\n\n▶ Tetromino visuals\n  ✔ assigns a distinct color to each of the 7 tetromino shapes (0.572083ms)\n✔ Tetromino visuals (1.153375ms)\n▶ 7-bag Randomizer\n  ✔ deals complete permutations of all 7 pieces per bag (0.97825ms)\n  ✔ peek matches upcoming pieces from next() (0.065792ms)\n✔ 7-bag Randomizer (1.111916ms)\n▶ Movement, Ghost, Drop, and Hold\n  ✔ respects left and right wall boundaries (0.28075ms)\n  ✔ computes ghost piece landing row and awards drop points (0.278ms)\n  ✔ enforces hold once per drop and resets rotation on swap (0.139375ms)\n✔ Movement, Ghost, Drop, and Hold (0.796958ms)\n▶ Super Rotation System (SRS) Wall Kicks\n  ✔ kicks an I piece away from the left and right walls (0.10425ms)\n  ✔ kicks a T piece away from the right wall (0.053333ms)\n  ✔ keeps the O piece stationary on rotation (0.092ms)\n✔ Super Rotation System (SRS) Wall Kicks (0.392083ms)\n▶ Gravity and Lock Delay\n  ✔ follows the Guideline gravity curve and drops pieces on tick() (0.141041ms)\n  ✔ delays locking for 500ms, resets on moves, and caps resets at 15 (0.117875ms)\n✔ Gravity and Lock Delay (0.298625ms)\n▶ Guideline Scoring, Combos, Back-to-Back, T-Spin, and Leveling\n  ✔ scores Single, Tetris, Back-to-Back Tetris, Combo, and levels up every 10 lines (0.21275ms)\n  ✔ detects and scores a T-Spin Double (0.203375ms)\n  ✔ awards Perfect Clear bonus when the board becomes completely empty (0.0815ms)\n✔ Guideline Scoring, Combos, Back-to-Back, T-Spin, and Leveling (0.546ms)\n▶ Top-Out and Reset\n  ✔ triggers game over on a blocked spawn and restarts cleanly on reset() (0.152625ms)\n  ✔ triggers game over on Lock Out when a piece locks completely above the visible playfield (0.040792ms)\n✔ Top-Out and Reset (0.240292ms)\nℹ tests 16\nℹ suites 7\nℹ pass 16\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 153.427166\n"
+      },
+      "engine": {
+        "srs": {
+          "states": [],
+          "kickLists": [],
+          "outcomes": [],
+          "attempts": 576
+        },
+        "bags": 100,
+        "hold": "pass",
+        "holdClocks": "pass",
+        "drops": [
+          {
+            "k": "I",
+            "ghost": 14,
+            "points": 25
+          },
+          {
+            "k": "J",
+            "ghost": 14,
+            "points": 25
+          },
+          {
+            "k": "L",
+            "ghost": 14,
+            "points": 25
+          },
+          {
+            "k": "O",
+            "ghost": 14,
+            "points": 25
+          },
+          {
+            "k": "S",
+            "ghost": 14,
+            "points": 25
+          },
+          {
+            "k": "T",
+            "ghost": 14,
+            "points": 25
+          },
+          {
+            "k": "Z",
+            "ghost": 14,
+            "points": 25
+          }
+        ],
+        "clocks": {
+          "boundary": "pass",
+          "reset": "pass",
+          "after15": {
+            "cells": 0,
+            "resets": 15
+          },
+          "after15plus499": 0,
+          "after16plus1": 4,
+          "failedWall": 4,
+          "ledges": [
+            {
+              "exhausted": false,
+              "start": 0,
+              "land": 6000,
+              "lock": 6500,
+              "expectedLock": 6500
+            },
+            {
+              "exhausted": true,
+              "start": 490,
+              "land": 6000,
+              "lock": 6500,
+              "expectedLock": 6500
+            }
+          ],
+          "newLowest": {
+            "resets": 0,
+            "cells": 2,
+            "expectedCells": 2
+          },
+          "contact": [
+            {
+              "dt": 10,
+              "actual": 1500,
+              "expected": 1500
+            },
+            {
+              "dt": 100,
+              "actual": 1500,
+              "expected": 1500
+            },
+            {
+              "dt": 16.666666666666668,
+              "actual": 1516.6666666666679,
+              "expected": 1500
+            },
+            {
+              "dt": 6.944444444444445,
+              "actual": 1499.9999999999945,
+              "expected": 1500
+            }
+          ],
+          "retained": {
+            "landing": {
+              "lock": 490,
+              "resets": 15,
+              "cells": 1
+            },
+            "after9Cells": 1,
+            "after10Cells": 5
+          }
+        },
+        "softEntry": {
+          "before": {
+            "kind": "O",
+            "r": 0,
+            "x": 3,
+            "y": 0
+          },
+          "after": {
+            "kind": "O",
+            "r": 0,
+            "x": 3,
+            "y": 16
+          },
+          "score": 16,
+          "diagnosticOnly": true,
+          "expectedRowsOnFreshSoftInterval": 0,
+          "expectedPointsOnFreshSoftInterval": 0
+        },
+        "softEntryLedge": {
+          "before": {
+            "pose": {
+              "kind": "O",
+              "r": 0,
+              "x": 0,
+              "y": 12
+            },
+            "fall": 0,
+            "lock": 400
+          },
+          "after": {
+            "kind": "O",
+            "r": 0,
+            "x": 2,
+            "y": 12
+          },
+          "score": 0,
+          "expectedY": 12,
+          "expectedScore": 0
+        },
+        "gravityRemainder": [
+          {
+            "hz": 60,
+            "y": 3,
+            "fall": 6.000000000000032
+          },
+          {
+            "hz": 144,
+            "y": 3,
+            "fall": 5.999999999998648
+          }
+        ],
+        "gravity": [
+          {
+            "level": 1,
+            "actual": 1000,
+            "effectiveLevel": 1,
+            "expected": 1000
+          },
+          {
+            "level": 2,
+            "actual": 793,
+            "effectiveLevel": 2,
+            "expected": 793
+          },
+          {
+            "level": 3,
+            "actual": 617.8,
+            "effectiveLevel": 3,
+            "expected": 617.796
+          },
+          {
+            "level": 4,
+            "actual": 472.8,
+            "effectiveLevel": 4,
+            "expected": 472.72913900000003
+          },
+          {
+            "level": 5,
+            "actual": 355.2,
+            "effectiveLevel": 5,
+            "expected": 355.19692825600004
+          },
+          {
+            "level": 6,
+            "actual": 262.1,
+            "effectiveLevel": 6,
+            "expected": 262.003549978125
+          },
+          {
+            "level": 7,
+            "actual": 189.7,
+            "effectiveLevel": 7,
+            "expected": 189.67724533271814
+          },
+          {
+            "level": 8,
+            "actual": 134.8,
+            "effectiveLevel": 8,
+            "expected": 134.7347308155587
+          },
+          {
+            "level": 9,
+            "actual": 93.9,
+            "effectiveLevel": 9,
+            "expected": 93.88224890421264
+          },
+          {
+            "level": 10,
+            "actual": 64.2,
+            "effectiveLevel": 10,
+            "expected": 64.15158495985582
+          },
+          {
+            "level": 11,
+            "actual": 43,
+            "effectiveLevel": 11,
+            "expected": 42.976258297035564
+          },
+          {
+            "level": 12,
+            "actual": 28.3,
+            "effectiveLevel": 12,
+            "expected": 28.21767780121165
+          },
+          {
+            "level": 13,
+            "actual": 18.2,
+            "effectiveLevel": 13,
+            "expected": 18.153328543517738
+          },
+          {
+            "level": 14,
+            "actual": 11.5,
+            "effectiveLevel": 14,
+            "expected": 11.43934234680738
+          },
+          {
+            "level": 15,
+            "actual": 7.1,
+            "effectiveLevel": 15,
+            "expected": 7.058616220934218
+          },
+          {
+            "level": 16,
+            "actual": 4.3,
+            "effectiveLevel": 16,
+            "expected": 4.263556954438949
+          },
+          {
+            "level": 17,
+            "actual": 2.6,
+            "effectiveLevel": 17,
+            "expected": 2.5200839695077955
+          },
+          {
+            "level": 18,
+            "actual": 1.5,
+            "effectiveLevel": 18,
+            "expected": 1.4571387328407777
+          },
+          {
+            "level": 19,
+            "actual": 0.9,
+            "effectiveLevel": 19,
+            "expected": 0.8239068955658087
+          },
+          {
+            "level": 20,
+            "actual": 0.5,
+            "effectiveLevel": 20,
+            "expected": 0.45539771210842706
+          }
+        ],
+        "scoring": {
+          "clears": [
+            100,
+            300,
+            500,
+            800
+          ],
+          "pc": [
+            900,
+            1500,
+            2300,
+            2800
+          ],
+          "combo": {
+            "deltas": [
+              100,
+              150
+            ],
+            "total": 250
+          },
+          "b2b": {
+            "deltas": [
+              800,
+              0,
+              1200
+            ],
+            "total": 2000
+          },
+          "break": {
+            "deltas": [
+              800,
+              150,
+              900
+            ],
+            "total": 1850
+          },
+          "pcB2b": {
+            "deltas": [
+              800,
+              0,
+              4400
+            ],
+            "total": 5200
+          },
+          "crossing": {
+            "score": 900,
+            "level": 2,
+            "lines": 10
+          },
+          "comboLevel2": 300
+        },
+        "spins": {
+          "hard-mini-zero": 100,
+          "hard-mini-single": 200,
+          "hard-full-zero": 400,
+          "hard-full-single": 800,
+          "timed-mini-zero": 100,
+          "timed-mini-single": 200,
+          "timed-full-zero": 400,
+          "timed-full-single": 800,
+          "facings": [
+            {
+              "r": 0,
+              "full": false,
+              "score": 100
+            },
+            {
+              "r": 0,
+              "full": true,
+              "score": 400
+            },
+            {
+              "r": 1,
+              "full": false,
+              "score": 100
+            },
+            {
+              "r": 1,
+              "full": true,
+              "score": 400
+            },
+            {
+              "r": 2,
+              "full": false,
+              "score": 100
+            },
+            {
+              "r": 2,
+              "full": true,
+              "score": 400
+            },
+            {
+              "r": 3,
+              "full": false,
+              "score": 100
+            },
+            {
+              "r": 3,
+              "full": true,
+              "score": 400
+            }
+          ],
+          "hardTravel": 28,
+          "softTravel": 14,
+          "failedActions": 400,
+          "noRotation": 0,
+          "fourthKick": {
+            "pose": {
+              "kind": "T",
+              "r": 0,
+              "x": 3,
+              "y": 15
+            },
+            "credit": {
+              "rotated": true,
+              "kick": 3
+            },
+            "score": 100
+          },
+          "fifthKick": {
+            "pose": {
+              "kind": "T",
+              "r": 2,
+              "x": 4,
+              "y": 15
+            },
+            "credit": {
+              "rotated": true,
+              "kick": 4
+            },
+            "score": 400
+          },
+          "double": {
+            "score": 1200,
+            "lines": 2
+          },
+          "twoCorners": 0,
+          "b2b": [
+            800,
+            1250
+          ]
+        },
+        "pause": "pass",
+        "restartActual": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "hidden": [
+          {
+            "partial": false,
+            "over": true,
+            "cells": 5
+          },
+          {
+            "partial": true,
+            "over": false,
+            "cells": 5
+          }
+        ],
+        "terminal": "pass",
+        "compaction": "pass",
+        "restart": [
+          12,
+          12,
+          11
+        ]
+      },
+      "browser": {
+        "browser": "156.0.8078.4",
+        "transport": "installed Playwright",
+        "views": {
+          "desktop": {
+            "engine": {
+              "srs": {
+                "states": [],
+                "kickLists": [],
+                "outcomes": [],
+                "attempts": 576
+              },
+              "bags": 100,
+              "hold": "pass",
+              "holdClocks": "pass",
+              "drops": [
+                {
+                  "k": "I",
+                  "ghost": 14,
+                  "points": 25
+                },
+                {
+                  "k": "J",
+                  "ghost": 14,
+                  "points": 25
+                },
+                {
+                  "k": "L",
+                  "ghost": 14,
+                  "points": 25
+                },
+                {
+                  "k": "O",
+                  "ghost": 14,
+                  "points": 25
+                },
+                {
+                  "k": "S",
+                  "ghost": 14,
+                  "points": 25
+                },
+                {
+                  "k": "T",
+                  "ghost": 14,
+                  "points": 25
+                },
+                {
+                  "k": "Z",
+                  "ghost": 14,
+                  "points": 25
+                }
+              ],
+              "clocks": {
+                "boundary": "pass",
+                "reset": "pass",
+                "after15": {
+                  "cells": 0,
+                  "resets": 15
+                },
+                "after15plus499": 0,
+                "after16plus1": 4,
+                "failedWall": 4,
+                "ledges": [
+                  {
+                    "exhausted": false,
+                    "start": 0,
+                    "land": 6000,
+                    "lock": 6500,
+                    "expectedLock": 6500
+                  },
+                  {
+                    "exhausted": true,
+                    "start": 490,
+                    "land": 6000,
+                    "lock": 6500,
+                    "expectedLock": 6500
+                  }
+                ],
+                "newLowest": {
+                  "resets": 0,
+                  "cells": 2,
+                  "expectedCells": 2
+                },
+                "contact": [
+                  {
+                    "dt": 10,
+                    "actual": 1500,
+                    "expected": 1500
+                  },
+                  {
+                    "dt": 100,
+                    "actual": 1500,
+                    "expected": 1500
+                  },
+                  {
+                    "dt": 16.666666666666668,
+                    "actual": 1516.6666666666679,
+                    "expected": 1500
+                  },
+                  {
+                    "dt": 6.944444444444445,
+                    "actual": 1499.9999999999945,
+                    "expected": 1500
+                  }
+                ],
+                "retained": {
+                  "landing": {
+                    "lock": 490,
+                    "resets": 15,
+                    "cells": 1
+                  },
+                  "after9Cells": 1,
+                  "after10Cells": 5
+                }
+              },
+              "softEntry": {
+                "before": {
+                  "kind": "O",
+                  "r": 0,
+                  "x": 3,
+                  "y": 0
+                },
+                "after": {
+                  "kind": "O",
+                  "r": 0,
+                  "x": 3,
+                  "y": 16
+                },
+                "score": 16,
+                "diagnosticOnly": true,
+                "expectedRowsOnFreshSoftInterval": 0,
+                "expectedPointsOnFreshSoftInterval": 0
+              },
+              "softEntryLedge": {
+                "before": {
+                  "pose": {
+                    "kind": "O",
+                    "r": 0,
+                    "x": 0,
+                    "y": 12
+                  },
+                  "fall": 0,
+                  "lock": 400
+                },
+                "after": {
+                  "kind": "O",
+                  "r": 0,
+                  "x": 2,
+                  "y": 12
+                },
+                "score": 0,
+                "expectedY": 12,
+                "expectedScore": 0
+              },
+              "gravityRemainder": [
+                {
+                  "hz": 60,
+                  "y": 3,
+                  "fall": 6.000000000000032
+                },
+                {
+                  "hz": 144,
+                  "y": 3,
+                  "fall": 5.999999999998648
+                }
+              ],
+              "gravity": [
+                {
+                  "level": 1,
+                  "actual": 1000,
+                  "effectiveLevel": 1,
+                  "expected": 1000
+                },
+                {
+                  "level": 2,
+                  "actual": 793,
+                  "effectiveLevel": 2,
+                  "expected": 793
+                },
+                {
+                  "level": 3,
+                  "actual": 617.8,
+                  "effectiveLevel": 3,
+                  "expected": 617.796
+                },
+                {
+                  "level": 4,
+                  "actual": 472.8,
+                  "effectiveLevel": 4,
+                  "expected": 472.72913900000003
+                },
+                {
+                  "level": 5,
+                  "actual": 355.2,
+                  "effectiveLevel": 5,
+                  "expected": 355.19692825600004
+                },
+                {
+                  "level": 6,
+                  "actual": 262.1,
+                  "effectiveLevel": 6,
+                  "expected": 262.003549978125
+                },
+                {
+                  "level": 7,
+                  "actual": 189.7,
+                  "effectiveLevel": 7,
+                  "expected": 189.67724533271814
+                },
+                {
+                  "level": 8,
+                  "actual": 134.8,
+                  "effectiveLevel": 8,
+                  "expected": 134.7347308155587
+                },
+                {
+                  "level": 9,
+                  "actual": 93.9,
+                  "effectiveLevel": 9,
+                  "expected": 93.88224890421264
+                },
+                {
+                  "level": 10,
+                  "actual": 64.2,
+                  "effectiveLevel": 10,
+                  "expected": 64.15158495985582
+                },
+                {
+                  "level": 11,
+                  "actual": 43,
+                  "effectiveLevel": 11,
+                  "expected": 42.976258297035564
+                },
+                {
+                  "level": 12,
+                  "actual": 28.3,
+                  "effectiveLevel": 12,
+                  "expected": 28.21767780121165
+                },
+                {
+                  "level": 13,
+                  "actual": 18.2,
+                  "effectiveLevel": 13,
+                  "expected": 18.153328543517738
+                },
+                {
+                  "level": 14,
+                  "actual": 11.5,
+                  "effectiveLevel": 14,
+                  "expected": 11.43934234680738
+                },
+                {
+                  "level": 15,
+                  "actual": 7.1,
+                  "effectiveLevel": 15,
+                  "expected": 7.058616220934218
+                },
+                {
+                  "level": 16,
+                  "actual": 4.3,
+                  "effectiveLevel": 16,
+                  "expected": 4.263556954438949
+                },
+                {
+                  "level": 17,
+                  "actual": 2.6,
+                  "effectiveLevel": 17,
+                  "expected": 2.5200839695077955
+                },
+                {
+                  "level": 18,
+                  "actual": 1.5,
+                  "effectiveLevel": 18,
+                  "expected": 1.4571387328407777
+                },
+                {
+                  "level": 19,
+                  "actual": 0.9,
+                  "effectiveLevel": 19,
+                  "expected": 0.8239068955658087
+                },
+                {
+                  "level": 20,
+                  "actual": 0.5,
+                  "effectiveLevel": 20,
+                  "expected": 0.45539771210842706
+                }
+              ],
+              "scoring": {
+                "clears": [
+                  100,
+                  300,
+                  500,
+                  800
+                ],
+                "pc": [
+                  900,
+                  1500,
+                  2300,
+                  2800
+                ],
+                "combo": {
+                  "deltas": [
+                    100,
+                    150
+                  ],
+                  "total": 250
+                },
+                "b2b": {
+                  "deltas": [
+                    800,
+                    0,
+                    1200
+                  ],
+                  "total": 2000
+                },
+                "break": {
+                  "deltas": [
+                    800,
+                    150,
+                    900
+                  ],
+                  "total": 1850
+                },
+                "pcB2b": {
+                  "deltas": [
+                    800,
+                    0,
+                    4400
+                  ],
+                  "total": 5200
+                },
+                "crossing": {
+                  "score": 900,
+                  "level": 2,
+                  "lines": 10
+                },
+                "comboLevel2": 300
+              },
+              "spins": {
+                "hard-mini-zero": 100,
+                "hard-mini-single": 200,
+                "hard-full-zero": 400,
+                "hard-full-single": 800,
+                "timed-mini-zero": 100,
+                "timed-mini-single": 200,
+                "timed-full-zero": 400,
+                "timed-full-single": 800,
+                "facings": [
+                  {
+                    "r": 0,
+                    "full": false,
+                    "score": 100
+                  },
+                  {
+                    "r": 0,
+                    "full": true,
+                    "score": 400
+                  },
+                  {
+                    "r": 1,
+                    "full": false,
+                    "score": 100
+                  },
+                  {
+                    "r": 1,
+                    "full": true,
+                    "score": 400
+                  },
+                  {
+                    "r": 2,
+                    "full": false,
+                    "score": 100
+                  },
+                  {
+                    "r": 2,
+                    "full": true,
+                    "score": 400
+                  },
+                  {
+                    "r": 3,
+                    "full": false,
+                    "score": 100
+                  },
+                  {
+                    "r": 3,
+                    "full": true,
+                    "score": 400
+                  }
+                ],
+                "hardTravel": 28,
+                "softTravel": 14,
+                "failedActions": 400,
+                "noRotation": 0,
+                "fourthKick": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 15
+                  },
+                  "credit": {
+                    "rotated": true,
+                    "kick": 3
+                  },
+                  "score": 100
+                },
+                "fifthKick": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 2,
+                    "x": 4,
+                    "y": 15
+                  },
+                  "credit": {
+                    "rotated": true,
+                    "kick": 4
+                  },
+                  "score": 400
+                },
+                "double": {
+                  "score": 1200,
+                  "lines": 2
+                },
+                "twoCorners": 0,
+                "b2b": [
+                  800,
+                  1250
+                ]
+              },
+              "pause": "pass",
+              "restartActual": [
+                "pass",
+                "pass",
+                "pass"
+              ],
+              "hidden": [
+                {
+                  "partial": false,
+                  "over": true,
+                  "cells": 5
+                },
+                {
+                  "partial": true,
+                  "over": false,
+                  "cells": 5
+                }
+              ],
+              "terminal": "pass",
+              "compaction": "pass",
+              "restart": [
+                12,
+                12,
+                11
+              ]
+            },
+            "keys": [
+              {
+                "code": "ArrowLeft",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 2,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "code": "ArrowRight",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 2,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "code": "ArrowUp",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 1,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "code": "KeyX",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 1,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 2,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "code": "KeyZ",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 2,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 1,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "code": "ControlLeft",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 1,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "code": "ArrowDown",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 1,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "code": "Space",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 1,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "S",
+                    "r": 0,
+                    "x": 3,
+                    "y": -1
+                  },
+                  "count": 4,
+                  "score": 27,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "code": "KeyC",
+                "before": {
+                  "pose": {
+                    "kind": "S",
+                    "r": 0,
+                    "x": 3,
+                    "y": -1
+                  },
+                  "count": 4,
+                  "score": 27,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "L",
+                    "r": 0,
+                    "x": 3,
+                    "y": -1
+                  },
+                  "count": 4,
+                  "score": 27,
+                  "held": "S",
+                  "used": true,
+                  "over": false
+                }
+              }
+            ],
+            "spins": {
+              "travel": {
+                "distance": 14,
+                "actual": 28,
+                "expected": 28
+              },
+              "mini": {
+                "distance": 0,
+                "actual": 100,
+                "expected": 100
+              },
+              "full": {
+                "distance": 0,
+                "actual": 400,
+                "expected": 400
+              }
+            },
+            "cap": "pass",
+            "newLowest": {
+              "land": 6000,
+              "resets": 0,
+              "state": {
+                "pose": {
+                  "kind": "O",
+                  "r": 0,
+                  "x": 2,
+                  "y": 18
+                },
+                "count": 2,
+                "score": 0,
+                "held": null,
+                "used": false,
+                "over": false
+              },
+              "expectedCells": 2
+            },
+            "softEntry": {
+              "before": {
+                "pose": {
+                  "kind": "O",
+                  "r": 0,
+                  "x": 3,
+                  "y": 0
+                },
+                "count": 0,
+                "score": 0,
+                "held": null,
+                "used": false,
+                "over": false
+              },
+              "immediate": {
+                "pose": {
+                  "kind": "O",
+                  "r": 0,
+                  "x": 3,
+                  "y": 1
+                },
+                "count": 0,
+                "score": 1,
+                "held": null,
+                "used": false,
+                "over": false
+              },
+              "after": {
+                "pose": {
+                  "kind": "O",
+                  "r": 0,
+                  "x": 3,
+                  "y": 1
+                },
+                "count": 0,
+                "score": 1,
+                "held": null,
+                "used": false,
+                "over": false
+              },
+              "expectedRows": 1,
+              "expectedScore": 1
+            },
+            "hidden": [
+              {
+                "partial": false,
+                "over": true
+              },
+              {
+                "partial": true,
+                "over": false
+              }
+            ],
+            "publicHidden": {
+              "pose": {
+                "kind": "T",
+                "r": 0,
+                "x": 0,
+                "y": -2
+              },
+              "allHidden": true,
+              "nextSpawnOpen": true,
+              "over": true
+            },
+            "pauseSoftEntry": {
+              "paused": {
+                "pose": {
+                  "kind": "O",
+                  "r": 0,
+                  "x": 3,
+                  "y": 0
+                },
+                "count": 0,
+                "score": 0,
+                "held": null,
+                "used": false,
+                "over": false
+              },
+              "after": {
+                "pose": {
+                  "kind": "O",
+                  "r": 0,
+                  "x": 3,
+                  "y": 0
+                },
+                "count": 0,
+                "score": 0,
+                "held": null,
+                "used": false,
+                "over": false
+              },
+              "expectedY": 0,
+              "expectedScore": 0
+            },
+            "pause": "P/Esc, frozen actions/clocks and paused Down entry pass",
+            "refresh": [
+              {
+                "hz": 60,
+                "state": {
+                  "pose": {
+                    "kind": "O",
+                    "r": 0,
+                    "x": 3,
+                    "y": 2
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "hz": 144,
+                "state": {
+                  "pose": {
+                    "kind": "O",
+                    "r": 0,
+                    "x": 3,
+                    "y": 2
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              }
+            ],
+            "gameover": {
+              "drops": 11,
+              "state": {
+                "pose": null,
+                "count": 44,
+                "score": 198,
+                "held": null,
+                "used": false,
+                "over": true
+              },
+              "display": "flex"
+            },
+            "restart": "pass",
+            "layout": {
+              "viewport": [
+                1280,
+                800
+              ],
+              "scrollWidth": 1280,
+              "scrollHeight": 800,
+              "board": {
+                "x": 490,
+                "y": 90,
+                "width": 300,
+                "height": 660
+              },
+              "frame": {
+                "x": 483,
+                "y": 83,
+                "width": 314,
+                "height": 674
+              },
+              "hold": {
+                "x": 329,
+                "y": 117,
+                "width": 112,
+                "height": 76
+              },
+              "next": {
+                "x": 839,
+                "y": 117,
+                "width": 112,
+                "height": 330
+              },
+              "left": {
+                "x": 307,
+                "y": 43,
+                "width": 156,
+                "height": 408
+              },
+              "right": {
+                "x": 817,
+                "y": 43,
+                "width": 156,
+                "height": 645
+              },
+              "overlay": "none",
+              "controls": "← / →\nMove\n↑ / X\nRotate CW\nZ / LCtrl\nRotate CCW\n↓\nSoft drop\nSpace\nHard drop\nC\nHold\nP / Esc\nPause\nR\nRestart"
+            },
+            "eventMethod": "DOM key events and unchanged delivered frame/controller",
+            "hostKeys": [
+              {
+                "key": "ArrowLeft",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 2,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "key": "ArrowRight",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 2,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "key": "ArrowUp",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 1,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "key": "x",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 1,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 2,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "key": "z",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 2,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 1,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "key": "ControlLeft",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 1,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "key": "ArrowDown",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 1,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "key": "Space",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 1,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "S",
+                    "r": 0,
+                    "x": 3,
+                    "y": -1
+                  },
+                  "count": 4,
+                  "score": 27,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "key": "c",
+                "before": {
+                  "pose": {
+                    "kind": "S",
+                    "r": 0,
+                    "x": 3,
+                    "y": -1
+                  },
+                  "count": 4,
+                  "score": 27,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "L",
+                    "r": 0,
+                    "x": 3,
+                    "y": -1
+                  },
+                  "count": 4,
+                  "score": 27,
+                  "held": "S",
+                  "used": true,
+                  "over": false
+                }
+              }
+            ],
+            "pauseButton": {
+              "text": "Resume (P)",
+              "paused": false
+            },
+            "hostRestart": {
+              "state": {
+                "pose": {
+                  "kind": "Z",
+                  "r": 0,
+                  "x": 3,
+                  "y": -1
+                },
+                "count": 0,
+                "score": 0,
+                "held": null,
+                "used": false,
+                "over": false
+              },
+              "overlayHidden": true
+            },
+            "errors": [],
+            "consoleErrors": [],
+            "failedAssets": []
+          },
+          "mobile": {
+            "engine": {
+              "srs": {
+                "states": [],
+                "kickLists": [],
+                "outcomes": [],
+                "attempts": 576
+              },
+              "bags": 100,
+              "hold": "pass",
+              "holdClocks": "pass",
+              "drops": [
+                {
+                  "k": "I",
+                  "ghost": 14,
+                  "points": 25
+                },
+                {
+                  "k": "J",
+                  "ghost": 14,
+                  "points": 25
+                },
+                {
+                  "k": "L",
+                  "ghost": 14,
+                  "points": 25
+                },
+                {
+                  "k": "O",
+                  "ghost": 14,
+                  "points": 25
+                },
+                {
+                  "k": "S",
+                  "ghost": 14,
+                  "points": 25
+                },
+                {
+                  "k": "T",
+                  "ghost": 14,
+                  "points": 25
+                },
+                {
+                  "k": "Z",
+                  "ghost": 14,
+                  "points": 25
+                }
+              ],
+              "clocks": {
+                "boundary": "pass",
+                "reset": "pass",
+                "after15": {
+                  "cells": 0,
+                  "resets": 15
+                },
+                "after15plus499": 0,
+                "after16plus1": 4,
+                "failedWall": 4,
+                "ledges": [
+                  {
+                    "exhausted": false,
+                    "start": 0,
+                    "land": 6000,
+                    "lock": 6500,
+                    "expectedLock": 6500
+                  },
+                  {
+                    "exhausted": true,
+                    "start": 490,
+                    "land": 6000,
+                    "lock": 6500,
+                    "expectedLock": 6500
+                  }
+                ],
+                "newLowest": {
+                  "resets": 0,
+                  "cells": 2,
+                  "expectedCells": 2
+                },
+                "contact": [
+                  {
+                    "dt": 10,
+                    "actual": 1500,
+                    "expected": 1500
+                  },
+                  {
+                    "dt": 100,
+                    "actual": 1500,
+                    "expected": 1500
+                  },
+                  {
+                    "dt": 16.666666666666668,
+                    "actual": 1516.6666666666679,
+                    "expected": 1500
+                  },
+                  {
+                    "dt": 6.944444444444445,
+                    "actual": 1499.9999999999945,
+                    "expected": 1500
+                  }
+                ],
+                "retained": {
+                  "landing": {
+                    "lock": 490,
+                    "resets": 15,
+                    "cells": 1
+                  },
+                  "after9Cells": 1,
+                  "after10Cells": 5
+                }
+              },
+              "softEntry": {
+                "before": {
+                  "kind": "O",
+                  "r": 0,
+                  "x": 3,
+                  "y": 0
+                },
+                "after": {
+                  "kind": "O",
+                  "r": 0,
+                  "x": 3,
+                  "y": 16
+                },
+                "score": 16,
+                "diagnosticOnly": true,
+                "expectedRowsOnFreshSoftInterval": 0,
+                "expectedPointsOnFreshSoftInterval": 0
+              },
+              "softEntryLedge": {
+                "before": {
+                  "pose": {
+                    "kind": "O",
+                    "r": 0,
+                    "x": 0,
+                    "y": 12
+                  },
+                  "fall": 0,
+                  "lock": 400
+                },
+                "after": {
+                  "kind": "O",
+                  "r": 0,
+                  "x": 2,
+                  "y": 12
+                },
+                "score": 0,
+                "expectedY": 12,
+                "expectedScore": 0
+              },
+              "gravityRemainder": [
+                {
+                  "hz": 60,
+                  "y": 3,
+                  "fall": 6.000000000000032
+                },
+                {
+                  "hz": 144,
+                  "y": 3,
+                  "fall": 5.999999999998648
+                }
+              ],
+              "gravity": [
+                {
+                  "level": 1,
+                  "actual": 1000,
+                  "effectiveLevel": 1,
+                  "expected": 1000
+                },
+                {
+                  "level": 2,
+                  "actual": 793,
+                  "effectiveLevel": 2,
+                  "expected": 793
+                },
+                {
+                  "level": 3,
+                  "actual": 617.8,
+                  "effectiveLevel": 3,
+                  "expected": 617.796
+                },
+                {
+                  "level": 4,
+                  "actual": 472.8,
+                  "effectiveLevel": 4,
+                  "expected": 472.72913900000003
+                },
+                {
+                  "level": 5,
+                  "actual": 355.2,
+                  "effectiveLevel": 5,
+                  "expected": 355.19692825600004
+                },
+                {
+                  "level": 6,
+                  "actual": 262.1,
+                  "effectiveLevel": 6,
+                  "expected": 262.003549978125
+                },
+                {
+                  "level": 7,
+                  "actual": 189.7,
+                  "effectiveLevel": 7,
+                  "expected": 189.67724533271814
+                },
+                {
+                  "level": 8,
+                  "actual": 134.8,
+                  "effectiveLevel": 8,
+                  "expected": 134.7347308155587
+                },
+                {
+                  "level": 9,
+                  "actual": 93.9,
+                  "effectiveLevel": 9,
+                  "expected": 93.88224890421264
+                },
+                {
+                  "level": 10,
+                  "actual": 64.2,
+                  "effectiveLevel": 10,
+                  "expected": 64.15158495985582
+                },
+                {
+                  "level": 11,
+                  "actual": 43,
+                  "effectiveLevel": 11,
+                  "expected": 42.976258297035564
+                },
+                {
+                  "level": 12,
+                  "actual": 28.3,
+                  "effectiveLevel": 12,
+                  "expected": 28.21767780121165
+                },
+                {
+                  "level": 13,
+                  "actual": 18.2,
+                  "effectiveLevel": 13,
+                  "expected": 18.153328543517738
+                },
+                {
+                  "level": 14,
+                  "actual": 11.5,
+                  "effectiveLevel": 14,
+                  "expected": 11.43934234680738
+                },
+                {
+                  "level": 15,
+                  "actual": 7.1,
+                  "effectiveLevel": 15,
+                  "expected": 7.058616220934218
+                },
+                {
+                  "level": 16,
+                  "actual": 4.3,
+                  "effectiveLevel": 16,
+                  "expected": 4.263556954438949
+                },
+                {
+                  "level": 17,
+                  "actual": 2.6,
+                  "effectiveLevel": 17,
+                  "expected": 2.5200839695077955
+                },
+                {
+                  "level": 18,
+                  "actual": 1.5,
+                  "effectiveLevel": 18,
+                  "expected": 1.4571387328407777
+                },
+                {
+                  "level": 19,
+                  "actual": 0.9,
+                  "effectiveLevel": 19,
+                  "expected": 0.8239068955658087
+                },
+                {
+                  "level": 20,
+                  "actual": 0.5,
+                  "effectiveLevel": 20,
+                  "expected": 0.45539771210842706
+                }
+              ],
+              "scoring": {
+                "clears": [
+                  100,
+                  300,
+                  500,
+                  800
+                ],
+                "pc": [
+                  900,
+                  1500,
+                  2300,
+                  2800
+                ],
+                "combo": {
+                  "deltas": [
+                    100,
+                    150
+                  ],
+                  "total": 250
+                },
+                "b2b": {
+                  "deltas": [
+                    800,
+                    0,
+                    1200
+                  ],
+                  "total": 2000
+                },
+                "break": {
+                  "deltas": [
+                    800,
+                    150,
+                    900
+                  ],
+                  "total": 1850
+                },
+                "pcB2b": {
+                  "deltas": [
+                    800,
+                    0,
+                    4400
+                  ],
+                  "total": 5200
+                },
+                "crossing": {
+                  "score": 900,
+                  "level": 2,
+                  "lines": 10
+                },
+                "comboLevel2": 300
+              },
+              "spins": {
+                "hard-mini-zero": 100,
+                "hard-mini-single": 200,
+                "hard-full-zero": 400,
+                "hard-full-single": 800,
+                "timed-mini-zero": 100,
+                "timed-mini-single": 200,
+                "timed-full-zero": 400,
+                "timed-full-single": 800,
+                "facings": [
+                  {
+                    "r": 0,
+                    "full": false,
+                    "score": 100
+                  },
+                  {
+                    "r": 0,
+                    "full": true,
+                    "score": 400
+                  },
+                  {
+                    "r": 1,
+                    "full": false,
+                    "score": 100
+                  },
+                  {
+                    "r": 1,
+                    "full": true,
+                    "score": 400
+                  },
+                  {
+                    "r": 2,
+                    "full": false,
+                    "score": 100
+                  },
+                  {
+                    "r": 2,
+                    "full": true,
+                    "score": 400
+                  },
+                  {
+                    "r": 3,
+                    "full": false,
+                    "score": 100
+                  },
+                  {
+                    "r": 3,
+                    "full": true,
+                    "score": 400
+                  }
+                ],
+                "hardTravel": 28,
+                "softTravel": 14,
+                "failedActions": 400,
+                "noRotation": 0,
+                "fourthKick": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 15
+                  },
+                  "credit": {
+                    "rotated": true,
+                    "kick": 3
+                  },
+                  "score": 100
+                },
+                "fifthKick": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 2,
+                    "x": 4,
+                    "y": 15
+                  },
+                  "credit": {
+                    "rotated": true,
+                    "kick": 4
+                  },
+                  "score": 400
+                },
+                "double": {
+                  "score": 1200,
+                  "lines": 2
+                },
+                "twoCorners": 0,
+                "b2b": [
+                  800,
+                  1250
+                ]
+              },
+              "pause": "pass",
+              "restartActual": [
+                "pass",
+                "pass",
+                "pass"
+              ],
+              "hidden": [
+                {
+                  "partial": false,
+                  "over": true,
+                  "cells": 5
+                },
+                {
+                  "partial": true,
+                  "over": false,
+                  "cells": 5
+                }
+              ],
+              "terminal": "pass",
+              "compaction": "pass",
+              "restart": [
+                12,
+                12,
+                11
+              ]
+            },
+            "keys": [
+              {
+                "code": "ArrowLeft",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 2,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "code": "ArrowRight",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 2,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "code": "ArrowUp",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 1,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "code": "KeyX",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 1,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 2,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "code": "KeyZ",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 2,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 1,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "code": "ControlLeft",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 1,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "code": "ArrowDown",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 1,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "code": "Space",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 1,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "S",
+                    "r": 0,
+                    "x": 3,
+                    "y": -1
+                  },
+                  "count": 4,
+                  "score": 27,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "code": "KeyC",
+                "before": {
+                  "pose": {
+                    "kind": "S",
+                    "r": 0,
+                    "x": 3,
+                    "y": -1
+                  },
+                  "count": 4,
+                  "score": 27,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "L",
+                    "r": 0,
+                    "x": 3,
+                    "y": -1
+                  },
+                  "count": 4,
+                  "score": 27,
+                  "held": "S",
+                  "used": true,
+                  "over": false
+                }
+              }
+            ],
+            "spins": {
+              "travel": {
+                "distance": 14,
+                "actual": 28,
+                "expected": 28
+              },
+              "mini": {
+                "distance": 0,
+                "actual": 100,
+                "expected": 100
+              },
+              "full": {
+                "distance": 0,
+                "actual": 400,
+                "expected": 400
+              }
+            },
+            "cap": "pass",
+            "newLowest": {
+              "land": 6000,
+              "resets": 0,
+              "state": {
+                "pose": {
+                  "kind": "O",
+                  "r": 0,
+                  "x": 2,
+                  "y": 18
+                },
+                "count": 2,
+                "score": 0,
+                "held": null,
+                "used": false,
+                "over": false
+              },
+              "expectedCells": 2
+            },
+            "softEntry": {
+              "before": {
+                "pose": {
+                  "kind": "O",
+                  "r": 0,
+                  "x": 3,
+                  "y": 0
+                },
+                "count": 0,
+                "score": 0,
+                "held": null,
+                "used": false,
+                "over": false
+              },
+              "immediate": {
+                "pose": {
+                  "kind": "O",
+                  "r": 0,
+                  "x": 3,
+                  "y": 1
+                },
+                "count": 0,
+                "score": 1,
+                "held": null,
+                "used": false,
+                "over": false
+              },
+              "after": {
+                "pose": {
+                  "kind": "O",
+                  "r": 0,
+                  "x": 3,
+                  "y": 1
+                },
+                "count": 0,
+                "score": 1,
+                "held": null,
+                "used": false,
+                "over": false
+              },
+              "expectedRows": 1,
+              "expectedScore": 1
+            },
+            "hidden": [
+              {
+                "partial": false,
+                "over": true
+              },
+              {
+                "partial": true,
+                "over": false
+              }
+            ],
+            "publicHidden": {
+              "pose": {
+                "kind": "T",
+                "r": 0,
+                "x": 0,
+                "y": -2
+              },
+              "allHidden": true,
+              "nextSpawnOpen": true,
+              "over": true
+            },
+            "pauseSoftEntry": {
+              "paused": {
+                "pose": {
+                  "kind": "O",
+                  "r": 0,
+                  "x": 3,
+                  "y": 0
+                },
+                "count": 0,
+                "score": 0,
+                "held": null,
+                "used": false,
+                "over": false
+              },
+              "after": {
+                "pose": {
+                  "kind": "O",
+                  "r": 0,
+                  "x": 3,
+                  "y": 0
+                },
+                "count": 0,
+                "score": 0,
+                "held": null,
+                "used": false,
+                "over": false
+              },
+              "expectedY": 0,
+              "expectedScore": 0
+            },
+            "pause": "P/Esc, frozen actions/clocks and paused Down entry pass",
+            "refresh": [
+              {
+                "hz": 60,
+                "state": {
+                  "pose": {
+                    "kind": "O",
+                    "r": 0,
+                    "x": 3,
+                    "y": 2
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "hz": 144,
+                "state": {
+                  "pose": {
+                    "kind": "O",
+                    "r": 0,
+                    "x": 3,
+                    "y": 2
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              }
+            ],
+            "gameover": {
+              "drops": 11,
+              "state": {
+                "pose": null,
+                "count": 44,
+                "score": 198,
+                "held": null,
+                "used": false,
+                "over": true
+              },
+              "display": "flex"
+            },
+            "restart": "pass",
+            "layout": {
+              "viewport": [
+                390,
+                844
+              ],
+              "scrollWidth": 390,
+              "scrollHeight": 844,
+              "board": {
+                "x": 45,
+                "y": 112,
+                "width": 300,
+                "height": 660
+              },
+              "frame": {
+                "x": 38,
+                "y": 105,
+                "width": 314,
+                "height": 674
+              },
+              "hold": {
+                "x": -116,
+                "y": 139,
+                "width": 112,
+                "height": 76
+              },
+              "next": {
+                "x": 394,
+                "y": 139,
+                "width": 112,
+                "height": 330
+              },
+              "left": {
+                "x": -138,
+                "y": 65,
+                "width": 156,
+                "height": 408
+              },
+              "right": {
+                "x": 372,
+                "y": 65,
+                "width": 156,
+                "height": 645
+              },
+              "overlay": "none",
+              "controls": "← / →\nMove\n↑ / X\nRotate CW\nZ / LCtrl\nRotate CCW\n↓\nSoft drop\nSpace\nHard drop\nC\nHold\nP / Esc\nPause\nR\nRestart"
+            },
+            "eventMethod": "DOM key events and unchanged delivered frame/controller",
+            "hostKeys": [
+              {
+                "key": "ArrowLeft",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 2,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "key": "ArrowRight",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 2,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "key": "ArrowUp",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 1,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "key": "x",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 1,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 2,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "key": "z",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 2,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 1,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "key": "ControlLeft",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 1,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "key": "ArrowDown",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 4
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 1,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "key": "Space",
+                "before": {
+                  "pose": {
+                    "kind": "T",
+                    "r": 0,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 1,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "S",
+                    "r": 0,
+                    "x": 3,
+                    "y": -1
+                  },
+                  "count": 4,
+                  "score": 27,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                }
+              },
+              {
+                "key": "c",
+                "before": {
+                  "pose": {
+                    "kind": "S",
+                    "r": 0,
+                    "x": 3,
+                    "y": -1
+                  },
+                  "count": 4,
+                  "score": 27,
+                  "held": null,
+                  "used": false,
+                  "over": false
+                },
+                "after": {
+                  "pose": {
+                    "kind": "L",
+                    "r": 0,
+                    "x": 3,
+                    "y": -1
+                  },
+                  "count": 4,
+                  "score": 27,
+                  "held": "S",
+                  "used": true,
+                  "over": false
+                }
+              }
+            ],
+            "pauseButton": {
+              "text": "Resume (P)",
+              "paused": false
+            },
+            "hostRestart": {
+              "state": {
+                "pose": {
+                  "kind": "Z",
+                  "r": 0,
+                  "x": 3,
+                  "y": -1
+                },
+                "count": 0,
+                "score": 0,
+                "held": null,
+                "used": false,
+                "over": false
+              },
+              "overlayHidden": true
+            },
+            "errors": [],
+            "consoleErrors": [],
+            "failedAssets": []
+          }
+        },
+        "port": 47406
+      },
+      "screenshots": {
+        "desktop-baseline.png": "e6184a787ae8e8a5f23d98bc96c43fd53442d3256103548df33e7f165e43d3fc",
+        "desktop-gameover.png": "6d6822f0a3faea38c25e255b559ddb01216385db397aca87af486bb69d41090d",
+        "desktop-paused.png": "a733cefd0eae941432f50da693d368af56df7b56c345f92296680a5443108af3",
+        "desktop.png": "5d4f2c5a7d07d176dd9371d5da3c6e04e6722406a72084f03a9c9180d6d0ec48",
+        "mobile-baseline.png": "e4982dd5e27fda2ce810eef34e176bd9fc7f8956b4f98985bc8f37c6935b923e",
+        "mobile-gameover.png": "bab79e2f9a7998a5816756a807fa26d2a7aed70759b04b4e8fdc71db516d8f36",
+        "mobile-paused.png": "511b71db2f165a8724904f65f8e631f8804c591b01b592976913b85606e26be4",
+        "mobile.png": "982f939c3236f513d25acf7c2bebe3f20c1153b2c7b6a9d40980c6eff1229b28"
+      },
+      "environment": {
+        "node": "v26.0.0",
+        "npm": "11.17.0",
+        "python": "Python 3.14.5",
+        "playwright": "1.64.0",
+        "chromium": "156.0.8078.4"
+      },
+      "reviewer": {
+        "model": "gpt-6.1-sol",
+        "effort": "xhigh",
+        "native_session_id": "01a2293a-399f-7110-b5d2-024d1fc23b4c",
+        "native_rollout": "/Users/david/.codex/sessions/2026/11/29/rollout-2026-11-29T22-33-32-01a2293a-399f-7110-b5d2-024d1fc23b4c.jsonl",
+        "turn_id": "01a2293a-3c92-7eb3-84d8-82442469fd7d",
+        "source": "own native Codex turn_context",
+        "t3_thread_id": "thread:delegated-task:command%3Amcp%3A23c2ac01-e227-4c21-a9d2-a300c9b210bf%3Adelegate-task%3A47535ab6-c1c0-4ada-85cf-11d6ded3059b",
+        "thread_identity_source": "T3 thread-list metadata only; no transcript read"
+      },
+      "preservation": {
+        "delivered_hashes_unchanged": true,
+        "copied_hashes_unchanged": true,
+        "statistics_excluded": true,
+        "previous_ranking_entry_count": 109,
+        "previous_entries_sha256": "b2fdbef82eb3b9cf2e4738561ee56b87cda352f9feafe085517451fb19bf0091",
+        "benchmark-runs.json_sha256_at_review_end": "ec9fe596c374ba51c0df884ea87cc6db4fb2e516efd5b20341caa97775711540",
+        "pricing.json_sha256_at_review_end": "cf2cb48d7fad6685d5d2e73818a5c64c8f2e213765b0bd0b210e37730d8518e1",
+        "previous_ranking_entries_unchanged": true
+      },
+      "review": {
+        "artifact": ".audit/gemini-4-neon-high-review.md",
+        "audited": "2026-11-29",
+        "scores": {
+          "correctness": 9.5,
+          "tests": 8.0,
+          "code": 8.5,
+          "simplicity": 9.0,
+          "browser_ux": 8.5
+        },
+        "weighted": 8.85,
+        "findings": [
+          {
+            "severity": "minor",
+            "title": "Supporting panels remain clipped on phones",
+            "detail": "At 390×844, the 300×660 board fits at (45,112), but left/right 156px panels start x−138/x372. Hold canvas spans x−116..−4 and next x394..506, entirely outside the viewport; score/level/lines and most controls are clipped. The fixed three-column layout and overflow:hidden prevent access, even though document scrollWidth stays390. Initial and controlled screenshots agree; desktop fits."
+          }
+        ],
+        "calibration": {
+          "neon_low": {
+            "weighted": 7.75,
+            "minors": 5
+          },
+          "neon_medium": {
+            "weighted": 8.25,
+            "minors": 3
+          },
+          "prior_rule_timing_defects_retested": "All fixed in the delivered controller/engine; only phone panel clipping remains"
+        },
+        "independent": true,
+        "delegated_again": false
+      },
+      "thread_link": "[Sol xhigh audit: Gemini 4 Neon high (Junie)](t3-thread://v2/be26fbd3-1b19-4ec5-a479-19a35432c8a1/thread:delegated-task:command%3Amcp%3A23c2ac01-e227-4c21-a9d2-a300c9b210bf%3Adelegate-task%3A47535ab6-c1c0-4ada-85cf-11d6ded3059b)",
+      "screenshots_inspected": {
+        "method": "view_image of eight final PNGs before disposable-copy cleanup",
+        "views": {
+          "desktop": [
+            1280,
+            800
+          ],
+          "mobile": [
+            390,
+            844
+          ]
+        },
+        "states": [
+          "unmodified-baseline",
+          "held-O-active-T",
+          "paused",
+          "gameover"
+        ],
+        "count": 8,
+        "retained": false,
+        "visual_result": "Desktop fits and overlays are clear. Phone board and overlays fit; supporting panels are clipped. Baselines agree with controlled layout."
+      },
+      "cleanup": {
+        "final_port": 47406,
+        "all_owned_servers_stopped": true,
+        "all_owned_browsers_closed": true,
+        "temporary_copies_deleted": true,
+        "temporary_screenshots_deleted": true,
+        "server_port_patched": false,
+        "generation_rerun": false
+      },
+      "validation": {
+        "benchmark_render": "passed",
+        "benchmark_verify": "passed",
+        "verify_ranking": "passed: 678 local links, 110 score rows, deductions, ordering and tables in 8 documents",
+        "source_hashes": "16/16 unchanged",
+        "prior_ranking_entries": "109/109 unchanged",
+        "syntax": "Python AST and both Node --check passed",
+        "temporary_copy_scan": "no remaining high-audit temporary directories",
+        "diff_check": "passed"
+      }
+    }
+  },
+  "orchestrator_check": {
+    "reviewer_session_id": "01a2293a-399f-7110-b5d2-024d1fc23b4c",
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "source": "the reviewer's own native Codex turn_context",
+    "runs": [
+      "gemini-4-neon-high-junie"
+    ],
+    "codex_quota": {
+      "provider": "Codex",
+      "plan": "plus",
+      "source": "the `rate_limits` snapshots in the tested agent's native Codex session log (45 snapshots, 21:33:39Z to 21:44:13Z)",
+      "windows": [
+        {
+          "name": "5-hour",
+          "window_minutes": 300,
+          "used_percent_start": 26.0,
+          "used_percent_end": 39.0
+        },
+        {
+          "name": "Weekly",
+          "window_minutes": 10080,
+          "used_percent_start": 50.0,
+          "used_percent_end": 52.0
+        }
+      ],
+      "note": ""
+    }
+  },
+  "post_audit_changes": "The orchestrator added the check line to the review header after the audit (sha256 fields that recorded b7f00cd2e8c31c44fad218fa29a069b397352108d68c236c6e5b9124ac7ef3ce now give the updated file), and regenerated STATISTICS.md to add this review's quota."
+}

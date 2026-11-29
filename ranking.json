@@ -3781,6 +3781,25 @@
         }
       ],
       "summary": "Playable canonical Tetris with correct mini spins and lower-row resets; missing PC bonuses, pause-to-soft burst and clipped phone supporting panels"
+    },
+    {
+      "run_id": "gemini-4-neon-high-junie",
+      "audited": "2026-11-29",
+      "scores": {
+        "correctness": 9.5,
+        "tests": 8.0,
+        "code": 8.5,
+        "simplicity": 9.0,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "Supporting panels remain clipped on phones",
+          "detail": "At 390\u00d7844, the 300\u00d7660 board fits at (45,112), but left/right 156px panels start x\u2212138/x372. Hold canvas spans x\u2212116..\u22124 and next x394..506, entirely outside the viewport; score/level/lines and most controls are clipped. The fixed three-column layout and overflow:hidden prevent access, even though document scrollWidth stays390. Initial and controlled screenshots agree; desktop fits."
+        }
+      ],
+      "summary": "Canonical playable Tetris with mini/PC scoring and correct soft-entry/reset timing; phone support panels clipped"
     }
   ]
 }

@@ -5380,6 +5380,47 @@
         "balance_start": 16.34,
         "balance_end": 15.46
       }
+    },
+    {
+      "id": "gemini-4-neon-high-junie",
+      "label": "Gemini 4 Neon (high, Junie)",
+      "order": 1100,
+      "project_dir": "gemini-4-neon-high-junie",
+      "harness": "junie",
+      "harness_label": "Junie CLI",
+      "provider": "jetbrains-ai",
+      "provider_label": "JetBrains AI",
+      "model": "gemini-4-neon",
+      "session_id": "session-261129-222326-vcr9",
+      "expected_cwd": "/Users/david/tetris-bench/runs/b02901276045/tetris",
+      "expected_cwd_basename": "tetris",
+      "reasoning_variant": "high",
+      "web": "open",
+      "cutoff": {
+        "through_user_message": 1,
+        "exclude_inter_message_wait": true
+      },
+      "overhead": {
+        "kind": "junie_models"
+      },
+      "spec": {
+        "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "commit": "c6ab1c41abb634e0fa20f81a8c613c242e98ae15",
+        "modified": false
+      },
+      "junie_launch": {
+        "command": "junie --model gemini-4-neon --effort high --skip-update-check --output-format json --json-output-file <result> --task \"Read the README.md file and implement it\"",
+        "version": "26.11.3 (4171.7)",
+        "mode": "headless (non-interactive)",
+        "note": "Junie's default brave mode AUTO, which auto-approves commands its safety check considers safe; headless runs cannot ask for approval."
+      },
+      "credits": {
+        "provider": "JetBrains AI",
+        "plan": "JetBrains AI Pro",
+        "source": "the Junie CLI's /credits screen (License & quota) just before and just after the run",
+        "balance_start": 15.46,
+        "balance_end": 14.23
+      }
     }
   ]
 }
