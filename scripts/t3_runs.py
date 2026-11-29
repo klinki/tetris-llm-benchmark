@@ -440,8 +440,107 @@ def turn_statuses(t3_home: Path, record: dict[str, Any]) -> list[str]:
         )]
 
 
+def junie_home() -> Path:
+    return Path(os.environ.get("JUNIE_HOME", Path.home() / ".junie")).expanduser()
+
+
+def junie_sessions(home: Path, workspace: str) -> list[Path]:
+    """Junie CLI sessions started in a run's workspace (from each session's summary.json)."""
+    found = []
+    for summary in sorted((home / "sessions").glob("session-*/summary.json")):
+        try:
+            data = json.loads(summary.read_text())
+        except (OSError, json.JSONDecodeError):
+            continue
+        if os.path.normpath(data.get("projectDir", "")) == os.path.normpath(workspace):
+            found.append(summary.parent)
+    return found
+
+
+def junie_run_status(record: dict[str, Any]) -> tuple[str, str]:
+    """State of a run made with the Junie CLI, which T3 does not see: one session, one prompt."""
+    sessions = junie_sessions(junie_home(), record["workspace"])
+    if not sessions:
+        return "waiting", "no Junie session in the workspace yet"
+    if len(sessions) > 1:
+        return "failed", f"{len(sessions)} Junie sessions in the workspace; a benchmark run allows exactly one"
+    summary = json.loads((sessions[0] / "summary.json").read_text())
+    prompts = sum(
+        json.loads(line).get("kind") == "UserPromptEvent"
+        for line in (sessions[0] / "events.jsonl").read_text().splitlines() if line.strip()
+    )
+    if prompts > 1:
+        return "failed", f"{prompts} prompts; a benchmark run allows exactly one"
+    lifecycle = summary.get("lifecycle")
+    if lifecycle == "COMPLETED":
+        return "completed", f"Junie session {sessions[0].name}"
+    if lifecycle in ("FAILED", "CANCELED", "CANCELLED", "ERROR"):
+        return "failed", f"Junie session {sessions[0].name} ended as {lifecycle}"
+    return "running", f"Junie session {sessions[0].name} ({lifecycle})"
+
+
+JUNIE_TOOL_EVENTS = {
+    "TerminalBlockUpdatedEvent": "terminal",
+    "FileChangesBlockUpdatedEvent": "edit",
+    "ViewFilesBlockUpdatedEvent": "view",
+    "ToolBlockUpdatedEvent": "tool",
+}
+
+
+def junie_outside_access(
+    session: Path, workspace: str, markers: list[str] | None = None, t3_home: Path | None = None,
+) -> list[dict[str, str]]:
+    """Junie tool steps that left the workspace, read harness data, or looked up this benchmark.
+
+    Junie records terminal commands, viewed and changed file paths, and a one-line label for other
+    tools; it does not record command output, so a listing above the workspace is always reported."""
+    root = Path(os.path.normpath(workspace))
+    harness_data = [Path(os.path.normpath(junie_home())), Path(os.path.normpath(t3_home or Path.home() / ".t3"))]
+    findings: list[dict[str, str]] = []
+    seen: set[tuple[str, str]] = set()
+    for line in (session / "events.jsonl").read_text().splitlines():
+        if not line.strip():
+            continue
+        event = json.loads(line)
+        agent_event = (event.get("event") or {}).get("agentEvent") or {}
+        kind = agent_event.get("kind")
+        if kind not in JUNIE_TOOL_EVENTS:
+            continue
+        references: list[tuple[str, str]] = []
+        if agent_event.get("command"):
+            references += _references({"command": agent_event["command"]})
+        for item in agent_event.get("files", []) + agent_event.get("changes", []):
+            for key in ("absolutePath", "afterAbsolutePath", "beforeAbsolutePath", "relativePath", "afterRelativePath"):
+                if item.get(key):
+                    references.append(("path", item[key]))
+        if agent_event.get("text"):
+            references.append(("text", agent_event["text"]))
+        when = iso_from_ms(event.get("timestampMs"))
+        for ref_kind, text in references:
+            finding = finding_kind(ref_kind, text, root, harness_data[1], markers or [])
+            if ref_kind == "path" and not finding and _path_outside(text, root):
+                finding = "path"
+            resolved = _resolved(text, root) if ref_kind != "text" else None
+            if resolved and any(resolved == data or data in resolved.parents for data in harness_data):
+                finding = "harness-data"
+            if finding in ("path", "command") and _harmless_above(text, root) == "instructions":
+                continue
+            if finding and (finding, text) not in seen:
+                seen.add((finding, text))
+                findings.append({"time": when, "tool": f"junie {JUNIE_TOOL_EVENTS[kind]}", "kind": finding, "reference": text})
+    return findings
+
+
+def iso_from_ms(value: Any) -> str:
+    if not isinstance(value, (int, float)):
+        return ""
+    return dt.datetime.fromtimestamp(value / 1000, dt.timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
+
 def run_status(t3_home: Path, record: dict[str, Any]) -> tuple[str, str]:
     """Return (state, detail) where state is waiting, running, completed, or failed."""
+    if record.get("harness") == "junie":
+        return junie_run_status(record)
     with closing(connect(t3_home)) as connection:
         thread = thread_for(connection, record)
         if thread is None:

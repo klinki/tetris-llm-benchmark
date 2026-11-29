@@ -2,6 +2,34 @@
 
 This directory contains the reproducible, repository-safe parts of the audit behind [`RANKING.md`](../RANKING.md). Generated builds, copied `node_modules` trees, temporary web servers, browser profiles, and timestamped Playwright artifacts are intentionally excluded.
 
+## Gemini 4 Neon low, Junie — November 29, 2026
+
+The [independent GPT-6.1 Sol xhigh audit](gemini-4-neon-low-review.md) scores
+`gemini-4-neon-low-junie` **7.75**: correctness7.5 / own tests6.5 / code8.5 /
+simplicity9.0 / UX8.5. Five minors: mini-spin over-awards, missing PC bonuses,
+soft-entry burst, exhausted lower-row reset budget and clipped phone panels.
+The unchanged build and8 own smoke tests pass; both Chromium sizes play.
+
+The [evidence](gemini-4-neon-low-evidence.json) records verified own native
+model/effort/session,13 unchanged delivery hashes (statistics excluded),
+workflow, Node and both served Chromium engine results, actual host aliases/R,
+four inspected baseline/controlled shared screenshots and preservation.
+Coverage includes28 states/48 kick lists/576 rotation outcomes,100 live bags,
+hold/ghost/drop/clocks, gravity/levels, normal/full/mini/B2B/combo/PC,
+HD-SPIN-1, hidden/partial/blocked top-out and reset. All107 prior scores stay.
+
+```sh
+python3 .audit/run-gemini-4-neon-low-audit.py --offline --engine-only
+```
+
+[Runner](run-gemini-4-neon-low-audit.py), [engine](gemini-4-neon-low-audit.mjs),
+[browser](gemini-4-neon-low-browser.cjs). The host-required shared-preview path
+`--preview --review --record` was executed; optional default full mode uses
+installed standalone Playwright and is not claimed as executed. No downloads
+or rule repairs. Free port43865, random temporary copies, owned tab and server
+were cleaned. Passing reproduces defects as well as conforming behavior.
+No generation, statistics/script edits, commit, push, PR or archival.
+
 ## GPT-6 Astra max — November 29, 2026
 
 The [independent GPT-6.1 Sol xhigh audit](gpt6-astra-max-review.md) scores

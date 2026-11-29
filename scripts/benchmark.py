@@ -183,11 +183,25 @@ def load_manifest(root: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
             raise BenchmarkError(f"Run {run.get('id', '<unknown>')} missing {sorted(missing)}")
         if run["id"] in ids or run["order"] in orders:
             raise BenchmarkError("Run IDs and display orders must be unique")
-        if run["harness"] not in {"codex", "omp", "pi", *T3_HARNESSES}:
+        if run["harness"] not in {"codex", "omp", "pi", "junie", *T3_HARNESSES}:
             raise BenchmarkError(f"Unsupported harness for {run['id']}: {run['harness']}")
         through = run["cutoff"].get("through_user_message")
         if not isinstance(through, int) or through < 1:
             raise BenchmarkError(f"Invalid cutoff for {run['id']}")
+        if run["harness"] == "junie":
+            if not {"expected_cwd", "reasoning_variant"} <= set(run):
+                raise BenchmarkError(f"Missing exact cwd or reasoning variant for Junie run {run['id']}")
+            if run["overhead"].get("kind") != "junie_models":
+                raise BenchmarkError(f"Junie overhead must be junie_models for {run['id']}")
+            credits = run.get("credits")
+            if credits is not None and not (
+                isinstance(credits, dict)
+                and all(isinstance(credits.get(key), str) and credits[key] for key in ("provider", "plan", "source"))
+                and all(isinstance(credits.get(key), (int, float)) for key in ("balance_start", "balance_end"))
+            ):
+                raise BenchmarkError(
+                    f"credits for {run['id']} must give provider, plan, source, balance_start and balance_end"
+                )
         if run["harness"] in T3_HARNESSES:
             if not {"t3_thread_id", "expected_cwd", "reasoning_variant"} <= set(run):
                 raise BenchmarkError(f"Missing T3 thread, exact cwd, or reasoning variant for {run['id']}")
@@ -963,6 +977,195 @@ def collect_pi(run: dict[str, Any], pi_home: Path) -> RunResult:
     )
 
 
+def usage_from_junie(raw: dict[str, Any]) -> Usage:
+    required = {"model", "cost", "inputTokens", "cacheInputTokens", "cacheCreateTokens", "outputTokens"}
+    missing = required - set(raw)
+    if missing:
+        raise BenchmarkError(f"Unsupported Junie usage schema; missing {sorted(missing)}")
+    # inputTokens is uncached input: Junie's own cost equals inputTokens at the input price plus
+    # cacheInputTokens at the cache-read price plus outputTokens at the output price.
+    usage = Usage(
+        input=int(raw["inputTokens"]),
+        cache_read=int(raw["cacheInputTokens"]),
+        cache_write=int(raw["cacheCreateTokens"]),
+        output=int(raw["outputTokens"]),
+        cost=float(raw["cost"]),
+    )
+    usage.total = usage.input + usage.cache_read + usage.cache_write + usage.output
+    usage.validate("Junie usage")
+    return usage
+
+
+def junie_launch(session: Path, events: list[dict[str, Any]]) -> tuple[set[tuple[str, str]], list[str]]:
+    """Every (model, effort) the session's primary agent ran with, and its prompts.
+
+    Interactive sessions attach the launch model and effort to each UserPromptEvent. Headless
+    (--task) sessions record no prompt event; their state.json keeps the primary agent's request
+    configuration (model name and reasoning_effort) and the task description."""
+    prompts = [event for event in events if event.get("kind") == "UserPromptEvent"]
+    if prompts:
+        launches = set()
+        for event in prompts:
+            attachments = event.get("customAttachments", [])
+            model = next((item.get("modelId") for item in attachments if item.get("kind") == "ModelForLaunchAttachment"), None)
+            effort = next((item.get("effort") for item in attachments if item.get("kind") == "EffortForLaunchAttachment"), None)
+            launches.add((model, effort))
+        return launches, [event.get("prompt", "") for event in prompts]
+    text = (session / "state.json").read_text().replace('\\"', '"')
+    launches = set()
+    for match in re.finditer(r'"model_parameters":\{"model":\{"name":"([^"]+)"', text):
+        config = text[match.start():match.start() + 6000]
+        user = re.search(r'"user":"([^"]+)"', config)
+        effort = re.search(r'"reasoning_effort":"([^"]+)"', config)
+        if user and user.group(1) == "primary":
+            launches.add((match.group(1), effort.group(1) if effort else None))
+    issue = re.search(r'"issue":\{"name":"[^"]*","description":"((?:[^"\\]|\\.)*)"', text)
+    return launches, [issue.group(1)] if issue else []
+
+
+def collect_junie(run: dict[str, Any], junie_home: Path) -> RunResult:
+    """A Junie CLI session: tested usage is every call to the run's model; other models are harness overhead.
+
+    Junie calls a small router/classifier model (e.g. gpt-6-luna) alongside the selected model.
+    Each LlmResponseMetadataEvent carries that call's model, tokens and cost in JetBrains AI credits."""
+    session = junie_home / "sessions" / run["session_id"]
+    events_path = session / "events.jsonl"
+    if not events_path.exists():
+        raise BenchmarkError(f"Junie session {run['session_id']} not found under {junie_home / 'sessions'}")
+    events = read_jsonl(events_path)
+    summary = json.loads((session / "summary.json").read_text())
+    if summary.get("sessionId") != run["session_id"]:
+        raise BenchmarkError(f"Junie session identity mismatch for {run['id']}")
+    if os.path.normpath(summary.get("projectDir", "")) != os.path.normpath(run["expected_cwd"]):
+        raise BenchmarkError(f"Junie cwd mismatch for {run['id']}: {summary.get('projectDir')}")
+    if Path(summary["projectDir"]).name != run["expected_cwd_basename"]:
+        raise BenchmarkError(f"Junie cwd basename mismatch for {run['id']}")
+
+    launches, _ = junie_launch(session, events)
+    if launches != {(run["model"], run["reasoning_variant"])}:
+        raise BenchmarkError(
+            f"Junie's primary agent for {run['id']} ran {sorted(launches, key=str)}, "
+            f"not {run['model']} at {run['reasoning_variant']}"
+        )
+    starts = [event for event in events if event.get("kind") == "TaskStartedEvent"]
+    if not starts:
+        raise BenchmarkError(f"No Junie tasks for {run['id']}")
+    ends = {event["taskId"]: event for event in events if event.get("kind") == "TaskState"}
+    phases: list[Phase] = []
+    raw_tested: list[dict[str, Any]] = []
+    raw_overhead: list[dict[str, Any]] = []
+    main_agent: list[dict[str, Any]] = []
+    overhead_by_phase: list[Usage] = []
+    overhead_calls_by_phase: list[int] = []
+    durations: list[float] = []
+    for number, start in enumerate(starts, 1):
+        task_id = start["taskId"]
+        end = ends.get(task_id)
+        if end is None or end.get("state") != "COMPLETED":
+            raise BenchmarkError(f"Junie task {number} of {run['id']} did not complete: {end and end.get('state')}")
+        # Interactive sessions tag each event with its task; headless ones do not, so their task is its time span.
+        segment = [
+            event for event in events
+            if event.get("taskId") == task_id or (
+                "taskId" not in event and start["timestampMs"] <= event.get("timestampMs", -1) <= end["timestampMs"]
+            )
+        ]
+        tested = Usage()
+        overhead = Usage()
+        responses = overhead_calls = 0
+        steps: dict[str, tuple[str, str]] = {}
+        sent_ms = start["timestampMs"]
+        request_ms = 0.0
+        for event in segment:
+            agent_event = (event.get("event") or {}).get("agentEvent") or {}
+            kind = agent_event.get("kind")
+            if kind == "LlmResponseMetadataEvent":
+                for raw in agent_event.get("modelUsage", []):
+                    usage = usage_from_junie(raw)
+                    if (agent_event.get("agent") or {}).get("kind") == "MainAgent":
+                        main_agent.append(raw)
+                    if raw["model"] == run["model"]:
+                        tested += usage
+                        responses += 1
+                        # Junie logs "Sending LLM request" when a request starts and the usage when it returns.
+                        request_ms += max(0, event["timestampMs"] - sent_ms)
+                        raw_tested.append(raw)
+                    else:
+                        overhead += usage
+                        overhead_calls += 1
+                        raw_overhead.append(raw)
+            elif kind == "AgentCurrentStatusUpdatedEvent" and agent_event.get("status") == "Sending LLM request":
+                sent_ms = event["timestampMs"]
+            elif kind in t3_runs.JUNIE_TOOL_EVENTS and agent_event.get("stepId"):
+                previous = steps.get(agent_event["stepId"])
+                tool = t3_runs.JUNIE_TOOL_EVENTS[kind]
+                # A step that edits or runs something is labelled by that, not by its generic tool block.
+                if previous and previous[0] in ("edit", "terminal") and tool in ("view", "tool"):
+                    tool = previous[0]
+                steps[agent_event["stepId"]] = (tool, agent_event.get("status", previous[1] if previous else ""))
+        if not responses:
+            raise BenchmarkError(f"Junie task {number} of {run['id']} has no {run['model']} response")
+        tool_types: dict[str, int] = {}
+        for tool, _ in steps.values():
+            tool_types[tool] = tool_types.get(tool, 0) + 1
+        phases.append(Phase(
+            number=number,
+            start_ms=float(start["timestampMs"]),
+            end_ms=float(end["timestampMs"]),
+            usage=tested,
+            responses=responses,
+            assistant_messages=0,
+            tool_calls=len(steps),
+            tool_results=sum(status in ("COMPLETED", "FAILED", "ERROR") for _, status in steps.values()),
+            model_errors=0,
+            tool_errors=sum(status in ("FAILED", "ERROR") for _, status in steps.values()),
+            tool_types=tool_types,
+        ))
+        overhead_by_phase.append(overhead)
+        overhead_calls_by_phase.append(overhead_calls)
+        durations.append(request_ms)
+
+    through = run["cutoff"]["through_user_message"]
+    if through > len(phases):
+        raise BenchmarkError(f"Cutoff for {run['id']} exceeds its {len(phases)} phases")
+    included = phases[:through]
+    tested = sum((phase.usage for phase in included), Usage())
+    if run["overhead"].get("kind") != "junie_models":
+        raise BenchmarkError(f"Junie overhead must be junie_models for {run['id']}")
+    overhead = sum(overhead_by_phase[:through], Usage())
+    combined = tested + overhead
+
+    # The main agent's per-call records must add up to the session totals Junie keeps per model.
+    if through == len(phases):
+        totals: dict[str, Usage] = {}
+        for raw in main_agent:
+            totals[raw["model"]] = totals.get(raw["model"], Usage()) + usage_from_junie(raw)
+        for raw in summary.get("mainAgent", {}).get("modelUsage", []):
+            recorded = usage_from_junie(raw)
+            mine = totals.get(raw["model"], Usage())
+            if (mine.input, mine.cache_read, mine.cache_write, mine.output) != (
+                recorded.input, recorded.cache_read, recorded.cache_write, recorded.output
+            ) or abs(mine.cost - recorded.cost) > 1e-6:
+                raise BenchmarkError(f"Junie per-call usage for {raw['model']} does not match the session summary")
+    tested.validate("Tested agent")
+    combined.validate("Combined")
+    models = sorted({raw["model"] for raw in raw_overhead})
+    return RunResult(
+        run=run,
+        session_file=str(events_path),
+        phases=phases,
+        included_phases=included,
+        tested=tested,
+        overhead=overhead,
+        combined=combined,
+        overhead_label=f"Junie helper models ({', '.join(f'`{model}`' for model in models) or 'none'})",
+        overhead_count=sum(overhead_calls_by_phase[:through]),
+        raw_tested_events=summary.get("mainAgent", {}).get("modelUsage", []),
+        raw_overhead_events=[],
+        average_duration_ms=sum(durations[:through]) / sum(phase.responses for phase in included),
+    )
+
+
 def usage_from_t3(raw: dict[str, Any], has_subagents: bool = False, interrupted: bool = False) -> Usage:
     required = {
         "inputTokens", "cachedInputTokens", "cacheCreationTokens", "outputTokens",
@@ -1365,6 +1568,8 @@ def collect_run(
         return collect_omp(run, omp_home)
     if run["harness"] == "pi":
         return collect_pi(run, pi_home)
+    if run["harness"] == "junie":
+        return collect_junie(run, t3_runs.junie_home())
     if run["harness"] in T3_HARNESSES:
         return collect_t3_opencode(run, t3_home, codex_home)
     raise BenchmarkError(f"Unsupported harness: {run['harness']}")
@@ -1449,12 +1654,26 @@ def render_statistics(result: RunResult) -> str:
             )
     elif run["harness"] == "codex":
         lines.append(f"- Assistant messages: {sum(phase.assistant_messages for phase in included)}")
+    elif run["harness"] == "junie":
+        lines.extend([
+            f"- Recorded reasoning effort: `{run['reasoning_variant']}`",
+            f"- Model responses: {sum(phase.responses for phase in included)}",
+        ])
+        if run.get("missing_lockfile"):
+            lines.append("- Delivered without `package-lock.json`; isolated checks install with `npm install`")
+        for key, text in (("known_build_failure", "Known build failure"), ("known_browser_failure", "Known browser failure"),
+                          ("known_test_failure", "Known test failure"), ("external_actions", "Actions outside the benchmark"),
+                          ("earlier_attempts", "Earlier attempts, not counted")):
+            if run.get(key):
+                lines.append(f"- {text}: {run[key]}")
     else:
         lines.append(f"- Model responses: {sum(phase.responses for phase in included)}")
     if run["harness"] not in T3_HARNESSES:
         lines.extend([f"- Tool calls: {tool_calls}", f"- Tool results: {tool_results}"])
     if run["harness"] in {"omp", "pi"}:
         lines.extend([f"- Model/API errors: {model_errors}", f"- Tool errors: {tool_errors}"])
+    if run["harness"] == "junie":
+        lines.append(f"- Tool errors: {tool_errors}")
     lines.extend([
         f"- Start: `{iso_ms(result.start_ms)}`",
         f"- Implementation end: `{iso_ms(result.end_ms)}`",
@@ -1498,6 +1717,28 @@ def render_statistics(result: RunResult) -> str:
             lines.append(f"| {window['name']} | {start:g}% | {end:g}% | {end - start:g} pp |")
         if quota.get("note"):
             lines.extend(["", quota["note"]])
+    if run["harness"] == "junie":
+        lines.extend([
+            "", "## JetBrains AI credits", "",
+            "Junie bills its own models in JetBrains AI credits and records each call's cost in the session; "
+            "a credit matches one US dollar of the model's list price.", "",
+            "| Scope | Credits |", "|---|---:|",
+            f"| Tested agent (`{run['model']}`) | {result.tested.cost:.4f} |",
+            f"| Junie helper models | {result.overhead.cost:.4f} |",
+            f"| **Session total** | **{result.combined.cost:.4f}** |",
+        ])
+        credits = run.get("credits")
+        if credits:
+            used = credits["balance_start"] - credits["balance_end"]
+            lines.extend([
+                "", f"{credits['provider']} plan `{credits['plan']}`, balance read from {credits['source']}. "
+                "The balance is shown to two decimals and covers the whole account, so it includes anything "
+                "else that used credits meanwhile.", "",
+                "| Balance at start | Balance at end | Used |", "|---:|---:|---:|",
+                f"| {credits['balance_start']:.2f} | {credits['balance_end']:.2f} | {used:.2f} |",
+            ])
+            if credits.get("note"):
+                lines.extend(["", credits["note"]])
     lines.extend([
         "", "## Harness overhead", "",
     ])
@@ -1505,6 +1746,11 @@ def render_statistics(result: RunResult) -> str:
         lines.append("Harness overhead has not been verified. Unknown usage is not treated as zero.")
     elif run["harness"] == "codex":
         lines.append("Codex guardian usage is included only for configured rollouts whose `parent_thread_id` matches the tested root session.")
+    elif run["harness"] == "junie":
+        lines.append(
+            f"Junie's calls to models other than the tested one ({result.overhead_count} calls: task routing and "
+            "command safety checks) are recorded per call in the same session and counted here."
+        )
     elif result.overhead_count:
         lines.append("OMP title-generation requests are matched by exact session ID and are not part of `stats.db`'s tested-agent aggregate.")
     else:
@@ -1572,6 +1818,8 @@ def render_statistics(result: RunResult) -> str:
         ])
         if run["harness"] == "omp":
             lines.extend([f"Append-Only: {run.get('append_only', 'unknown')}", ""])
+        elif run["harness"] == "junie":
+            lines.extend(["Session storage: Junie CLI events.jsonl (per-call model usage)", ""])
         else:
             lines.extend(["Session storage: append-only PI JSONL", ""])
         lines.extend([
@@ -1592,6 +1840,8 @@ def render_statistics(result: RunResult) -> str:
         ])
         if run["harness"] == "omp":
             lines.append(f"  Title-generation overhead: ${result.overhead.cost:.9f}")
+        elif run["harness"] == "junie":
+            lines.append(f"  Junie helper models: ${result.overhead.cost:.9f}")
         else:
             lines.append(f"  Harness overhead: ${result.overhead.cost:.9f}")
         lines.extend([
@@ -2138,6 +2388,109 @@ def import_t3_run(
     return entry
 
 
+def import_junie_run(
+    root: Path,
+    record: dict[str, Any],
+    homes: tuple[Path, Path, Path, Path],
+    allow_outside: bool,
+    credits: dict[str, Any] | None = None,
+    build_failure: str | None = None,
+    test_failure: str | None = None,
+) -> dict[str, Any]:
+    """Register a run made with the Junie CLI in a workspace prepared by `new --no-register`."""
+    state, detail = t3_runs.junie_run_status(record)
+    if state != "completed":
+        raise BenchmarkError(f"{record['key']} is not finished: {state} ({detail})")
+    junie_home = t3_runs.junie_home()
+    session = t3_runs.junie_sessions(junie_home, record["workspace"])[0]
+    settings = json.loads((session / "settings.json").read_text())
+    pending_file = t3_runs.record_file(root, record)
+    events = read_jsonl(session / "events.jsonl")
+    launches, prompts = junie_launch(session, events)
+    if launches != {(record["expected_model"], record["expected_effort"])}:
+        raise BenchmarkError(
+            f"Junie's primary agent ran {sorted(launches, key=str)}, but the run was prepared for "
+            f"{record['expected_model']} at {record['expected_effort']}"
+        )
+    model, effort = record["expected_model"], record["expected_effort"]
+    if prompts != [record["prompt"]]:
+        raise BenchmarkError(f"Junie's prompts were {prompts!r}, not exactly the benchmark prompt")
+    markers = t3_runs.benchmark_markers(root)
+    findings = t3_runs.junie_outside_access(session, record["workspace"], markers, homes[3])
+    if findings and not allow_outside:
+        listed = "\n".join(
+            f"  {item['time'][11:19]} {item['tool']} {item['kind']}: {item['reference'][:160]}" for item in findings[:10]
+        )
+        raise BenchmarkError(
+            f"The agent reached outside its workspace {len(findings)} time(s):\n{listed}\n"
+            "Review the session; use --allow-outside to import it anyway (the findings are recorded with the run)."
+        )
+
+    _, runs = load_manifest(root)
+    ranking = load_ranking(root, runs)
+    pricing = json.loads((root / "pricing.json").read_text())
+    price = pricing.get("models", {}).get(model)
+    if price is None:
+        raise BenchmarkError(f"pricing.json has no entry for {model}. Add its price and import again.")
+    taken = {run["id"] for run in runs} | {path.name for path in root.iterdir()}
+    base = f"{record['slug']}-junie"
+    run_id, label, copy = base, f"{price['label']} ({effort}, Junie)", 1
+    while run_id in taken:
+        copy += 1
+        run_id, label = f"{base}-{copy}", f"{price['label']} ({effort}, Junie) #{copy}"
+    entry: dict[str, Any] = {
+        "id": run_id,
+        "label": label,
+        "order": max(run["order"] for run in runs) + 10,
+        "project_dir": run_id,
+        "harness": "junie",
+        "harness_label": "Junie CLI",
+        "provider": settings.get("model", {}).get("providerCode", "jetbrains-ai"),
+        "provider_label": "JetBrains AI",
+        "model": model,
+        "session_id": session.name,
+        "expected_cwd": record["workspace"],
+        "expected_cwd_basename": Path(record["workspace"]).name,
+        "reasoning_variant": effort,
+        "web": record.get("web", "open"),
+        "cutoff": {"through_user_message": 1, "exclude_inter_message_wait": True},
+        "overhead": {"kind": "junie_models"},
+        "spec": record["spec"],
+    }
+    if record.get("junie_launch"):
+        entry["junie_launch"] = record["junie_launch"]
+    if credits:
+        entry["credits"] = credits
+    if findings:
+        entry["isolation"] = {"outside_access": findings}
+    if not (Path(record["workspace"]) / "package-lock.json").exists():
+        entry["missing_lockfile"] = True
+    if build_failure:
+        entry["known_build_failure"] = build_failure
+    if test_failure:
+        entry["known_test_failure"] = test_failure
+
+    destination = root / run_id
+    original_manifest = append_manifest_entry(root, entry)
+    try:
+        t3_runs.copy_workspace(record["workspace"], destination)
+        _, runs = load_manifest(root)
+        pricing = load_pricing(root, runs)
+        refresh(root, runs, ranking, pricing, [entry], *homes, dry_run=False)
+    except Exception:
+        atomic_write(root / "benchmark-runs.json", original_manifest)
+        if destination.exists():
+            shutil.rmtree(destination)
+        raise
+    imported = root / ".bench" / "imported"
+    imported.mkdir(parents=True, exist_ok=True)
+    pending_file.rename(imported / pending_file.name)
+    container = Path(record["workspace"]).parent
+    if record.get("archive") and container.exists():
+        t3_runs.archive_container(container, Path(record["archive"]))
+    return entry
+
+
 def watch(root: Path, homes: tuple[Path, Path, Path, Path], interval: float, auto_import: bool, once: bool) -> None:
     reported: dict[str, str] = {}
     # A run settles once it is imported, cannot be imported, or (without --import) has finished.
@@ -2572,6 +2925,12 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         help="Reconcile partial T3 usage against complete matching OpenCode SQLite v2 message/session counts",
     )
     import_parser.add_argument("--interrupted-reason", metavar="DESCRIPTION", help="What blocked the agent")
+    import_parser.add_argument(
+        "--credits-start", type=float, metavar="BALANCE",
+        help="Junie runs: JetBrains AI credit balance read just before the run (/credits, License & quota)",
+    )
+    import_parser.add_argument("--credits-end", type=float, metavar="BALANCE", help="Junie runs: balance read just after")
+    import_parser.add_argument("--credits-plan", default="JetBrains AI Pro", help="Junie runs: the license the balance belongs to")
     isolation_parser = subparsers.add_parser("isolation", help="Report T3 runs that reached outside their workspace")
     isolation_parser.add_argument("run_id", nargs="?")
     audit_parser = subparsers.add_parser(
@@ -2860,6 +3219,18 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Held in {t3_runs.hold_run(root, t3_runs.find_pending(root, args.key), args.reason)}")
     elif args.command == "discard":
         print(f"Discarded to {discard_run(root, t3_runs.find_pending(root, args.key), args.reason)}")
+    elif args.command == "import" and (record := t3_runs.find_pending(root, args.key)).get("harness") == "junie":
+        if (args.credits_start is None) != (args.credits_end is None):
+            raise BenchmarkError("--credits-start and --credits-end go together")
+        credits = None if args.credits_start is None else {
+            "provider": "JetBrains AI", "plan": args.credits_plan,
+            "source": "the Junie CLI's /credits screen (License & quota) just before and just after the run",
+            "balance_start": args.credits_start, "balance_end": args.credits_end,
+        }
+        entry = import_junie_run(
+            root, record, homes, args.allow_outside, credits, args.build_failure, args.test_failure,
+        )
+        print(f"Imported {args.key} as {entry['id']} ({entry['label']}); it appears as Pending until it is scored.")
     elif args.command == "import":
         entry = import_t3_run(
             root, t3_runs.find_pending(root, args.key), homes, args.allow_outside, args.allow_approvals,

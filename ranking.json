@@ -3713,6 +3713,45 @@
         }
       ],
       "summary": "Playable canonical Tetris with 44 passing own tests and responsive controls; one retained lower-row lock-state minor"
+    },
+    {
+      "run_id": "gemini-4-neon-low-junie",
+      "audited": "2026-11-29",
+      "scores": {
+        "correctness": 7.5,
+        "tests": 6.5,
+        "code": 8.5,
+        "simplicity": 9.0,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "Mini T-spins receive full-spin scores",
+          "detail": "Real final CW rotation in the mini pocket, then zero-distance hard drop or timed lock, gives 400/800 for zero/single instead of 100/200. The three-corner classifier does not distinguish facing corners or kick promotion; full spins work."
+        },
+        {
+          "severity": "minor",
+          "title": "The benchmark perfect-clear bonus is absent",
+          "detail": "Zero-travel horizontal I empties the board with a single but scores 100 instead of 900; two/three/four-line PCs score 300/500/800 instead of 1500/2300/2800. Tetris/no-clear/Tetris-PC totals 2000 instead of 5200. Ordinary clears, B2B and combos pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Soft-drop entry spends accumulated normal-gravity time",
+          "detail": "O at visible origin (3,0), 800ms normal play, actual Down and 1ms callback: immediate y1/score1 becomes y17/score17 instead of remaining y1/score1 until the fresh 50ms soft interval. setSoftDrop and softDropStep retain the old normal accumulator. Both Chromium sizes reproduce it."
+        },
+        {
+          "severity": "minor",
+          "title": "Exhausted lock-reset allowance survives lower descent",
+          "detail": "O r0(-1,12) on supports(0,14),(1,14), 14 alternating Right/Left moves then Right twice, falls to floor in 6000ms but retains resets15. Wait400ms, Right,100ms: locks with six stored cells instead of keeping the O active after a fresh reset. Airborne lock time clears correctly. Both Chromium controllers reproduce it."
+        },
+        {
+          "severity": "minor",
+          "title": "Phone support panels are clipped",
+          "detail": "At 390x844 document width is 549px. Board is 300x600 at x37.5; left/right panels start x-154.5/359.5, hold/next canvases x-121.5/392.5. Hold, stats and controls are off the left edge and next piece contents off the right; no narrow reflow. Unmodified baseline and controlled screenshots agree."
+        }
+      ],
+      "summary": "Playable canonical Tetris; mini/PC scoring, soft-entry burst, lower-row reset allowance and phone support clipping"
     }
   ]
 }

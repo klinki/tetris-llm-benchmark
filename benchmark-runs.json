@@ -5293,6 +5293,52 @@
         ],
         "note": "The independent gpt-6.1-sol xhigh review (native session `01a228b8-7496-7330-b472-bfb1f1c79f1d`) used 11 points of the 5-hour window (51→58% until it reset at 19:19:29Z, then 0→4%; up to 2 more points between the tested run's end at 49% and the review's first snapshot may also be the review's) and 2 weekly points (45→47%); that is not part of the tested agent's figure."
       }
+    },
+    {
+      "id": "gemini-4-neon-low-junie",
+      "label": "Gemini 4 Neon (low, Junie)",
+      "order": 1080,
+      "project_dir": "gemini-4-neon-low-junie",
+      "harness": "junie",
+      "harness_label": "Junie CLI",
+      "provider": "jetbrains-ai",
+      "provider_label": "JetBrains AI",
+      "model": "gemini-4-neon",
+      "session_id": "session-261129-211612-jfv3",
+      "expected_cwd": "/Users/david/tetris-bench/runs/fe19550a29f4/tetris",
+      "expected_cwd_basename": "tetris",
+      "reasoning_variant": "low",
+      "web": "open",
+      "cutoff": {
+        "through_user_message": 1,
+        "exclude_inter_message_wait": true
+      },
+      "overhead": {
+        "kind": "junie_models"
+      },
+      "spec": {
+        "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "commit": "7e022679bc3b2061d7c17e7cddeb7920c30d4dde",
+        "modified": false
+      },
+      "junie_launch": {
+        "command": "junie --model gemini-4-neon --effort low --skip-update-check --config-location <run config> --output-format json --json-output-file <result> --task \"Read the README.md file and implement it\"",
+        "version": "26.11.3 (4171.7)",
+        "config": {
+          "brave": true,
+          "auto-update": false
+        },
+        "mode": "headless (non-interactive)",
+        "note": "The config's brave: true did not take effect; Junie recorded brave mode AUTO, which auto-approves commands its safety check considers safe. Headless runs cannot ask for approval.",
+        "started_at": "2026-11-29T20:16:11Z"
+      },
+      "credits": {
+        "provider": "JetBrains AI",
+        "plan": "JetBrains AI Pro",
+        "source": "the Junie CLI's /credits screen (License & quota) just before and just after the run",
+        "balance_start": 16.95,
+        "balance_end": 16.34
+      }
     }
   ]
 }
