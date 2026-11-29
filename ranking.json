@@ -3640,6 +3640,25 @@
         }
       ],
       "summary": "Playable canonical Tetris with broad 28-test suite and responsive controls; one retained lower-row lock-state minor"
+    },
+    {
+      "run_id": "gpt-6-astra-max",
+      "audited": "2026-11-29",
+      "scores": {
+        "correctness": 9.5,
+        "tests": 8.5,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 9.0
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "Spent lock timer and reset allowance survive lower descent",
+          "detail": "O r0(-1,12), supports(0,14),(1,14),15 alternating Right/Left moves,490ms,Right twice: lower landing6000ms after departure, lock6010 instead of6500ms. Fourteen alternating moves then Right twice also leave resets15 at the lower floor;400ms,Right,100ms welds instead of renewing delay. Both browser sizes agree through input/frame callbacks. One related lock-policy finding; stationary500ms, full reset15 and contact partitioning pass."
+        }
+      ],
+      "summary": "Playable canonical Tetris with 44 passing own tests and responsive controls; one retained lower-row lock-state minor"
     }
   ]
 }

@@ -5183,6 +5183,72 @@
           "message": "Background command completed (exit 143): /bin/zsh -lc 'npm start'\n\nOutput tail:\n\n> tetrisjs@1.0.0 start\n> npm run build && node scripts/serve.mjs\n\n\n> tetrisjs@1.0.0 build\n> tsc\n\nTetris is ready at http://localhost:8321"
         }
       ]
+    },
+    {
+      "id": "gpt-6-astra-max",
+      "label": "GPT-6 Astra (max)",
+      "order": 1070,
+      "project_dir": "gpt-6-astra-max",
+      "harness": "t3_codex",
+      "harness_label": "T3 Code / Codex",
+      "provider": "codex",
+      "provider_label": "Codex",
+      "model": "gpt-6-astra",
+      "session_id": "01a228a4-cc03-7191-9244-d5450ec64ebf",
+      "t3_thread_id": "thread:project:cc08e9d2-75ba-4ce0-a3b9-69adfaa15943:8a98c33e-088e-49d4-9b5c-b94d197d021b",
+      "expected_cwd": "/Users/david/tetris-bench/runs/887cbe1af611/tetris",
+      "expected_cwd_basename": "tetris",
+      "reasoning_variant": "max",
+      "web": "open",
+      "cutoff": {
+        "through_user_message": 1,
+        "exclude_inter_message_wait": true
+      },
+      "overhead": {
+        "kind": "unknown"
+      },
+      "spec": {
+        "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "commit": "3726490636e910e153b8fdf93461e394377f2ef3",
+        "modified": false
+      },
+      "isolation": {
+        "outside_access": [
+          {
+            "time": "2026-11-29T18:50:49.174Z",
+            "tool": "command_execution",
+            "kind": "command",
+            "reference": "/Users/david/.codex/plugins/cache/openai-curated-remote/sites/1.1.7/skills/sites/SKILL.md"
+          },
+          {
+            "time": "2026-11-29T19:02:57.474Z",
+            "tool": "command_execution",
+            "kind": "command",
+            "reference": "/Users/david/.codex/plugins/cache/openai-curated-remote/sites/1.1.7/skills/sites/references/preview/local.md"
+          }
+        ],
+        "review": "Reviewed 2026-11-29 by the orchestrator (Claude Opus 5.5) from the native Codex session's tool calls (exec_command, apply_patch, update_plan, write_stdin, view_image, web__run): `cat` of Codex's Sites skill docs (~/.codex/plugins/cache/openai-curated-remote/sites/1.1.7 SKILL.md and references/preview/local.md) for local preview guidance, with no Sites tool called, no `.openai/hosting.json` created and nothing deployed; Codex's Playwright skill (~/.codex/skills/playwright SKILL.md) driving its own game; /tmp/tetris-browser-smoke.js and /tmp/tetris-readme-browser.json, removed by cleanup. Web lookups opened only tetris.wiki and tetris.fandom.com rules pages (Guideline, SRS, Scoring, T-Spin, Lock delay, Tetris Worlds). No benchmark, T3-data, other-run or external-app access; one turn, full-access mode."
+      },
+      "subscription_quota": {
+        "provider": "Codex",
+        "plan": "plus",
+        "source": "the `rate_limits` snapshots in the tested agent's native Codex session log (27 snapshots in turn 1, 18:50:24Z to 19:08:16Z)",
+        "windows": [
+          {
+            "name": "5-hour",
+            "window_minutes": 300,
+            "used_percent_start": 3.0,
+            "used_percent_end": 49.0
+          },
+          {
+            "name": "Weekly",
+            "window_minutes": 10080,
+            "used_percent_start": 37.0,
+            "used_percent_end": 45.0
+          }
+        ],
+        "note": "The independent gpt-6.1-sol xhigh review (native session `01a228b8-7496-7330-b472-bfb1f1c79f1d`) used 11 points of the 5-hour window (51→58% until it reset at 19:19:29Z, then 0→4%; up to 2 more points between the tested run's end at 49% and the review's first snapshot may also be the review's) and 2 weekly points (45→47%); that is not part of the tested agent's figure."
+      }
     }
   ]
 }

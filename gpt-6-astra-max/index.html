@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101217" />
+    <meta name="description" content="A fresh take on a timeless puzzle. Play Tetris with smooth controls, classic colors, and room to find your flow." />
+    <title>Tetris — Find your flow</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <a class="brand" href="./" aria-label="Tetris home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 1h9v9H1zm11 0h9v9h-9zm11 0h9v9h-9zM12 12h9v9h-9zm0 11h9v9h-9z" fill="currentColor" /></svg>
+          <span>TETRIS<span class="brand-dot">.</span></span>
+        </a>
+        <div class="header-right">
+          <span class="edition">THE FALLING BLOCK CLASSIC</span>
+          <button class="icon-button" id="help-button" aria-label="How to play" title="How to play">?</button>
+        </div>
+      </header>
+
+      <section class="game-layout" aria-label="Tetris game">
+        <aside class="left-panel">
+          <section class="score-panel" aria-label="Score">
+            <h2 class="label">SCORE</h2>
+            <p id="score" class="score-value">000000</p>
+            <div class="best-line"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3h8v5a4 4 0 0 1-8 0V3Zm0 2H3v2a3 3 0 0 0 3 3m8-5h3v2a3 3 0 0 1-3 3m-4 2v4m-3 1h6" /></svg><span class="best-label">BEST</span><span id="best">0</span></div>
+          </section>
+
+          <section class="hold-panel panel">
+            <div class="panel-heading"><h2 class="label">HOLD</h2><kbd>C</kbd></div>
+            <canvas id="hold" width="144" height="88" role="img" aria-label="No piece held"></canvas>
+            <p id="hold-caption" class="panel-caption">Keep one for later</p>
+          </section>
+
+          <section class="stats-panel" aria-label="Game statistics">
+            <div class="stat"><h2 class="label">LEVEL</h2><p id="level">01</p></div>
+            <div class="level-progress" role="progressbar" aria-label="Lines toward the next level" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="level-progress"><span id="progress-fill"></span></div>
+            <div class="stat"><h2 class="label">LINES</h2><p id="lines">000</p></div>
+            <div class="stat time-stat"><h2 class="label">TIME</h2><p id="time">00:00</p></div>
+          </section>
+          <p class="side-note">A little focus.<br />A few falling blocks.<br /><span>Make room for more.</span></p>
+        </aside>
+
+        <div class="board-column">
+          <div class="board-heading"><span class="mode-label">MARATHON</span><span class="game-status" id="game-status" data-state="ready"><i></i><span id="status-label">READY</span></span></div>
+          <div class="board-frame" id="board-frame">
+            <canvas id="board" width="320" height="640" tabindex="0" role="img" aria-label="Tetris playfield, 10 columns by 20 rows" aria-describedby="keyboard-summary"></canvas>
+            <div class="overlay" id="overlay">
+              <div class="overlay-content">
+                <div class="intro-piece" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <p class="eyebrow" id="overlay-eyebrow">ONE PIECE AT A TIME</p>
+                <h1 id="overlay-title">Find your flow.</h1>
+                <p id="overlay-description">Clear your mind.<br />Then clear some lines.</p>
+                <button class="primary-button" id="play-button">Let’s play</button>
+                <p class="overlay-shortcut" id="overlay-shortcut">or press <kbd>Enter</kbd></p>
+              </div>
+            </div>
+            <div class="clear-message" id="clear-message" aria-hidden="true"><strong id="clear-title"></strong><span id="clear-detail"></span></div>
+          </div>
+          <div class="board-footer"><span><span class="footer-dot"></span> ENDLESS POSSIBILITIES</span><button id="pause-button" class="pause-button" disabled aria-label="Pause game"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10" /></svg><span id="pause-label">Pause</span><kbd>P</kbd></button></div>
+        </div>
+
+        <aside class="right-panel">
+          <section class="next-panel panel">
+            <div class="panel-heading"><h2 class="label">NEXT</h2><span class="queue-count">05</span></div>
+            <canvas id="next" width="144" height="330" role="img" aria-label="Next five pieces"></canvas>
+          </section>
+          <section class="controls-panel" id="keyboard-summary" aria-label="Keyboard controls">
+            <h2 class="label">MAKE YOUR MOVE</h2>
+            <div><span><kbd>←</kbd><kbd>→</kbd></span><span>Move</span></div>
+            <div><span><kbd>↑</kbd><kbd>X</kbd></span><span>Rotate</span></div>
+            <div><span><kbd>Z</kbd><kbd>Ctrl</kbd></span><span>Reverse</span></div>
+            <div><span><kbd>↓</kbd></span><span>Soft drop</span></div>
+            <div><span><kbd class="space-key">Space</kbd></span><span>Hard drop</span></div>
+          </section>
+        </aside>
+      </section>
+
+      <div class="touch-controls" aria-label="Touch controls">
+        <button data-action="hold" aria-label="Hold piece"><span>C</span>Hold</button>
+        <button data-action="ccw" aria-label="Rotate counterclockwise"><span>↶</span>Rotate</button>
+        <button data-action="cw" aria-label="Rotate clockwise"><span>↷</span>Rotate</button>
+        <button data-action="left" aria-label="Move left"><span>←</span>Left</button>
+        <button data-action="soft" aria-label="Soft drop"><span>↓</span>Down</button>
+        <button data-action="right" aria-label="Move right"><span>→</span>Right</button>
+        <button data-action="drop" class="touch-drop" aria-label="Hard drop"><span>⇓</span>Drop</button>
+      </div>
+
+      <footer class="page-footer"><span>STACK. CLEAR. REPEAT.</span><span>Built for a moment of focus.</span></footer>
+      <p class="sr-only" id="announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+      <noscript><p class="noscript">Enable JavaScript to play Tetris.</p></noscript>
+    </main>
+
+    <dialog id="help-dialog" aria-labelledby="help-title">
+      <div class="dialog-heading"><p class="eyebrow">A CLASSIC FOR A REASON</p><button id="close-help" class="icon-button" aria-label="Close instructions">×</button></div>
+      <h2 id="help-title">Make a little space.</h2>
+      <p>Fit the falling pieces together. Fill a horizontal line to clear it, and keep the stack from reaching the top.</p>
+      <dl class="help-controls">
+        <div><dt>Move left / right</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div>
+        <div><dt>Rotate clockwise</dt><dd><kbd>↑</kbd> / <kbd>X</kbd></dd></div>
+        <div><dt>Rotate counterclockwise</dt><dd><kbd>Z</kbd> / <kbd>Left Ctrl</kbd></dd></div>
+        <div><dt>Soft drop</dt><dd><kbd>↓</kbd></dd></div>
+        <div><dt>Hard drop</dt><dd><kbd>Space</kbd></dd></div>
+        <div><dt>Hold / swap piece</dt><dd><kbd>C</kbd></dd></div>
+        <div><dt>Pause / resume</dt><dd><kbd>P</kbd> / <kbd>Esc</kbd></dd></div>
+        <div><dt>Restart after game over</dt><dd><kbd>R</kbd> / <kbd>Enter</kbd></dd></div>
+      </dl>
+      <div class="help-tip"><strong>Find your next move.</strong><p>The outline shows where your piece will land. Hold saves a piece for later; use it once per piece. Every 10 lines, the pace picks up.</p></div>
+      <p class="scoring-note">Clear 1 / 2 / 3 / 4 lines for 100 / 300 / 500 / 800 × your level. T-spins, combos, back-to-back difficult clears, and perfect clears earn bonuses.</p>
+      <button id="help-done" class="primary-button">Got it</button>
+    </dialog>
+    <script type="module" src="./dist/main.js"></script>
+  </body>
+</html>
