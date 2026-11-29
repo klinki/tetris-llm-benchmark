@@ -2,6 +2,39 @@
 
 This directory contains the reproducible, repository-safe parts of the audit behind [`RANKING.md`](../RANKING.md). Generated builds, copied `node_modules` trees, temporary web servers, browser profiles, and timestamped Playwright artifacts are intentionally excluded.
 
+## Gemini 4 Neon xhigh, Junie — November 29, 2026
+
+The [independent GPT-6.1 Sol xhigh audit](gemini-4-neon-xhigh-review.md)
+scores `gemini-4-neon-xhigh-junie` **8.65**: correctness9.0 / own tests8.0 /
+code8.5 / simplicity9.0 / UX8.5. Two minors: no perfect-clear bonus and
+an exhausted lock clock erased while airborne before a landing above the
+previous low. Low/medium's mini/soft-entry/pause-entry/lower-row/reset and
+phone-clipping reproductions otherwise pass. High retains the better PC
+and retained-clock behavior; xhigh's phone panels scroll accessibly.
+Fresh build and all13 unchanged own tests pass; all110 earlier scores stay.
+
+[Evidence](gemini-4-neon-xhigh-evidence.json) records own verified native
+model/effort/session and thread metadata,17 unchanged file hashes (statistics
+excluded), Node plus desktop/390×844 Chromium results, host keys/R and ten
+inspected screenshot hashes. Coverage includes28 states/48 kick lists/576
+rotations,100 live bags, hold/ghost/drop, lock/contact/cap/ledge/lower/retained
+clocks,20 levels,60/144Hz remainders, normal/mini/full/B2B/combo/PC scoring,
+HD-SPIN-1, hidden/partial/blocked top-out, restart and pause.
+
+```sh
+python3 .audit/run-gemini-4-neon-xhigh-audit.py --offline
+```
+
+[Runner](run-gemini-4-neon-xhigh-audit.py),
+[engine](gemini-4-neon-xhigh-audit.mjs),
+[browser](gemini-4-neon-xhigh-browser.cjs). `--engine-only` skips Chromium;
+`--review` pauses for PNG inspection; `--record` refreshes evidence;
+`--preview` supports shared preview. Final browser verification used installed
+Playwright/Chromium after two shared-preview screenshot failures. No download
+or implementation/server patch; only served accessors and RNG/RAF scheduling.
+Final free port46738, browser/tab, owned server groups and random copies,
+logs and screenshots were cleaned. Passing reproduces defects and conformance.
+
 ## Gemini 4 Neon high, Junie — November 29, 2026
 
 The [independent GPT-6.1 Sol xhigh audit](gemini-4-neon-high-review.md)

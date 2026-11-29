@@ -3800,6 +3800,30 @@
         }
       ],
       "summary": "Canonical playable Tetris with mini/PC scoring and correct soft-entry/reset timing; phone support panels clipped"
+    },
+    {
+      "run_id": "gemini-4-neon-xhigh-junie",
+      "audited": "2026-11-29",
+      "scores": {
+        "correctness": 9.0,
+        "tests": 8.0,
+        "code": 8.5,
+        "simplicity": 9.0,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "Perfect clears receive no bonus",
+          "detail": "Actual empty-board 1/2/3/4-line clears score 100/300/500/800, expected 900/1500/2300/2800; Tetris/no-clear/Tetris-PC totals 2000 rather than 5200. Placement scoring never checks for an empty board."
+        },
+        {
+          "severity": "minor",
+          "title": "Airborne ticks erase a spent lock clock without a new low",
+          "detail": "L r1 at (2,15), blockers (5,16),(6,17),(4,18); 15 alternating Right/Left moves, 490ms, then actual CCW fourth kick to (3,13). It falls to (3,14), above the prior lowest row15, with lock0/resets15 rather than lock490/resets15. It locks 500ms after landing instead of 10ms. Node and both Chromium controllers reproduce it."
+        }
+      ],
+      "summary": "Canonical playable Tetris with accessible phone panels; perfect-clear bonuses are absent and airborne time clears an exhausted lock timer"
     }
   ]
 }

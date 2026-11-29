@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TetrisJS</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <aside class="panel side-panel">
+        <section class="card">
+          <h2 class="card-title">HOLD</h2>
+          <div class="preview-frame">
+            <canvas id="hold-canvas" aria-label="Held piece"></canvas>
+          </div>
+        </section>
+
+        <section class="card stats-card">
+          <div class="stat">
+            <span class="stat-label">SCORE</span>
+            <span id="stat-score" class="stat-value">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">BEST</span>
+            <span id="stat-high-score" class="stat-value">0</span>
+          </div>
+          <div class="stat-row">
+            <div class="stat">
+              <span class="stat-label">LEVEL</span>
+              <span id="stat-level" class="stat-value">1</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">LINES</span>
+              <span id="stat-lines" class="stat-value">0</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card controls-card">
+          <h2 class="card-title">CONTROLS</h2>
+          <dl class="controls-list">
+            <div><dt>← / →</dt><dd>Move</dd></div>
+            <div><dt>↑ / X</dt><dd>Rotate CW</dd></div>
+            <div><dt>Z / L-Ctrl</dt><dd>Rotate CCW</dd></div>
+            <div><dt>↓</dt><dd>Soft Drop</dd></div>
+            <div><dt>Space</dt><dd>Hard Drop</dd></div>
+            <div><dt>C</dt><dd>Hold</dd></div>
+            <div><dt>P / Esc</dt><dd>Pause</dd></div>
+            <div><dt>R</dt><dd>Restart</dd></div>
+          </dl>
+        </section>
+      </aside>
+
+      <section class="board-column">
+        <header class="header">
+          <h1 class="title">TETRIS</h1>
+          <div class="header-actions">
+            <button id="btn-pause" type="button" class="btn">Pause</button>
+            <button id="btn-restart" type="button" class="btn">Restart</button>
+          </div>
+        </header>
+
+        <div class="board-shell">
+          <canvas id="board-canvas" aria-label="Tetris playfield"></canvas>
+
+          <div id="board-overlay" class="board-overlay" aria-live="polite">
+            <div class="overlay-box">
+              <h2 id="overlay-title" class="overlay-title">GAME OVER</h2>
+              <p id="overlay-detail" class="overlay-detail"></p>
+              <p id="overlay-hint" class="overlay-hint">Press R to Restart</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel side-panel">
+        <section class="card">
+          <h2 class="card-title">NEXT</h2>
+          <div class="preview-frame next-frame">
+            <canvas id="next-canvas" aria-label="Next pieces"></canvas>
+          </div>
+        </section>
+
+        <section id="callout" class="card callout" aria-live="polite">
+          <div id="callout-title" class="callout-title"></div>
+          <div id="callout-sub" class="callout-sub"></div>
+        </section>
+      </aside>
+    </main>
+
+    <script type="module" src="./dist/main.js"></script>
+  </body>
+</html>
