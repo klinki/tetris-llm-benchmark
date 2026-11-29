@@ -3642,6 +3642,60 @@
       "summary": "Playable canonical Tetris with broad 28-test suite and responsive controls; one retained lower-row lock-state minor"
     },
     {
+      "run_id": "hungerg-free-default",
+      "audited": "2026-11-24",
+      "scores": {
+        "correctness": 5.0,
+        "tests": 7.5,
+        "code": 9.0,
+        "simplicity": 8.5,
+        "browser_ux": 9.0
+      },
+      "bugs": [
+        {
+          "severity": "major",
+          "title": "Eight SRS transitions contain incorrect kick offsets",
+          "detail": "All28 canonical states pass, but8/48 ordered kick lists differ (JLSTZ3\u21922; I1\u21922,2\u21921,3\u21920), producing41/576 first-fitting outcome differences. Empty-field T r3(8,7), CCW rejects instead of reaching r2(7,7). I r1(-2,7), stack(3,9), CW reaches r2(0,6) instead of(0,8). Real Chromium keys agree."
+        },
+        {
+          "severity": "minor",
+          "title": "Travelling hard drop retains stale rotation credit",
+          "detail": "HD-SPIN-1 stack(0,17),(0,19),(2,19), T0(0,3), real CW, verified ghost y17, fourteen-row Space gives128 instead of28. Zero-travel mini/full100/400 and manual-soft cancellation work; this is one history minor."
+        },
+        {
+          "severity": "minor",
+          "title": "Landing updates charge airborne time to lock delay",
+          "detail": "Native O0(4,17), level1,100ms updates weld at1400ms instead of1500. Ten-ms updates weld1490. The whole landing-frame delta is counted as contact time. Real RAF agrees; ordinary499/500, reset15/16, ledge safety and lower-row renewal otherwise pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Successful descent discards the gravity remainder",
+          "detail": "Native O0(4,0), level2,1592ms partitioned at60/144Hz descends1/2rows instead of2/2. moveDown zeroes dropCounter after update subtracts its793ms interval, causing refresh-dependent falling. Engine and unchanged browser RAF agree; accepted16ms high-level floor is not deducted."
+        },
+        {
+          "severity": "minor",
+          "title": "Starting and restarting discard partial seven-bags",
+          "detail": "The helper passes100bags, but constructor preloads5 and start clears the queue while retaining the bag. Seed1 opening S L J S I T Z has6distinct. Seed42 start/hold/drop to game-over/R gives T I O S Z L Z,6distinct, including real browser keys. Board/score/hold reset correctly; initial/restart manifestations share one deduction."
+        },
+        {
+          "severity": "minor",
+          "title": "Partially visible locks top out and discard hidden minos",
+          "detail": "Native O0(0,-1), support(0,1), open next I, zero Space incorrectly ends play with3stored cells. Public I spawn(3,0), stack(5,0),(3,0),(6,2),(3,2), real CW fifth kick to I1(4,-2), open next T, zero Space ends play with6instead of8cells and continuation. Wholly hidden locks correctly top out; boundary/cell loss is one finding."
+        },
+        {
+          "severity": "minor",
+          "title": "Next previews remain one piece behind after locking",
+          "detail": "Seed42 fixture shows Z S I Z L; after real Space actual queue is S I Z L T but rendered previewKey/canvases remain Z S I Z L at both sizes. The lock event redraws before spawn shifts the queue; ordinary frames never resync previews. Start and hold temporarily repair them."
+        },
+        {
+          "severity": "minor",
+          "title": "Phone preview redraws progressively inflate supporting panels",
+          "detail": "Uninstrumented390\u00d7844 Start/Space/C/eight Spaces grows hold canvas398.125\u2192845.609375px, document1592\u21922040px and next origin1247.125\u21921694.609375px. Percentage-height grid/canvas backing feedback grows on redraw; desktop stays stable. This is progressive sizing, not a deduction for vertical scroll or a duplicate of stale queue data."
+        }
+      ],
+      "summary": "Playable, readable Tetris with 27 passing own tests and complete tested scoring tables; wrong kicks plus spin-history, clock, bag-reset, partial-lock and preview integration defects."
+    },
+    {
       "run_id": "gpt-6-astra-max",
       "audited": "2026-11-29",
       "scores": {

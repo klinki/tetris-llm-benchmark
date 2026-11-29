@@ -939,6 +939,42 @@ class NativeReconciliationTests(unittest.TestCase):
         self.run['t3_native_usage_reconciliation']['session_id'] = 'other-session'
         with self.assertRaises(benchmark.BenchmarkError): self.reconcile()
 
+    def test_accepts_native_output_that_excludes_reasoning(self):
+        # T3 counts the 12 reasoning tokens inside its 20 output tokens; the native record keeps them apart.
+        self.message['tokens'].update(output=8, reasoning=12)
+        self.save_message()
+        with closing(sqlite3.connect(self.native)) as c, c:
+            c.execute('UPDATE session_v2 SET tokens_output=8')
+        evidence = self.reconcile()
+        self.assertEqual(evidence['native_output_form'], 'excludes_reasoning')
+        self.assertEqual(evidence['total'], 140)
+        self.assertNotIn('native_output_form', self.reconcile_default_form())
+        self.message['tokens'].update(output=9)
+        self.save_message()
+        with closing(sqlite3.connect(self.native)) as c, c:
+            c.execute('UPDATE session_v2 SET tokens_output=9')
+        with self.assertRaisesRegex(benchmark.BenchmarkError, 'token mismatch'): self.reconcile()
+
+    def reconcile_default_form(self):
+        self.message['tokens'].update(output=20, reasoning=12)
+        self.save_message()
+        with closing(sqlite3.connect(self.native)) as c, c:
+            c.execute('UPDATE session_v2 SET tokens_output=20')
+        return self.reconcile()
+
+    def test_default_variant_session_records_no_variant(self):
+        self.run['reasoning_variant'] = 'default'
+        self.message['model'] = {**self.model, 'variant': 'default'}
+        self.save_message()
+        session_model = {'id': self.run['model'], 'providerID': self.run['provider']}
+        with closing(sqlite3.connect(self.native)) as c, c:
+            c.execute('UPDATE session_v2 SET model=?', (json.dumps(session_model),))
+        evidence = self.reconcile()
+        self.assertEqual(evidence['session_model'], session_model)
+        self.message['model'] = session_model
+        self.save_message()
+        with self.assertRaises(benchmark.BenchmarkError): self.reconcile()
+
     def test_rejects_message_model_mismatch(self):
         self.message['model'] = {**self.model, 'variant': 'low'}
         self.save_message()

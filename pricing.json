@@ -17,7 +17,7 @@
     {"name": "NVIDIA", "tiers": ["Nemotron Ultra", "Nemotron Super"]},
     {"name": "Z.ai", "tiers": ["GLM", "GLM Flash"]},
     {"name": "Xiaomi", "tiers": ["MiMo Flash"]},
-    {"name": "Unattributed", "tiers": ["Beam", "Space Bunny"]}
+    {"name": "Unattributed", "tiers": ["Beam", "Space Bunny", "HungerG"]}
   ],
   "models": {
     "minimax-m3.1-flash-free": {
@@ -226,6 +226,14 @@
       "label": "Beam",
       "family": "Unattributed", "tier": "Beam", "version": "",
       "unpriced": "Free model on OpenCode with no public per-token price."
+    },
+    "hungerg-free": {
+      "label": "HungerG",
+      "family": "Unattributed", "tier": "HungerG", "version": "",
+      "unpriced": "Stealth reasoning model offered free for a limited time on OpenCode Go; no public per-token price.",
+      "source": "https://models.dev/api.json",
+      "checked": "2026-11-24",
+      "note": "Runs select opencode-go/hungerg-free, which exposes no reasoning variants (reasoning_options is empty), so it runs at its default."
     },
     "space-bunny": {
       "label": "Space Bunny",

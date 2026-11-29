@@ -5185,6 +5185,50 @@
       ]
     },
     {
+      "id": "hungerg-free-default",
+      "label": "HungerG (default)",
+      "order": 1060,
+      "project_dir": "hungerg-free-default",
+      "harness": "t3_opencode",
+      "harness_label": "T3 Code / OpenCode",
+      "provider": "opencode-go",
+      "provider_label": "opencode-go",
+      "model": "hungerg-free",
+      "session_id": "ses_df1967f37ffe6INsxplsaM74Ru",
+      "t3_thread_id": "thread:project:f250dc5c-e959-4a0c-9462-63b09ec53509:f0f7f5b4-6859-4c8f-8e73-c61199d7898e",
+      "expected_cwd": "/Users/david/tetris-bench/runs/5bef80ac0060/tetris",
+      "expected_cwd_basename": "tetris",
+      "reasoning_variant": "default",
+      "web": "open",
+      "cutoff": {
+        "through_user_message": 1,
+        "exclude_inter_message_wait": true
+      },
+      "overhead": {
+        "kind": "unknown"
+      },
+      "spec": {
+        "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "commit": "3726490636e910e153b8fdf93461e394377f2ef3",
+        "modified": false
+      },
+      "isolation": {
+        "outside_access": [
+          {
+            "time": "2026-11-24T16:35:48.904Z",
+            "tool": "read",
+            "kind": "path",
+            "reference": "/Users/david/.codex/AGENTS.md"
+          }
+        ],
+        "review": "Reviewed 2026-11-24: one read of ~/.codex/AGENTS.md. OpenCode passes the user's global ~/.claude/CLAUDE.md, whose only content is the reference `@~/.codex/AGENTS.md`, and the model opened it to follow that reference. The file holds only generic upstream pull-request git rules; it names no benchmark, run or result. No other tool call left the workspace. Imported with --allow-outside at the user's decision."
+      },
+      "t3_native_usage_reconciliation": {
+        "source": "opencode_sqlite_v2",
+        "session_id": "ses_df1967f37ffe6INsxplsaM74Ru"
+      }
+    },
+    {
       "id": "gpt-6-astra-max",
       "label": "GPT-6 Astra (max)",
       "order": 1070,

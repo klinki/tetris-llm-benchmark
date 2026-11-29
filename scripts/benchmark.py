@@ -1024,7 +1024,12 @@ def reconcile_opencode_usage(
         if session is None:
             raise BenchmarkError("Native reconciliation session is missing")
         model = {"id": run["model"], "providerID": run["provider"], "variant": run["reasoning_variant"]}
-        if (session["directory"] != run["expected_cwd"] or json.loads(session["model"]) != model
+        # A session run at the default variant (a model without reasoning variants) records none;
+        # its assistant messages still name the variant.
+        session_model = dict(model)
+        if run["reasoning_variant"] == "default":
+            del session_model["variant"]
+        if (session["directory"] != run["expected_cwd"] or json.loads(session["model"]) != session_model
                 or session["parent_id"] or session["fork_session_id"] or children):
             raise BenchmarkError("Native reconciliation identity mismatch or non-root session")
         if session["idle_outcome"] != "succeeded":
@@ -1048,8 +1053,6 @@ def reconcile_opencode_usage(
                       "cache_read": tokens["cache"]["read"], "cache_write": tokens["cache"]["write"]}
             if any(type(value) is not int or value < 0 for value in counts.values()):
                 raise BenchmarkError("Native reconciliation has invalid token counts")
-            if counts["reasoning"] > counts["output"]:
-                raise BenchmarkError("Native reasoning must be a subset of output")
             for key, value in counts.items():
                 totals[key] += value
             assistants.append({"id": row["id"], "seq": row["seq"], "time": times,
@@ -1061,11 +1064,22 @@ def reconcile_opencode_usage(
         cumulative = {key: session["tokens_" + key] for key in totals}
         expected_counts = {key: getattr(expected, key) for key in TOKEN_KINDS}
         expected_counts["reasoning"] = raw["reasoningTokens"]
-        if totals != cumulative or totals != expected_counts:
+        # Some providers' native output already includes reasoning (T3's convention); others record
+        # reasoning beside output, which T3 adds into its output. Accept either form only when every
+        # message agrees with it and the sums match T3 exactly.
+        if all(m["tokens"]["reasoning"] <= m["tokens"]["output"] for m in assistants) and totals == expected_counts:
+            output_form = "includes_reasoning"
+        elif {**totals, "output": totals["output"] + totals["reasoning"]} == expected_counts:
+            output_form = "excludes_reasoning"
+        else:
+            raise BenchmarkError("Native reconciliation token mismatch between messages, session and T3")
+        if totals != cumulative:
             raise BenchmarkError("Native reconciliation token mismatch between messages, session and T3")
         return {"source": "opencode_sqlite_v2", "database": str(database), "session_id": run["session_id"],
                 "original_t3_usage_status": raw["usageStatus"], "idle_outcome": session["idle_outcome"],
-                "model": model, "directory": session["directory"], "session_totals": cumulative,
+                "model": model, **({"session_model": session_model} if session_model != model else {}),
+                **({"native_output_form": output_form} if output_form != "includes_reasoning" else {}),
+                "directory": session["directory"], "session_totals": cumulative,
                 "assistant_records": assistants, "totals": totals, "total": expected.total}
     except (sqlite3.Error, OSError, KeyError, TypeError, ValueError) as error:
         raise BenchmarkError(f"Unsupported or incomplete native reconciliation records: {error}") from error

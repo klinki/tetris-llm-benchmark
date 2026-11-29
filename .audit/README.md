@@ -33,6 +33,38 @@ unchanged server, all copies/processes/logs and the owned preview tab cleaned.
 Passing reproduces the minor as well as conforming behavior. No generation,
 statistics edits, commit/push/PR or archival; parent lifecycle remains separate.
 
+## HungerG default — November 24, 2026
+
+The [independent GPT-6.1 Sol xhigh review](hungerg-default-review.md) scores
+`hungerg-free-default` **7.05**: correctness5.0 / own tests7.5 / code9.0 /
+simplicity8.5 / UX9.0. One SRS major and seven minors: travelling hard-drop
+spin credit, landing clock, gravity remainder, initial/restart bag, partial
+lock top-out, stale next previews and progressive phone panel growth.
+The documented build/start workflow and unchanged27 own tests pass.
+
+The [evidence](hungerg-default-evidence.json) records actual native model/
+effort/session/turn, own review link,16 unchanged delivery hashes (statistics
+excluded), full Node and desktop/390×844 results, and six inspected PNG hashes.
+Coverage includes28 states,48 ordered kick lists,576 first-fitting outcomes,
+100 helper bags/100 live chunks, hold/ghost/drop, lock/cap/descent/contact,
+20-level gravity/60–144Hz, scoring/spins/PC/B2B/combo/HD-SPIN-1, hidden/partial/
+blocked spawn/restart, real keys and seven phone pointer buttons. Baseline
+uninstrumented play independently confirms progressive phone canvas growth.
+All105 older score entries and protected orchestrator changes are preserved.
+
+```sh
+python3 .audit/run-hungerg-default-audit.py --offline
+```
+
+[Runner](run-hungerg-default-audit.py), [engine](hungerg-default-audit.mjs),
+[browser](hungerg-default-browser.cjs). Supports `--engine-only`, intentional
+`--record` and interactive `--review` for PNG inspection before deletion.
+Installed Playwright/Chromium only; no downloads or implementation repairs.
+Random copies and unchanged PORT-aware server on free41000–49999 ports;
+all owned servers, browsers, copies, logs and PNGs cleaned. Passing reproduces
+known defects as well as conforming paths. No generation, usage edits, commit,
+push, PR or archival; parent lifecycle steps remain separate.
+
 ## GPT-6 Astra xhigh — November 19, 2026
 
 The [independent GPT-6.1 Sol xhigh audit](gpt6-astra-xhigh-review.md)
