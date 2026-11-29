@@ -568,6 +568,17 @@ function highlightModel(key) {
 }
 
 // ---------- filters ----------
+const modelInputs = new Map();
+const groupInputs = new Map();
+// A provider's box is checked when all its models are shown, mixed when only some are.
+function syncModelInputs() {
+  for (const [model, box] of modelInputs) box.checked = state.models.has(model);
+  for (const [box, members] of groupInputs) {
+    const shown = members.filter((model) => state.models.has(model)).length;
+    box.checked = shown === members.length;
+    box.indeterminate = shown > 0 && shown < members.length;
+  }
+}
 function chipGroup(title, values, selected, labelOf = (value) => value) {
   const group = htmlEl("div", "filter-group");
   group.append(htmlEl("h3", "", title));
@@ -602,42 +613,69 @@ function buildFilters() {
   actions.append(showAll, showNone);
   group.append(heading, actions);
   const list = htmlEl("ul", "run-list");
-  const inputs = new Map();
   const select = (chosen) => {
     state.models = new Set(chosen);
-    for (const [model, box] of inputs) box.checked = state.models.has(model);
+    syncModelInputs();
     saveModels();
     renderAll();
   };
-  for (const model of models) {
-    const count = runs.filter((run) => modelOf(run) === model).length;
-    const item = htmlEl("li");
+  const hover = (node, key) => {
+    node.addEventListener("pointerenter", () => highlightModel(key));
+    node.addEventListener("pointerleave", () => highlightModel(null));
+    node.addEventListener("focusin", () => highlightModel(key));
+    node.addEventListener("focusout", () => highlightModel(null));
+  };
+  const onlyButton = (name, chosen) => {
+    const only = htmlEl("button", "only", "only");
+    only.type = "button";
+    only.setAttribute("aria-label", `Show only ${name}`);
+    only.addEventListener("click", () => select(chosen));
+    return only;
+  };
+  // Models are grouped under their provider; the provider's box toggles all of its models.
+  const providers = [...new Set(models.map((model) => familyOf(runs.find((run) => modelOf(run) === model))))];
+  for (const provider of providers) {
+    const members = models.filter((model) => familyOf(runs.find((run) => modelOf(run) === model)) === provider);
+    const group = htmlEl("li", "provider");
+    const head = htmlEl("div", "provider-head");
     const label = htmlEl("label");
-    const input = Object.assign(document.createElement("input"), { type: "checkbox", checked: state.models.has(model) });
-    inputs.set(model, input);
-    input.addEventListener("change", () => {
-      if (input.checked) state.models.add(model);
-      else state.models.delete(model);
+    const box = Object.assign(document.createElement("input"), { type: "checkbox" });
+    groupInputs.set(box, members);
+    box.addEventListener("change", () => {
+      for (const model of members) box.checked ? state.models.add(model) : state.models.delete(model);
+      syncModelInputs();
       saveModels();
       renderAll();
     });
-    const run = runs.find((candidate) => modelOf(candidate) === model);
     const swatch = htmlEl("span", "swatch");
-    swatch.style.background = runColor(run);
-    swatch.title = familyOf(run);
-    label.append(input, swatch, htmlEl("span", "run-name", model), htmlEl("span", "run-count", String(count)));
-    item.dataset.modelKey = slug(model);
-    item.addEventListener("pointerenter", () => highlightModel(slug(model)));
-    item.addEventListener("pointerleave", () => highlightModel(null));
-    item.addEventListener("focusin", () => highlightModel(slug(model)));
-    item.addEventListener("focusout", () => highlightModel(null));
-    const only = htmlEl("button", "only", "only");
-    only.type = "button";
-    only.setAttribute("aria-label", `Show only ${model}`);
-    only.addEventListener("click", () => select([model]));
-    item.append(label, only);
-    list.append(item);
+    swatch.style.background = familyColor(provider);
+    const total = runs.filter((run) => familyOf(run) === provider).length;
+    label.append(box, swatch, htmlEl("span", "provider-name", provider), htmlEl("span", "run-count", String(total)));
+    head.append(label, onlyButton(provider, members));
+    const sub = htmlEl("ul", "provider-models");
+    for (const model of members) {
+      const count = runs.filter((run) => modelOf(run) === model).length;
+      const item = htmlEl("li", "model");
+      const modelLabel = htmlEl("label");
+      const input = Object.assign(document.createElement("input"), { type: "checkbox" });
+      modelInputs.set(model, input);
+      input.addEventListener("change", () => {
+        if (input.checked) state.models.add(model);
+        else state.models.delete(model);
+        syncModelInputs();
+        saveModels();
+        renderAll();
+      });
+      modelLabel.append(input, htmlEl("span", "run-name", model), htmlEl("span", "run-count", String(count)));
+      item.dataset.modelKey = slug(model);
+      hover(item, slug(model));
+      item.append(modelLabel, onlyButton(model, [model]));
+      sub.append(item);
+    }
+    group.append(head, sub);
+    list.append(group);
   }
+  syncModelInputs();
   showAll.addEventListener("click", () => select(models));
   showNone.addEventListener("click", () => select([]));
   group.append(list);
@@ -679,9 +717,7 @@ renderAll();
 // Following a link to another model selection on this page changes only the hash.
 addEventListener("hashchange", () => {
   state.models = selectedModels();
-  for (const item of document.querySelectorAll(".run-list li")) {
-    item.querySelector("input").checked = state.models.has(item.querySelector(".run-name").textContent);
-  }
+  syncModelInputs();
   renderAll();
 });
 

@@ -184,13 +184,17 @@ main { min-width: 0; display: grid; gap: 20px; align-content: start; }
 }
 .chip input:checked + span { color: var(--ink); background: var(--wash); border-color: var(--axis); }
 .chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
-.run-list { list-style: none; margin: 0; padding: 0; }
-.run-list li { display: flex; align-items: center; gap: 4px; }
+.run-list, .provider-models { list-style: none; margin: 0; padding: 0; }
+.provider + .provider { margin-top: 6px; }
+.provider-head, .run-list li.model { display: flex; align-items: center; gap: 4px; }
+.provider-head label { font-weight: 600; }
+.provider-models { padding-left: 18px; }
 .run-list label { display: flex; align-items: center; gap: 8px; flex: 1; padding: 3px 0; font-size: 0.875rem; cursor: pointer; }
 .run-list .only { font-size: 0.75rem; border: 0; background: none; color: var(--muted); cursor: pointer; padding: 2px 4px; }
 .run-list .only:hover { color: var(--ink); }
 .run-list input:not(:checked) ~ .run-name { color: var(--muted); }
 .link-button { border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; font-size: 0.8rem; }
+.run-list .provider-head input:not(:checked):not(:indeterminate) ~ .provider-name { color: var(--muted); }
 .run-list .run-count { margin-left: auto; color: var(--muted); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
 .filter-actions { display: flex; gap: 12px; margin: -4px 0 6px; }
 
