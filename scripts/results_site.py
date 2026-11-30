@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
+import hashlib
 import html
 import json
 import os
@@ -106,6 +107,15 @@ def inline_markdown(text: str, repo: str | None) -> str:
     return re.sub(r"`([^`]+)`", r"<code>\1</code>", rendered)
 
 
+ASSETS = Path(__file__).resolve().parent.parent / "site" / "assets"
+
+
+def asset(name: str) -> str:
+    """An asset's URL with a content hash, so browsers fetch it again whenever it changes."""
+    digest = hashlib.sha256((ASSETS / name).read_bytes()).hexdigest()[:10]
+    return f"assets/{name}?v={digest}"
+
+
 def page(title: str, description: str, prefix: str, body: str, scripts: str = "") -> str:
     return f"""<!doctype html>
 <html lang="en">
@@ -115,7 +125,7 @@ def page(title: str, description: str, prefix: str, body: str, scripts: str = ""
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <script>try{{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
-<link rel="stylesheet" href="{prefix}assets/site.css">
+<link rel="stylesheet" href="{prefix}{asset("site.css")}">
 </head>
 <body>
 <header class="topbar">
@@ -125,7 +135,7 @@ def page(title: str, description: str, prefix: str, body: str, scripts: str = ""
 </header>
 {body}
 <footer class="footer">Generated from <a href="{prefix}results.json">results.json</a>. Quality scores come from audited reviews; tokens and time from verified session records.</footer>
-<script src="{prefix}assets/theme.js" defer></script>
+<script src="{prefix}{asset("theme.js")}" defer></script>
 {scripts}
 </body>
 </html>
@@ -157,12 +167,27 @@ def leaderboard_table(runs: list[dict[str, Any]]) -> str:
 </div>"""
 
 
+def effort_controls(key: str) -> str:
+    """The Best / All efforts switch every chart and the leaderboard carry."""
+    return (
+        f'<div class="segmented" role="group" aria-label="Effort levels shown">'
+        f'<button type="button" data-efforts="{key}" data-value="best" aria-pressed="false" '
+        f'title="Each model\'s highest-scoring effort per harness">Best effort</button>'
+        f'<button type="button" data-efforts="{key}" data-value="all" aria-pressed="true">All efforts</button></div>'
+    )
+
+
+def card_head(key: str, title: str, subtitle: str, controls: str = "") -> str:
+    # Controls always sit on their own row under the subtitle.
+    return f"""<div class="card-head">
+    <div><h2 id="{key}-title">{esc(title)}</h2><p class="subtitle">{esc(subtitle)}</p></div>
+    <div class="controls">{effort_controls(key)}{controls}</div>
+  </div>"""
+
+
 def chart_card(key: str, title: str, subtitle: str, controls: str = "") -> str:
     return f"""<section class="card" id="{key}" aria-labelledby="{key}-title">
-  <div class="card-head">
-    <div><h2 id="{key}-title">{esc(title)}</h2><p class="subtitle">{esc(subtitle)}</p></div>
-    <div class="controls">{controls}</div>
-  </div>
+  {card_head(key, title, subtitle, controls)}
   <div class="legend" data-legend="{key}"></div>
   <div class="chart" data-chart="{key}"></div>
 </section>"""
@@ -225,7 +250,7 @@ def index_page(results: dict[str, Any]) -> str:
   {chart_card("time-taken", "Time", "Wall-clock time from the benchmark prompt to the finished implementation.")}
   {chart_card("score-breakdown", "Score breakdown", "Each criterion's weighted contribution to the quality score out of 10.")}
   <section class="card" id="leaderboard" aria-labelledby="leaderboard-title">
-    <div class="card-head"><div><h2 id="leaderboard-title">Leaderboard</h2><p class="subtitle">The same data as a table, following the model, harness and effort filters. Select a run for its details and a playable build.</p></div></div>
+    {card_head("leaderboard", "Leaderboard", "The same data as a table, following the model, harness and effort filters. Select a run for its details and a playable build.")}
     {leaderboard_table(runs)}
   </section>
 </main>
@@ -237,7 +262,7 @@ def index_page(results: dict[str, Any]) -> str:
 </aside>
 </div>"""
     data = json.dumps(results, ensure_ascii=False).replace("</", "<\\/")
-    scripts = f'<script type="application/json" id="results">{data}</script>\n<script type="module" src="assets/charts.js"></script>'
+    scripts = f'<script type="application/json" id="results">{data}</script>\n<script type="module" src="{asset("charts.js")}"></script>'
     return page("Tetris LLM benchmark", "Quality, token use and time of LLM agents building the same Tetris game.", "", body, scripts)
 
 
@@ -448,7 +473,7 @@ def run_page(run: dict[str, Any], results: dict[str, Any], repo: str | None, gam
 </main>"""
     description = f"{run['label']}: quality, bugs, token use and a playable build from the Tetris LLM benchmark."
     return page(f"{run['label']} · Tetris LLM benchmark", description, "../../", body,
-                '<script src="../../assets/run.js" defer></script>')
+                f'<script src="../../{asset("run.js")}" defer></script>')
 
 
 def relativize_urls(index_html: str) -> tuple[str, list[str]]:

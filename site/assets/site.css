@@ -207,9 +207,9 @@ main { min-width: 0; display: grid; gap: 20px; align-content: start; }
   scroll-margin-top: 68px;
   min-width: 0;
 }
-.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: flex-start; }
+.card-head { display: flex; flex-direction: column; gap: 10px; }
 .subtitle { color: var(--ink-2); font-size: 0.875rem; margin: 2px 0 0; }
-.controls { display: flex; gap: 12px; align-items: center; font-size: 0.8rem; color: var(--ink-2); }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: 0.8rem; color: var(--ink-2); }
 .check { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
 .segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
 .segmented button { border: 0; background: none; color: var(--muted); padding: 3px 10px; font-size: 0.8rem; cursor: pointer; }

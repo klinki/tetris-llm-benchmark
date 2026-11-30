@@ -59,7 +59,12 @@ const state = {
   pareto: { "quality-cost": false, "quality-tokens": false, "quality-time": false },
   // Show only the runs on the frontier: none is beaten on both quality and the x-axis value.
   paretoOnly: { "quality-cost": false, "quality-tokens": false, "quality-time": false },
+  // Per chart and the leaderboard: every run, or only each model's highest-scoring effort per harness.
+  efforts: {},
 };
+// The runs that are each model's best effort per harness among the filtered runs; set by renderAll.
+let bestRuns = new Set();
+const isShown = (key, run) => isVisible(run) && (state.efforts[key] !== "best" || bestRuns.has(run.id));
 
 const isVisible = (run) =>
   state.models.has(modelOf(run)) && state.harness.has(run.harness_label) && state.effort.has(run.effort ?? NO_EFFORT);
@@ -236,7 +241,7 @@ function renderScatter(key, { xValue, xLabel, formatX, include = () => true }) {
   const margin = { top: 12, right: narrow ? 16 : 24, bottom: 44, left: 44 };
   const plotW = width - margin.left - margin.right;
   const plotH = height - margin.top - margin.bottom;
-  const visible = runs.filter((run) => isVisible(run) && run.rank !== null && include(run));
+  const visible = runs.filter((run) => isShown(key, run) && run.rank !== null && include(run));
   if (!visible.length) return emptyMessage(svg, width, height, "No ranked runs match the filters.");
 
   const xs = visible.map(xValue);
@@ -484,6 +489,7 @@ function renderSegmentLegend(key, segments) {
 // ---------- page ----------
 function renderAll() {
   hideTooltip();
+  bestRuns = bestEfforts(runs.filter(isVisible));
   renderScatter("quality-cost", {
     xValue: (run) => run.cost.total,
     xLabel: "Estimated API cost",
@@ -497,7 +503,8 @@ function renderAll() {
     formatX: formatMinutes,
   });
 
-  const visible = runs.filter(isVisible);
+  const shown = (key) => runs.filter((run) => isShown(key, run));
+  let visible = shown("cost");
   const costSegments = TOKEN_TYPES.filter((type) => visible.some((run) => run.cost?.parts[type.key] > 0)).map((type) => ({
     ...type,
     value: (run) => run.cost.parts[type.key],
@@ -512,6 +519,7 @@ function renderAll() {
     describe: (row) => `${row.run.label}: estimated ${formatCost(row.total)}`,
   });
 
+  visible = shown("token-use");
   const tokenSegments = TOKEN_TYPES.filter((type) => visible.some((run) => run.tokens[type.key] > 0)).map((type) => ({
     ...type,
     value: (run) => run.tokens[type.key],
@@ -527,7 +535,7 @@ function renderAll() {
   });
 
   renderBars("time-taken", {
-    rows: visible.map((run) => ({ run, total: run.elapsed_ms / 60000 })).sort((a, b) => a.total - b.total),
+    rows: shown("time-taken").map((run) => ({ run, total: run.elapsed_ms / 60000 })).sort((a, b) => a.total - b.total),
     segments: [{ label: "Time", color: runColor, value: (run) => run.elapsed_ms / 60000, format: formatMinutes }],
     formatValue: formatMinutes,
     formatAxis: (value) => `${value}m`,
@@ -542,7 +550,7 @@ function renderAll() {
   }));
   renderSegmentLegend("score-breakdown", criterionSegments);
   renderBars("score-breakdown", {
-    rows: visible.filter((run) => run.rank !== null).map((run) => ({ run, total: run.score })),
+    rows: shown("score-breakdown").filter((run) => run.rank !== null).map((run) => ({ run, total: run.score })),
     segments: criterionSegments,
     formatValue: (value) => value.toFixed(2),
     formatAxis: (value) => String(value),
@@ -552,7 +560,7 @@ function renderAll() {
 
   for (const row of document.querySelectorAll(".leaderboard tbody tr")) {
     const run = runs.find((candidate) => candidate.id === row.dataset.run);
-    row.hidden = !isVisible(run);
+    row.hidden = !isShown("leaderboard", run);
     row.dataset.model = modelKey(run);
   }
   if (highlighted) highlightModel(highlighted);
@@ -685,6 +693,37 @@ function buildFilters() {
   if (matchMedia("(max-width: 900px)").matches) panel.open = false;
 }
 
+// The best run of each model and harness among the visible runs: highest score, then fewest tokens; unscored last.
+function bestEfforts(visible) {
+  const best = new Map();
+  for (const run of visible) {
+    const key = `${modelOf(run)}|${run.harness_label}`;
+    const current = best.get(key);
+    const better = !current
+      || (run.rank !== null && current.rank === null)
+      || (run.rank !== null && (run.score > current.score || (run.score === current.score && run.tokens.total < current.tokens.total)));
+    if (better) best.set(key, run);
+  }
+  return new Set([...best.values()].map((run) => run.id));
+}
+
+function bindEffortControls() {
+  const caption = document.getElementById("leaderboard-caption");
+  for (const button of document.querySelectorAll("[data-efforts]")) {
+    button.addEventListener("click", () => {
+      const key = button.dataset.efforts;
+      state.efforts[key] = button.dataset.value;
+      for (const sibling of document.querySelectorAll(`[data-efforts="${key}"]`)) {
+        sibling.setAttribute("aria-pressed", String(sibling === button));
+      }
+      if (key === "leaderboard") caption.textContent = state.efforts[key] === "best"
+        ? "Each model's best effort per harness, ordered by quality score"
+        : "All runs, ordered by quality score";
+      renderAll();
+    });
+  }
+}
+
 function bindScatterControls() {
   for (const box of document.querySelectorAll("[data-pareto]")) {
     box.addEventListener("change", () => {
@@ -712,6 +751,7 @@ function bindScatterControls() {
 
 buildFilters();
 bindScatterControls();
+bindEffortControls();
 renderAll();
 
 // Following a link to another model selection on this page changes only the hash.
