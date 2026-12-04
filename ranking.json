@@ -3824,6 +3824,40 @@
         }
       ],
       "summary": "Canonical playable Tetris with accessible phone panels; perfect-clear bonuses are absent and airborne time clears an exhausted lock timer"
+    },
+    {
+      "run_id": "minimax-m4-max",
+      "audited": "2026-12-05",
+      "scores": {
+        "correctness": 8.0,
+        "tests": 7.5,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "Landing frames shorten lock delay",
+          "detail": "O(3,17), 990ms in <=16ms steps then16ms/483ms/1ms locks at1490ms instead of1500ms. update charges the whole landing frame as grounded time; actual Chromium RAF agrees."
+        },
+        {
+          "severity": "minor",
+          "title": "Soft-drop entry spends old gravity time",
+          "detail": "O(3,0),800ms normal gravity, Down then1ms gives16 rows/16 points instead of a fresh soft cadence. Paused Down entry also reproduces it. Real keys agree in both viewports."
+        },
+        {
+          "severity": "minor",
+          "title": "No-clear locks receive combo points",
+          "detail": "Single100 followed by a zero-distance no-clear O scores150 instead of100. Tetris/no-clear/Tetris totals2050 instead of2000; B2B-PC totals5250 instead of5200. The scoring helper applies the prior combo to a lock that clears no line."
+        },
+        {
+          "severity": "minor",
+          "title": "Restart reuses a partial old bag",
+          "detail": "Natural top-out with seed42 then real R gives O,Z,J,T,I,S,O as the first seven pieces, six unique types. Seeds1/2/42 all reproduce six unique types in Node; fresh games pass100 bags."
+        }
+      ],
+      "summary": "Playable canonical Tetris with 29 deterministic own tests and a clear responsive canvas; four minor contact, soft-entry, combo-termination and restart-bag defects."
     }
   ]
 }

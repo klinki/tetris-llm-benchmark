@@ -2,6 +2,37 @@
 
 This directory contains the reproducible, repository-safe parts of the audit behind [`RANKING.md`](../RANKING.md). Generated builds, copied `node_modules` trees, temporary web servers, browser profiles, and timestamped Playwright artifacts are intentionally excluded.
 
+## MiniMax M4 max — December 5, 2026
+
+The [independent GPT-6.1 Sol xhigh review](minimax-m4-max-review.md)
+scores `minimax-m4-max` **8.25**: correctness8.0 / own tests7.5 / code9.0 /
+simplicity9.0 / UX8.5. Four minors: landing frames shorten lock delay,
+Down-entry spends old gravity time, no-clear locks receive combo points,
+and restart reuses the partial bag. The responsive canvas fits both sizes.
+Fresh build and all29 unchanged delivered tests pass; all111 earlier scores stay.
+
+[Evidence](minimax-m4-max-evidence.json) records actual reviewer model/effort
+from its own native turn_context, session and review-thread metadata;
+19 unchanged file hashes (statistics excluded); identical Node and desktop/
+390×844 served Chromium results; real keyboard replays; four visually
+inspected screenshot hashes and completed cleanup. Coverage includes28
+canonical states/48 kick lists/576 rotations,100 actual bags, hold/ghost/drop,
+lock/reset/cap/ledge/lower/retained clocks,20 levels/60–144Hz, normal/spin/mini/
+B2B/combo/PC scoring, HD-SPIN-1, hidden/partial/blocked top-out and restart.
+
+```sh
+python3 .audit/run-minimax-m4-max-audit.py --offline
+```
+
+[Runner](run-minimax-m4-max-audit.py), [engine](minimax-m4-max-audit.mjs),
+[browser](minimax-m4-max-browser.cjs). `--engine-only` skips Chromium;
+`--review` pauses for PNG inspection before cleanup. Installed Playwright/
+Chromium, no download. Final free port41000, browser contexts/browser,
+server process group and every random copy/log/screenshot were removed.
+Only emitted accessors, RAF scheduling and forwarding canvas observation
+are added; authored source/tests, HTML, server and application rule bodies
+remain unchanged. Passing reproduces defects as well as conforming behavior.
+
 ## Gemini 4 Neon xhigh, Junie — November 29, 2026
 
 The [independent GPT-6.1 Sol xhigh audit](gemini-4-neon-xhigh-review.md)

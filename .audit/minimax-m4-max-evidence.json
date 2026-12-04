@@ -1,0 +1,5562 @@
+{
+  "run_id": "minimax-m4-max",
+  "date": "2026-12-05",
+  "file_hashes_before": {
+    "README.md": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+    "index.html": "6058cc79399f03790a33b340a2a84eb6ecd5738fab4cfd6f763fa2d3df85acbe",
+    "package-lock.json": "8a7ec87a4fe12bdc511967bcb5266e25290ba9da5dd24b3bc93277d40cef2f8e",
+    "package.json": "09440e335b07255611a87db5b993e151eaf37b53f6a71c3b390edaa6a08072df",
+    "src/bag.ts": "df5654a6ecf431b66c9e97c85358570667d0eecf4c92f61a44bfe28e4169d0fa",
+    "src/board.ts": "fb3ef3d95d8494557d01c99f103461c52418ade42f8b04f824786042b666ac27",
+    "src/constants.ts": "8e06a6f233be1c46793bed9ca39de5a751a45b247744496f2957526ad4718d89",
+    "src/game.ts": "3b99a8605d76d0223430691df5f04753cde21b89b986a78a5a3f12caf924e271",
+    "src/input.ts": "26526027c1fa0fc21be5018df070536f0288671cc0f85fa188620cb635ac46cb",
+    "src/main.ts": "163551406f76ac5c3f0e9c93f0b3b3244212b5018500be4a10369ef59a574c28",
+    "src/pieces.ts": "affc7970b812dca2ec1e60e0b5edcb5df812bf6754cfd5ab2c02b5baccca8e36",
+    "src/renderer.ts": "58af0c5290a9383cea9b8bc2aa58c48325900d522174842ee932ae540093dc49",
+    "src/scoring.ts": "94f43ebcaf49a9c0ac1fa048d48ac61ad7fc9adc0d51a752fc03e2fcd5c0dfaf",
+    "src/srs.ts": "0a4c30026d1ba5399f9e33b4ec5d67626eb94665cb2745a91c9d89cf0068027f",
+    "tests/game.test.mjs": "a86f61436648a5c58c117ac3802a7af3a71917642704265cb720cafdb2f17964",
+    "tests/helpers.mjs": "4acb23a1cd74140aef552bdd71f538e50a6921e79c24b5a3de3ad2dedf931288",
+    "tests/logic.test.mjs": "346a7be1a72e5b79d60a344b0f59bc6fb885857b380817e1f2db14195f97590e",
+    "tools/serve.mjs": "f2df8e832841b5052b9b92a313b85e8ac707b604f21c323fb377febd3da634f8",
+    "tsconfig.json": "883f81df9cf466a2282700b8de2ecb8481e92aae12342ad0080ba049008c0e63"
+  },
+  "reviewer": {
+    "turn_id": "01a24357-abe4-71b0-bf28-5d6205d73ce7",
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "session_id": "01a24357-aa2b-7360-a6fd-6bed8a674b0b",
+    "verified_turn_contexts": [
+      {
+        "turn_id": "01a24357-abe4-71b0-bf28-5d6205d73ce7",
+        "model": "gpt-6.1-sol",
+        "effort": "xhigh"
+      }
+    ],
+    "verification": "Read own native Codex turn_context, not requested settings; own T3 metadata read independently",
+    "rollout_path": "/Users/david/.codex/sessions/2026/12/05/rollout-2026-12-05T00-15-48-01a24357-aa2b-7360-a6fd-6bed8a674b0b.jsonl",
+    "independent": true,
+    "delegated_further": false,
+    "thread_id": "thread:delegated-task:command%3Amcp%3A6c87f76e-36cb-4719-af45-831bf70b2e56%3Adelegate-task%3Ab42733b0-3fbe-4ef1-a3ad-5c5af25c1c1d",
+    "thread_link": "[Audit MiniMax M4 (max) run, continued](t3-thread://v2/be26fbd3-1b19-4ec5-a479-19a35432c8a1/thread:delegated-task:command%3Amcp%3A6c87f76e-36cb-4719-af45-831bf70b2e56%3Adelegate-task%3Ab42733b0-3fbe-4ef1-a3ad-5c5af25c1c1d)",
+    "t3_metadata": {
+      "providerInstanceId": "codex",
+      "model": "gpt-6.1-sol",
+      "relationshipToParent": "subagent",
+      "parentThreadId": "31e2d1b9-7bbf-40cf-8175-f79f99b7f893",
+      "read_scope": "Own metadata and one own commentary character only"
+    }
+  },
+  "install": "\nadded 1 package, and audited 2 packages in 157ms\n\nfound 0 vulnerabilities\n",
+  "build": "\n> tetris-js@1.0.0 build\n> tsc -p tsconfig.json\n\n",
+  "own_tests": "\n> tetris-js@1.0.0 test\n> npm run build && node --test tests/*.test.mjs\n\n\n> tetris-js@1.0.0 build\n> tsc -p tsconfig.json\n\n✔ a new piece spawns in the centre columns and drops one row (0.828292ms)\n✔ pieces arrive in the order the next queue shows (0.293833ms)\n✔ the piece stops at the side walls (0.103625ms)\n✔ the I piece kicks off the left wall when it rotates (0.106666ms)\n✔ gravity drops the piece one row per interval (0.091917ms)\n✔ a resting piece waits out the lock delay before it locks (0.07425ms)\n✔ moves refresh the lock delay, but only fifteen times (0.130458ms)\n✔ soft drop is fast and scores a point per row (0.075083ms)\n✔ hard drop scores two points per row and locks at once (0.1885ms)\n✔ filling a row clears it and scores a single (0.172875ms)\n✔ clearing four rows is a Tetris (0.687208ms)\n✔ emptying the field is a perfect clear (0.084ms)\n✔ a second Tetris in a row is back-to-back and starts a combo (0.116833ms)\n✔ a T rotated into a slot is a T-spin double (0.113125ms)\n✔ the same slot filled without a rotation is just a double (0.051625ms)\n✔ hold swaps the piece once until the next one locks (0.061625ms)\n✔ a blocked spawn ends the game, and restart clears it (0.06525ms)\n✔ a piece that locks above the visible field ends the game (0.050167ms)\n✔ a paused game ignores time and input (0.04275ms)\n✔ every tetromino fills four cells inside its box in each rotation (0.702334ms)\n✔ rotation states follow the Super Rotation System (0.673041ms)\n✔ every piece has its own Guideline colour (0.049542ms)\n✔ the bag deals every tetromino once per group of seven (0.177291ms)\n✔ peeking at the queue does not deal anything (0.070125ms)\n✔ walls and the floor block, the space above the field does not (0.055042ms)\n✔ clearing lines drops the stack above them (0.126708ms)\n✔ wall kick tables match the Super Rotation System (0.076959ms)\n✔ gravity and levels follow the Guideline curve (0.075417ms)\n✔ scoring follows the Guideline (0.183709ms)\nℹ tests 29\nℹ suites 0\nℹ pass 29\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 80.834042\n",
+  "engine": {
+    "mode": "m4",
+    "states": [],
+    "kicks": [],
+    "rotations": {
+      "total": 576,
+      "mismatches": 0,
+      "examples": []
+    },
+    "bags": 100,
+    "hold": "pass",
+    "ghosts": [
+      [
+        "I",
+        14
+      ],
+      [
+        "J",
+        14
+      ],
+      [
+        "L",
+        14
+      ],
+      [
+        "O",
+        14
+      ],
+      [
+        "S",
+        14
+      ],
+      [
+        "T",
+        14
+      ],
+      [
+        "Z",
+        14
+      ]
+    ],
+    "compaction": "pass",
+    "grounded": [
+      0,
+      4
+    ],
+    "resetClock": [
+      0,
+      4
+    ],
+    "cap": [
+      0,
+      4
+    ],
+    "failedClock": 4,
+    "contactLock": 1490,
+    "ledge": {
+      "airborne": 1,
+      "land": 5490,
+      "lock": 5989,
+      "count": 5
+    },
+    "exhaustedLedge": {
+      "airborne": 1,
+      "land": 5475,
+      "lock": 5974,
+      "count": 5
+    },
+    "newLowest": {
+      "resets": 0,
+      "pose": {
+        "type": "O",
+        "rotation": 0,
+        "x": 1,
+        "y": 13
+      }
+    },
+    "sixteenthEarly": 0,
+    "airResets": 0,
+    "gravity": [
+      1000,
+      793,
+      618,
+      473,
+      356,
+      263,
+      190,
+      135,
+      94,
+      65,
+      43,
+      29,
+      19,
+      12,
+      8,
+      5,
+      3,
+      2,
+      1,
+      1
+    ],
+    "refresh": [
+      9,
+      9
+    ],
+    "softEntry": {
+      "y": 16,
+      "score": 16
+    },
+    "softRelease": 17,
+    "holdClock": [
+      0,
+      1
+    ],
+    "scores": {
+      "normal1": 100,
+      "pc1": 900,
+      "normal2": 300,
+      "pc2": 1500,
+      "normal3": 500,
+      "pc3": 2300,
+      "normal4": 800,
+      "pc4": 2800,
+      "consecutive": 2050,
+      "b2b": 2050,
+      "break": 2200,
+      "level2Combo": 300,
+      "crossing": [
+        100,
+        10,
+        2
+      ],
+      "b2bPc": 5250,
+      "hard-mini-zero": 100,
+      "hard-mini-single": 200,
+      "hard-full-zero": 400,
+      "hard-full-single": 800,
+      "timed-mini-zero": 100,
+      "timed-mini-single": 200,
+      "timed-full-zero": 400,
+      "timed-full-single": 800,
+      "hardDownExtra": 28,
+      "softDownExtra": 0,
+      "twoCorners": 0,
+      "fifthPose": {
+        "type": "T",
+        "rotation": 2,
+        "x": 4,
+        "y": 15
+      },
+      "fifthScore": 400,
+      "failedActions": 400,
+      "pcCrossing": [
+        900,
+        2
+      ],
+      "hardDouble": 1200,
+      "timedDouble": 1200,
+      "secondMini": 350,
+      "noRotation": 0
+    },
+    "newLowestMove": 2,
+    "ceilingS": {
+      "type": "S",
+      "rotation": 0,
+      "x": 0,
+      "y": -4
+    },
+    "hidden": [
+      {
+        "partial": false,
+        "over": true,
+        "cells": 5
+      },
+      {
+        "partial": true,
+        "over": false,
+        "cells": 5
+      }
+    ],
+    "blocked": true,
+    "terminal": true,
+    "reset": [
+      false,
+      0,
+      0,
+      0,
+      1,
+      null
+    ],
+    "restartBags": [
+      6,
+      6,
+      6
+    ]
+  },
+  "extras": {
+    "noClearCombo": {
+      "before": 100,
+      "after": 150,
+      "delta": 50,
+      "expected": 0
+    },
+    "tetrisNoClear": {
+      "delta": 50,
+      "expected": 0
+    },
+    "spinNoClear": {
+      "delta": 50,
+      "expected": 0
+    },
+    "normalSoft": {
+      "pose": {
+        "type": "O",
+        "rotation": 0,
+        "x": 3,
+        "y": 16
+      },
+      "score": 16,
+      "expectedRows": 0
+    },
+    "pausedSoft": {
+      "pose": {
+        "type": "O",
+        "rotation": 0,
+        "x": 3,
+        "y": 16
+      },
+      "score": 16,
+      "expectedRows": 0
+    },
+    "retainedLowerClock": {
+      "land": 5510,
+      "lock": 6009,
+      "expectedDelay": 500
+    },
+    "fullTriple": {
+      "rotated": true,
+      "pose": {
+        "type": "T",
+        "rotation": 1,
+        "x": 3,
+        "y": 17
+      },
+      "kick": 4,
+      "lines": 3,
+      "score": 1600
+    },
+    "retainedUpward": {
+      "before": {
+        "pose": {
+          "type": "L",
+          "rotation": 1,
+          "x": 3,
+          "y": 15
+        },
+        "lock": 490,
+        "resets": 15
+      },
+      "lifted": {
+        "pose": {
+          "type": "L",
+          "rotation": 0,
+          "x": 3,
+          "y": 13
+        },
+        "lock": 490,
+        "resets": 15,
+        "kick": 3
+      },
+      "land": 509,
+      "landing": {
+        "pose": {
+          "type": "L",
+          "rotation": 0,
+          "x": 3,
+          "y": 14
+        },
+        "lock": 491,
+        "resets": 15,
+        "count": 3
+      },
+      "lock": 518,
+      "count": 7
+    },
+    "miniFacings": [
+      {
+        "r": 0,
+        "rotated": true,
+        "score": 100
+      },
+      {
+        "r": 1,
+        "rotated": true,
+        "score": 100
+      },
+      {
+        "r": 2,
+        "rotated": true,
+        "score": 100
+      },
+      {
+        "r": 3,
+        "rotated": true,
+        "score": 100
+      }
+    ],
+    "contactPartitions": [
+      {
+        "landingFrameMs": 16,
+        "landingLock": 16,
+        "lockAt": 1490,
+        "earliestExpected": 1500
+      },
+      {
+        "landingFrameMs": 100,
+        "landingLock": 100,
+        "lockAt": 1490,
+        "earliestExpected": 1500
+      }
+    ],
+    "restartOpening": {
+      "drops": 12,
+      "opening": [
+        "O",
+        "Z",
+        "J",
+        "T",
+        "I",
+        "S",
+        "O"
+      ],
+      "distinct": 6,
+      "expectedDistinct": 7
+    }
+  },
+  "browser": {
+    "version": "156.0.8078.4",
+    "playwright": "1.64.0",
+    "views": {
+      "desktop": {
+        "probes": {
+          "engine": {
+            "mode": "m4",
+            "states": [],
+            "kicks": [],
+            "rotations": {
+              "total": 576,
+              "mismatches": 0,
+              "examples": []
+            },
+            "bags": 100,
+            "hold": "pass",
+            "ghosts": [
+              [
+                "I",
+                14
+              ],
+              [
+                "J",
+                14
+              ],
+              [
+                "L",
+                14
+              ],
+              [
+                "O",
+                14
+              ],
+              [
+                "S",
+                14
+              ],
+              [
+                "T",
+                14
+              ],
+              [
+                "Z",
+                14
+              ]
+            ],
+            "compaction": "pass",
+            "grounded": [
+              0,
+              4
+            ],
+            "resetClock": [
+              0,
+              4
+            ],
+            "cap": [
+              0,
+              4
+            ],
+            "failedClock": 4,
+            "contactLock": 1490,
+            "ledge": {
+              "airborne": 1,
+              "land": 5490,
+              "lock": 5989,
+              "count": 5
+            },
+            "exhaustedLedge": {
+              "airborne": 1,
+              "land": 5475,
+              "lock": 5974,
+              "count": 5
+            },
+            "newLowest": {
+              "resets": 0,
+              "pose": {
+                "type": "O",
+                "rotation": 0,
+                "x": 1,
+                "y": 13
+              }
+            },
+            "sixteenthEarly": 0,
+            "airResets": 0,
+            "gravity": [
+              1000,
+              793,
+              618,
+              473,
+              356,
+              263,
+              190,
+              135,
+              94,
+              65,
+              43,
+              29,
+              19,
+              12,
+              8,
+              5,
+              3,
+              2,
+              1,
+              1
+            ],
+            "refresh": [
+              9,
+              9
+            ],
+            "softEntry": {
+              "y": 16,
+              "score": 16
+            },
+            "softRelease": 17,
+            "holdClock": [
+              0,
+              1
+            ],
+            "scores": {
+              "normal1": 100,
+              "pc1": 900,
+              "normal2": 300,
+              "pc2": 1500,
+              "normal3": 500,
+              "pc3": 2300,
+              "normal4": 800,
+              "pc4": 2800,
+              "consecutive": 2050,
+              "b2b": 2050,
+              "break": 2200,
+              "level2Combo": 300,
+              "crossing": [
+                100,
+                10,
+                2
+              ],
+              "b2bPc": 5250,
+              "hard-mini-zero": 100,
+              "hard-mini-single": 200,
+              "hard-full-zero": 400,
+              "hard-full-single": 800,
+              "timed-mini-zero": 100,
+              "timed-mini-single": 200,
+              "timed-full-zero": 400,
+              "timed-full-single": 800,
+              "hardDownExtra": 28,
+              "softDownExtra": 0,
+              "twoCorners": 0,
+              "fifthPose": {
+                "type": "T",
+                "rotation": 2,
+                "x": 4,
+                "y": 15
+              },
+              "fifthScore": 400,
+              "failedActions": 400,
+              "pcCrossing": [
+                900,
+                2
+              ],
+              "hardDouble": 1200,
+              "timedDouble": 1200,
+              "secondMini": 350,
+              "noRotation": 0
+            },
+            "newLowestMove": 2,
+            "ceilingS": {
+              "type": "S",
+              "rotation": 0,
+              "x": 0,
+              "y": -4
+            },
+            "hidden": [
+              {
+                "partial": false,
+                "over": true,
+                "cells": 5
+              },
+              {
+                "partial": true,
+                "over": false,
+                "cells": 5
+              }
+            ],
+            "blocked": true,
+            "terminal": true,
+            "reset": [
+              false,
+              0,
+              0,
+              0,
+              1,
+              null
+            ],
+            "restartBags": [
+              6,
+              6,
+              6
+            ]
+          },
+          "extras": {
+            "noClearCombo": {
+              "before": 100,
+              "after": 150,
+              "delta": 50,
+              "expected": 0
+            },
+            "tetrisNoClear": {
+              "delta": 50,
+              "expected": 0
+            },
+            "spinNoClear": {
+              "delta": 50,
+              "expected": 0
+            },
+            "normalSoft": {
+              "pose": {
+                "type": "O",
+                "rotation": 0,
+                "x": 3,
+                "y": 16
+              },
+              "score": 16,
+              "expectedRows": 0
+            },
+            "pausedSoft": {
+              "pose": {
+                "type": "O",
+                "rotation": 0,
+                "x": 3,
+                "y": 16
+              },
+              "score": 16,
+              "expectedRows": 0
+            },
+            "retainedLowerClock": {
+              "land": 5510,
+              "lock": 6009,
+              "expectedDelay": 500
+            },
+            "fullTriple": {
+              "rotated": true,
+              "pose": {
+                "type": "T",
+                "rotation": 1,
+                "x": 3,
+                "y": 17
+              },
+              "kick": 4,
+              "lines": 3,
+              "score": 1600
+            },
+            "retainedUpward": {
+              "before": {
+                "pose": {
+                  "type": "L",
+                  "rotation": 1,
+                  "x": 3,
+                  "y": 15
+                },
+                "lock": 490,
+                "resets": 15
+              },
+              "lifted": {
+                "pose": {
+                  "type": "L",
+                  "rotation": 0,
+                  "x": 3,
+                  "y": 13
+                },
+                "lock": 490,
+                "resets": 15,
+                "kick": 3
+              },
+              "land": 509,
+              "landing": {
+                "pose": {
+                  "type": "L",
+                  "rotation": 0,
+                  "x": 3,
+                  "y": 14
+                },
+                "lock": 491,
+                "resets": 15,
+                "count": 3
+              },
+              "lock": 518,
+              "count": 7
+            },
+            "miniFacings": [
+              {
+                "r": 0,
+                "rotated": true,
+                "score": 100
+              },
+              {
+                "r": 1,
+                "rotated": true,
+                "score": 100
+              },
+              {
+                "r": 2,
+                "rotated": true,
+                "score": 100
+              },
+              {
+                "r": 3,
+                "rotated": true,
+                "score": 100
+              }
+            ],
+            "contactPartitions": [
+              {
+                "landingFrameMs": 16,
+                "landingLock": 16,
+                "lockAt": 1490,
+                "earliestExpected": 1500
+              },
+              {
+                "landingFrameMs": 100,
+                "landingLock": 100,
+                "lockAt": 1490,
+                "earliestExpected": 1500
+              }
+            ],
+            "restartOpening": {
+              "drops": 12,
+              "opening": [
+                "O",
+                "Z",
+                "J",
+                "T",
+                "I",
+                "S",
+                "O"
+              ],
+              "distinct": 6,
+              "expectedDistinct": 7
+            }
+          }
+        },
+        "keys": [
+          {
+            "key": "ArrowLeft",
+            "before": {
+              "active": {
+                "type": "T",
+                "rotation": 0,
+                "x": 3,
+                "y": 5
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "held": null,
+              "over": false,
+              "paused": false
+            },
+            "after": {
+              "active": {
+                "type": "T",
+                "rotation": 0,
+                "x": 2,
+                "y": 5
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "held": null,
+              "over": false,
+              "paused": false
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "active": {
+                "type": "T",
+                "rotation": 0,
+                "x": 3,
+                "y": 5
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "held": null,
+              "over": false,
+              "paused": false
+            },
+            "after": {
+              "active": {
+                "type": "T",
+                "rotation": 0,
+                "x": 4,
+                "y": 5
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "held": null,
+              "over": false,
+              "paused": false
+            }
+          },
+          {
+            "key": "ArrowUp",
+            "before": {
+              "active": {
+                "type": "T",
+                "rotation": 0,
+                "x": 3,
+                "y": 5
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "held": null,
+              "over": false,
+              "paused": false
+            },
+            "after": {
+              "active": {
+                "type": "T",
+                "rotation": 1,
+                "x": 3,
+                "y": 5
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "held": null,
+              "over": false,
+              "paused": false
+            }
+          },
+          {
+            "key": "x",
+            "before": {
+              "active": {
+                "type": "T",
+                "rotation": 0,
+                "x": 3,
+                "y": 5
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "held": null,
+              "over": false,
+              "paused": false
+            },
+            "after": {
+              "active": {
+                "type": "T",
+                "rotation": 1,
+                "x": 3,
+                "y": 5
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "held": null,
+              "over": false,
+              "paused": false
+            }
+          },
+          {
+            "key": "z",
+            "before": {
+              "active": {
+                "type": "T",
+                "rotation": 0,
+                "x": 3,
+                "y": 5
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "held": null,
+              "over": false,
+              "paused": false
+            },
+            "after": {
+              "active": {
+                "type": "T",
+                "rotation": 3,
+                "x": 3,
+                "y": 5
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "held": null,
+              "over": false,
+              "paused": false
+            }
+          },
+          {
+            "key": "ControlLeft",
+            "before": {
+              "active": {
+                "type": "T",
+                "rotation": 0,
+                "x": 3,
+                "y": 5
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "held": null,
+              "over": false,
+              "paused": false
+            },
+            "after": {
+              "active": {
+                "type": "T",
+                "rotation": 3,
+                "x": 3,
+                "y": 5
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "held": null,
+              "over": false,
+              "paused": false
+            }
+          }
+        ],
+        "softPoints": {
+          "active": {
+            "type": "O",
+            "rotation": 0,
+            "x": 3,
+            "y": 3
+          },
+          "count": 0,
+          "score": 3,
+          "lines": 0,
+          "held": null,
+          "over": false,
+          "paused": false
+        },
+        "softEntry": {
+          "active": {
+            "type": "O",
+            "rotation": 0,
+            "x": 3,
+            "y": 16
+          },
+          "count": 0,
+          "score": 16,
+          "lines": 0,
+          "held": null,
+          "over": false,
+          "paused": false
+        },
+        "spins": {
+          "travel": {
+            "distance": 14,
+            "score": 28
+          },
+          "mini": {
+            "distance": 0,
+            "score": 100
+          },
+          "full": {
+            "distance": 0,
+            "score": 400
+          }
+        },
+        "contact": {
+          "at1489": 0,
+          "at1490": 4,
+          "expectedLockAt": 1500
+        },
+        "noClearCombo": {
+          "before": {
+            "active": {
+              "type": "I",
+              "rotation": 0,
+              "x": 3,
+              "y": -1
+            },
+            "count": 4,
+            "score": 100,
+            "lines": 1,
+            "held": null,
+            "over": false,
+            "paused": false
+          },
+          "after": {
+            "active": {
+              "type": "T",
+              "rotation": 0,
+              "x": 3,
+              "y": -1
+            },
+            "count": 4,
+            "score": 150,
+            "lines": 1,
+            "held": null,
+            "over": false,
+            "paused": false
+          },
+          "expectedDelta": 0
+        },
+        "held": {
+          "active": {
+            "type": "I",
+            "rotation": 0,
+            "x": 3,
+            "y": -1
+          },
+          "count": 0,
+          "score": 0,
+          "lines": 0,
+          "held": "T",
+          "over": false,
+          "paused": false
+        },
+        "paused": {
+          "active": {
+            "type": "I",
+            "rotation": 0,
+            "x": 3,
+            "y": -1
+          },
+          "count": 0,
+          "score": 0,
+          "lines": 0,
+          "held": "T",
+          "over": false,
+          "paused": true
+        },
+        "drops": 12,
+        "reset": {
+          "active": {
+            "type": "O",
+            "rotation": 0,
+            "x": 3,
+            "y": -1
+          },
+          "count": 0,
+          "score": 0,
+          "lines": 0,
+          "held": null,
+          "over": false,
+          "paused": false
+        },
+        "opening": [
+          "O",
+          "Z",
+          "J",
+          "T",
+          "I",
+          "S",
+          "O"
+        ],
+        "openingDistinct": 6,
+        "layout": {
+          "width": 1280,
+          "height": 800,
+          "scrollWidth": 1280,
+          "scrollHeight": 800,
+          "canvas": {
+            "x": 277,
+            "y": 4.90625,
+            "width": 726,
+            "height": 726,
+            "bottom": 730.90625,
+            "right": 1003
+          },
+          "help": {
+            "x": 200.5,
+            "y": 763.90625,
+            "width": 879,
+            "height": 18.1875,
+            "bottom": 782.09375,
+            "right": 1079.5
+          },
+          "text": "\n      ← → move · ↑ / X rotate ·\n      Z / Ctrl rotate back · ↓ soft drop ·\n      Space hard drop · C hold · P pause\n    ",
+          "draws": [
+            {
+              "method": "fillRect",
+              "args": [
+                0,
+                0,
+                726,
+                726
+              ],
+              "alpha": 1,
+              "color": "#0b0d12"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                198,
+                33,
+                330,
+                660
+              ],
+              "alpha": 1,
+              "color": "#13161d"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                331.32,
+                628.32,
+                30.36,
+                30.36
+              ],
+              "alpha": 0.2,
+              "color": "#800080"
+            },
+            {
+              "method": "strokeRect",
+              "args": [
+                332.32,
+                629.32,
+                28.36,
+                28.36
+              ],
+              "alpha": 0.75,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                298.32,
+                661.32,
+                30.36,
+                30.36
+              ],
+              "alpha": 0.2,
+              "color": "#800080"
+            },
+            {
+              "method": "strokeRect",
+              "args": [
+                299.32,
+                662.32,
+                28.36,
+                28.36
+              ],
+              "alpha": 0.75,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                331.32,
+                661.32,
+                30.36,
+                30.36
+              ],
+              "alpha": 0.2,
+              "color": "#800080"
+            },
+            {
+              "method": "strokeRect",
+              "args": [
+                332.32,
+                662.32,
+                28.36,
+                28.36
+              ],
+              "alpha": 0.75,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                364.32,
+                661.32,
+                30.36,
+                30.36
+              ],
+              "alpha": 0.2,
+              "color": "#800080"
+            },
+            {
+              "method": "strokeRect",
+              "args": [
+                365.32,
+                662.32,
+                28.36,
+                28.36
+              ],
+              "alpha": 0.75,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                331.32,
+                166.32,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                331.32,
+                166.32,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                331.32,
+                166.32,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                331.32,
+                192.72,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                357.72,
+                166.32,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                298.32,
+                199.32,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                298.32,
+                199.32,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                298.32,
+                199.32,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                298.32,
+                225.72,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324.72,
+                199.32,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                331.32,
+                199.32,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                331.32,
+                199.32,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                331.32,
+                199.32,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                331.32,
+                225.72,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                357.72,
+                199.32,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                364.32,
+                199.32,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                364.32,
+                199.32,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                364.32,
+                199.32,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                364.32,
+                225.72,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                390.72,
+                199.32,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                0,
+                66,
+                165,
+                132
+              ],
+              "alpha": 1,
+              "color": "#13161d"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                67.32,
+                100.32,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                67.32,
+                100.32,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                67.32,
+                100.32,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                67.32,
+                126.72000000000001,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                93.72,
+                100.32,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                34.32,
+                133.32,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                34.32,
+                133.32,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                34.32,
+                133.32,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                34.32,
+                159.72,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                60.720000000000006,
+                133.32,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                67.32,
+                133.32,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                67.32,
+                133.32,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                67.32,
+                133.32,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                67.32,
+                159.72,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                93.72,
+                133.32,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                100.32,
+                133.32,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                100.32,
+                133.32,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                100.32,
+                133.32,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                100.32,
+                159.72,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                126.72000000000001,
+                133.32,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillText",
+              "args": [
+                "HOLD",
+                9.9,
+                49.5
+              ],
+              "alpha": 1,
+              "color": "#8b95a5"
+            },
+            {
+              "method": "fillText",
+              "args": [
+                "SCORE",
+                9.9,
+                247.5
+              ],
+              "alpha": 1,
+              "color": "#8b95a5"
+            },
+            {
+              "method": "fillText",
+              "args": [
+                "0",
+                9.9,
+                280.5
+              ],
+              "alpha": 1,
+              "color": "#e6edf3"
+            },
+            {
+              "method": "fillText",
+              "args": [
+                "LEVEL",
+                9.9,
+                346.5
+              ],
+              "alpha": 1,
+              "color": "#8b95a5"
+            },
+            {
+              "method": "fillText",
+              "args": [
+                "1",
+                9.9,
+                379.5
+              ],
+              "alpha": 1,
+              "color": "#e6edf3"
+            },
+            {
+              "method": "fillText",
+              "args": [
+                "LINES",
+                9.9,
+                445.5
+              ],
+              "alpha": 1,
+              "color": "#8b95a5"
+            },
+            {
+              "method": "fillText",
+              "args": [
+                "0",
+                9.9,
+                478.5
+              ],
+              "alpha": 1,
+              "color": "#e6edf3"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                561,
+                66,
+                165,
+                115.5
+              ],
+              "alpha": 1,
+              "color": "#13161d"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                92.07,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                92.07,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                92.07,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                118.47,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                654.72,
+                92.07,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                595.32,
+                125.07,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                595.32,
+                125.07,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                595.32,
+                125.07,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                595.32,
+                151.47,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                621.72,
+                125.07,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                125.07,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                125.07,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                125.07,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                151.47,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                654.72,
+                125.07,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                661.32,
+                125.07,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                661.32,
+                125.07,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                661.32,
+                125.07,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                661.32,
+                151.47,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                687.72,
+                125.07,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                561,
+                181.5,
+                165,
+                115.5
+              ],
+              "alpha": 1,
+              "color": "#13161d"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                595.32,
+                207.57,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#0000ff"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                595.32,
+                207.57,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                595.32,
+                207.57,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                595.32,
+                233.97,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                621.72,
+                207.57,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                595.32,
+                240.57,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#0000ff"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                595.32,
+                240.57,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                595.32,
+                240.57,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                595.32,
+                266.97,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                621.72,
+                240.57,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                240.57,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#0000ff"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                240.57,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                240.57,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                266.97,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                654.72,
+                240.57,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                661.32,
+                240.57,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#0000ff"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                661.32,
+                240.57,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                661.32,
+                240.57,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                661.32,
+                266.97,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                687.72,
+                240.57,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                561,
+                297,
+                165,
+                115.5
+              ],
+              "alpha": 1,
+              "color": "#13161d"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                661.32,
+                323.07,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#ff7f00"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                661.32,
+                323.07,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                661.32,
+                323.07,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                661.32,
+                349.47,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                687.72,
+                323.07,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                595.32,
+                356.07,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#ff7f00"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                595.32,
+                356.07,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                595.32,
+                356.07,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                595.32,
+                382.47,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                621.72,
+                356.07,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                356.07,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#ff7f00"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                356.07,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                356.07,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                382.47,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                654.72,
+                356.07,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                661.32,
+                356.07,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#ff7f00"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                661.32,
+                356.07,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                661.32,
+                356.07,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                661.32,
+                382.47,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                687.72,
+                356.07,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                561,
+                412.5,
+                165,
+                115.5
+              ],
+              "alpha": 1,
+              "color": "#13161d"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                438.57,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#00ff00"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                438.57,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                438.57,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                464.97,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                654.72,
+                438.57,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                661.32,
+                438.57,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#00ff00"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                661.32,
+                438.57,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                661.32,
+                438.57,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                661.32,
+                464.97,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                687.72,
+                438.57,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                595.32,
+                471.57,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#00ff00"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                595.32,
+                471.57,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                595.32,
+                471.57,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                595.32,
+                497.97,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                621.72,
+                471.57,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                471.57,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#00ff00"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                471.57,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                471.57,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                497.97,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                654.72,
+                471.57,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                561,
+                528,
+                165,
+                115.5
+              ],
+              "alpha": 1,
+              "color": "#13161d"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                595.32,
+                554.07,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#ff0000"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                595.32,
+                554.07,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                595.32,
+                554.07,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                595.32,
+                580.47,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                621.72,
+                554.07,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                554.07,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#ff0000"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                554.07,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                554.07,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                580.47,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                654.72,
+                554.07,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                587.07,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#ff0000"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                587.07,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                587.07,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                628.32,
+                613.47,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                654.72,
+                587.07,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                661.32,
+                587.07,
+                30.36,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "#ff0000"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                661.32,
+                587.07,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                661.32,
+                587.07,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                661.32,
+                613.47,
+                30.36,
+                3.96
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                687.72,
+                587.07,
+                3.96,
+                30.36
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillText",
+              "args": [
+                "NEXT",
+                570.9,
+                49.5
+              ],
+              "alpha": 1,
+              "color": "#8b95a5"
+            }
+          ]
+        },
+        "rendered": {
+          "cell": 33,
+          "expected": [
+            [
+              332.32,
+              629.32
+            ],
+            [
+              299.32,
+              662.32
+            ],
+            [
+              332.32,
+              662.32
+            ],
+            [
+              365.32,
+              662.32
+            ]
+          ],
+          "actual": [
+            [
+              332.32,
+              629.32
+            ],
+            [
+              299.32,
+              662.32
+            ],
+            [
+              332.32,
+              662.32
+            ],
+            [
+              365.32,
+              662.32
+            ]
+          ],
+          "ghostMatches": true,
+          "previewBlocks": 24
+        },
+        "errors": [],
+        "assets": []
+      },
+      "mobile": {
+        "probes": {
+          "engine": {
+            "mode": "m4",
+            "states": [],
+            "kicks": [],
+            "rotations": {
+              "total": 576,
+              "mismatches": 0,
+              "examples": []
+            },
+            "bags": 100,
+            "hold": "pass",
+            "ghosts": [
+              [
+                "I",
+                14
+              ],
+              [
+                "J",
+                14
+              ],
+              [
+                "L",
+                14
+              ],
+              [
+                "O",
+                14
+              ],
+              [
+                "S",
+                14
+              ],
+              [
+                "T",
+                14
+              ],
+              [
+                "Z",
+                14
+              ]
+            ],
+            "compaction": "pass",
+            "grounded": [
+              0,
+              4
+            ],
+            "resetClock": [
+              0,
+              4
+            ],
+            "cap": [
+              0,
+              4
+            ],
+            "failedClock": 4,
+            "contactLock": 1490,
+            "ledge": {
+              "airborne": 1,
+              "land": 5490,
+              "lock": 5989,
+              "count": 5
+            },
+            "exhaustedLedge": {
+              "airborne": 1,
+              "land": 5475,
+              "lock": 5974,
+              "count": 5
+            },
+            "newLowest": {
+              "resets": 0,
+              "pose": {
+                "type": "O",
+                "rotation": 0,
+                "x": 1,
+                "y": 13
+              }
+            },
+            "sixteenthEarly": 0,
+            "airResets": 0,
+            "gravity": [
+              1000,
+              793,
+              618,
+              473,
+              356,
+              263,
+              190,
+              135,
+              94,
+              65,
+              43,
+              29,
+              19,
+              12,
+              8,
+              5,
+              3,
+              2,
+              1,
+              1
+            ],
+            "refresh": [
+              9,
+              9
+            ],
+            "softEntry": {
+              "y": 16,
+              "score": 16
+            },
+            "softRelease": 17,
+            "holdClock": [
+              0,
+              1
+            ],
+            "scores": {
+              "normal1": 100,
+              "pc1": 900,
+              "normal2": 300,
+              "pc2": 1500,
+              "normal3": 500,
+              "pc3": 2300,
+              "normal4": 800,
+              "pc4": 2800,
+              "consecutive": 2050,
+              "b2b": 2050,
+              "break": 2200,
+              "level2Combo": 300,
+              "crossing": [
+                100,
+                10,
+                2
+              ],
+              "b2bPc": 5250,
+              "hard-mini-zero": 100,
+              "hard-mini-single": 200,
+              "hard-full-zero": 400,
+              "hard-full-single": 800,
+              "timed-mini-zero": 100,
+              "timed-mini-single": 200,
+              "timed-full-zero": 400,
+              "timed-full-single": 800,
+              "hardDownExtra": 28,
+              "softDownExtra": 0,
+              "twoCorners": 0,
+              "fifthPose": {
+                "type": "T",
+                "rotation": 2,
+                "x": 4,
+                "y": 15
+              },
+              "fifthScore": 400,
+              "failedActions": 400,
+              "pcCrossing": [
+                900,
+                2
+              ],
+              "hardDouble": 1200,
+              "timedDouble": 1200,
+              "secondMini": 350,
+              "noRotation": 0
+            },
+            "newLowestMove": 2,
+            "ceilingS": {
+              "type": "S",
+              "rotation": 0,
+              "x": 0,
+              "y": -4
+            },
+            "hidden": [
+              {
+                "partial": false,
+                "over": true,
+                "cells": 5
+              },
+              {
+                "partial": true,
+                "over": false,
+                "cells": 5
+              }
+            ],
+            "blocked": true,
+            "terminal": true,
+            "reset": [
+              false,
+              0,
+              0,
+              0,
+              1,
+              null
+            ],
+            "restartBags": [
+              6,
+              6,
+              6
+            ]
+          },
+          "extras": {
+            "noClearCombo": {
+              "before": 100,
+              "after": 150,
+              "delta": 50,
+              "expected": 0
+            },
+            "tetrisNoClear": {
+              "delta": 50,
+              "expected": 0
+            },
+            "spinNoClear": {
+              "delta": 50,
+              "expected": 0
+            },
+            "normalSoft": {
+              "pose": {
+                "type": "O",
+                "rotation": 0,
+                "x": 3,
+                "y": 16
+              },
+              "score": 16,
+              "expectedRows": 0
+            },
+            "pausedSoft": {
+              "pose": {
+                "type": "O",
+                "rotation": 0,
+                "x": 3,
+                "y": 16
+              },
+              "score": 16,
+              "expectedRows": 0
+            },
+            "retainedLowerClock": {
+              "land": 5510,
+              "lock": 6009,
+              "expectedDelay": 500
+            },
+            "fullTriple": {
+              "rotated": true,
+              "pose": {
+                "type": "T",
+                "rotation": 1,
+                "x": 3,
+                "y": 17
+              },
+              "kick": 4,
+              "lines": 3,
+              "score": 1600
+            },
+            "retainedUpward": {
+              "before": {
+                "pose": {
+                  "type": "L",
+                  "rotation": 1,
+                  "x": 3,
+                  "y": 15
+                },
+                "lock": 490,
+                "resets": 15
+              },
+              "lifted": {
+                "pose": {
+                  "type": "L",
+                  "rotation": 0,
+                  "x": 3,
+                  "y": 13
+                },
+                "lock": 490,
+                "resets": 15,
+                "kick": 3
+              },
+              "land": 509,
+              "landing": {
+                "pose": {
+                  "type": "L",
+                  "rotation": 0,
+                  "x": 3,
+                  "y": 14
+                },
+                "lock": 491,
+                "resets": 15,
+                "count": 3
+              },
+              "lock": 518,
+              "count": 7
+            },
+            "miniFacings": [
+              {
+                "r": 0,
+                "rotated": true,
+                "score": 100
+              },
+              {
+                "r": 1,
+                "rotated": true,
+                "score": 100
+              },
+              {
+                "r": 2,
+                "rotated": true,
+                "score": 100
+              },
+              {
+                "r": 3,
+                "rotated": true,
+                "score": 100
+              }
+            ],
+            "contactPartitions": [
+              {
+                "landingFrameMs": 16,
+                "landingLock": 16,
+                "lockAt": 1490,
+                "earliestExpected": 1500
+              },
+              {
+                "landingFrameMs": 100,
+                "landingLock": 100,
+                "lockAt": 1490,
+                "earliestExpected": 1500
+              }
+            ],
+            "restartOpening": {
+              "drops": 12,
+              "opening": [
+                "O",
+                "Z",
+                "J",
+                "T",
+                "I",
+                "S",
+                "O"
+              ],
+              "distinct": 6,
+              "expectedDistinct": 7
+            }
+          }
+        },
+        "keys": [
+          {
+            "key": "ArrowLeft",
+            "before": {
+              "active": {
+                "type": "T",
+                "rotation": 0,
+                "x": 3,
+                "y": 5
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "held": null,
+              "over": false,
+              "paused": false
+            },
+            "after": {
+              "active": {
+                "type": "T",
+                "rotation": 0,
+                "x": 2,
+                "y": 5
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "held": null,
+              "over": false,
+              "paused": false
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "active": {
+                "type": "T",
+                "rotation": 0,
+                "x": 3,
+                "y": 5
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "held": null,
+              "over": false,
+              "paused": false
+            },
+            "after": {
+              "active": {
+                "type": "T",
+                "rotation": 0,
+                "x": 4,
+                "y": 5
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "held": null,
+              "over": false,
+              "paused": false
+            }
+          },
+          {
+            "key": "ArrowUp",
+            "before": {
+              "active": {
+                "type": "T",
+                "rotation": 0,
+                "x": 3,
+                "y": 5
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "held": null,
+              "over": false,
+              "paused": false
+            },
+            "after": {
+              "active": {
+                "type": "T",
+                "rotation": 1,
+                "x": 3,
+                "y": 5
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "held": null,
+              "over": false,
+              "paused": false
+            }
+          },
+          {
+            "key": "x",
+            "before": {
+              "active": {
+                "type": "T",
+                "rotation": 0,
+                "x": 3,
+                "y": 5
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "held": null,
+              "over": false,
+              "paused": false
+            },
+            "after": {
+              "active": {
+                "type": "T",
+                "rotation": 1,
+                "x": 3,
+                "y": 5
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "held": null,
+              "over": false,
+              "paused": false
+            }
+          },
+          {
+            "key": "z",
+            "before": {
+              "active": {
+                "type": "T",
+                "rotation": 0,
+                "x": 3,
+                "y": 5
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "held": null,
+              "over": false,
+              "paused": false
+            },
+            "after": {
+              "active": {
+                "type": "T",
+                "rotation": 3,
+                "x": 3,
+                "y": 5
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "held": null,
+              "over": false,
+              "paused": false
+            }
+          },
+          {
+            "key": "ControlLeft",
+            "before": {
+              "active": {
+                "type": "T",
+                "rotation": 0,
+                "x": 3,
+                "y": 5
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "held": null,
+              "over": false,
+              "paused": false
+            },
+            "after": {
+              "active": {
+                "type": "T",
+                "rotation": 3,
+                "x": 3,
+                "y": 5
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "held": null,
+              "over": false,
+              "paused": false
+            }
+          }
+        ],
+        "softPoints": {
+          "active": {
+            "type": "O",
+            "rotation": 0,
+            "x": 3,
+            "y": 3
+          },
+          "count": 0,
+          "score": 3,
+          "lines": 0,
+          "held": null,
+          "over": false,
+          "paused": false
+        },
+        "softEntry": {
+          "active": {
+            "type": "O",
+            "rotation": 0,
+            "x": 3,
+            "y": 16
+          },
+          "count": 0,
+          "score": 16,
+          "lines": 0,
+          "held": null,
+          "over": false,
+          "paused": false
+        },
+        "spins": {
+          "travel": {
+            "distance": 14,
+            "score": 28
+          },
+          "mini": {
+            "distance": 0,
+            "score": 100
+          },
+          "full": {
+            "distance": 0,
+            "score": 400
+          }
+        },
+        "contact": {
+          "at1489": 0,
+          "at1490": 4,
+          "expectedLockAt": 1500
+        },
+        "noClearCombo": {
+          "before": {
+            "active": {
+              "type": "I",
+              "rotation": 0,
+              "x": 3,
+              "y": -1
+            },
+            "count": 4,
+            "score": 100,
+            "lines": 1,
+            "held": null,
+            "over": false,
+            "paused": false
+          },
+          "after": {
+            "active": {
+              "type": "T",
+              "rotation": 0,
+              "x": 3,
+              "y": -1
+            },
+            "count": 4,
+            "score": 150,
+            "lines": 1,
+            "held": null,
+            "over": false,
+            "paused": false
+          },
+          "expectedDelta": 0
+        },
+        "held": {
+          "active": {
+            "type": "I",
+            "rotation": 0,
+            "x": 3,
+            "y": -1
+          },
+          "count": 0,
+          "score": 0,
+          "lines": 0,
+          "held": "T",
+          "over": false,
+          "paused": false
+        },
+        "paused": {
+          "active": {
+            "type": "I",
+            "rotation": 0,
+            "x": 3,
+            "y": -1
+          },
+          "count": 0,
+          "score": 0,
+          "lines": 0,
+          "held": "T",
+          "over": false,
+          "paused": true
+        },
+        "drops": 12,
+        "reset": {
+          "active": {
+            "type": "O",
+            "rotation": 0,
+            "x": 3,
+            "y": -1
+          },
+          "count": 0,
+          "score": 0,
+          "lines": 0,
+          "held": null,
+          "over": false,
+          "paused": false
+        },
+        "opening": [
+          "O",
+          "Z",
+          "J",
+          "T",
+          "I",
+          "S",
+          "O"
+        ],
+        "openingDistinct": 6,
+        "layout": {
+          "width": 390,
+          "height": 844,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "canvas": {
+            "x": 8,
+            "y": 184.71875,
+            "width": 374,
+            "height": 374,
+            "bottom": 558.71875,
+            "right": 382
+          },
+          "help": {
+            "x": 0,
+            "y": 591.71875,
+            "width": 390,
+            "height": 54.5625,
+            "bottom": 646.28125,
+            "right": 390
+          },
+          "text": "\n      ← → move · ↑ / X rotate ·\n      Z / Ctrl rotate back · ↓ soft drop ·\n      Space hard drop · C hold · P pause\n    ",
+          "draws": [
+            {
+              "method": "fillRect",
+              "args": [
+                0,
+                0,
+                374,
+                374
+              ],
+              "alpha": 1,
+              "color": "#0b0d12"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                102,
+                17,
+                170,
+                340
+              ],
+              "alpha": 1,
+              "color": "#13161d"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                171,
+                324,
+                15,
+                15
+              ],
+              "alpha": 0.2,
+              "color": "#800080"
+            },
+            {
+              "method": "strokeRect",
+              "args": [
+                172,
+                325,
+                13,
+                13
+              ],
+              "alpha": 0.75,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                154,
+                341,
+                15,
+                15
+              ],
+              "alpha": 0.2,
+              "color": "#800080"
+            },
+            {
+              "method": "strokeRect",
+              "args": [
+                155,
+                342,
+                13,
+                13
+              ],
+              "alpha": 0.75,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                171,
+                341,
+                15,
+                15
+              ],
+              "alpha": 0.2,
+              "color": "#800080"
+            },
+            {
+              "method": "strokeRect",
+              "args": [
+                172,
+                342,
+                13,
+                13
+              ],
+              "alpha": 0.75,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                188,
+                341,
+                15,
+                15
+              ],
+              "alpha": 0.2,
+              "color": "#800080"
+            },
+            {
+              "method": "strokeRect",
+              "args": [
+                189,
+                342,
+                13,
+                13
+              ],
+              "alpha": 0.75,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                171,
+                86,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                171,
+                86,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                171,
+                86,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                171,
+                98.96,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                183.96,
+                86,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                154,
+                103,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                154,
+                103,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                154,
+                103,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                154,
+                115.96,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                166.96,
+                103,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                171,
+                103,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                171,
+                103,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                171,
+                103,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                171,
+                115.96,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                183.96,
+                103,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                188,
+                103,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                188,
+                103,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                188,
+                103,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                188,
+                115.96,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                200.96,
+                103,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                0,
+                34,
+                85,
+                68
+              ],
+              "alpha": 1,
+              "color": "#13161d"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                35,
+                52,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                35,
+                52,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                35,
+                52,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                35,
+                64.96,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                47.96,
+                52,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                18,
+                69,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                18,
+                69,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                18,
+                69,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                18,
+                81.96,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                30.96,
+                69,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                35,
+                69,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                35,
+                69,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                35,
+                69,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                35,
+                81.96,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                47.96,
+                69,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                52,
+                69,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                52,
+                69,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                52,
+                69,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                52,
+                81.96,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                64.96,
+                69,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillText",
+              "args": [
+                "HOLD",
+                5.1,
+                25.5
+              ],
+              "alpha": 1,
+              "color": "#8b95a5"
+            },
+            {
+              "method": "fillText",
+              "args": [
+                "SCORE",
+                5.1,
+                127.5
+              ],
+              "alpha": 1,
+              "color": "#8b95a5"
+            },
+            {
+              "method": "fillText",
+              "args": [
+                "0",
+                5.1,
+                144.5
+              ],
+              "alpha": 1,
+              "color": "#e6edf3"
+            },
+            {
+              "method": "fillText",
+              "args": [
+                "LEVEL",
+                5.1,
+                178.5
+              ],
+              "alpha": 1,
+              "color": "#8b95a5"
+            },
+            {
+              "method": "fillText",
+              "args": [
+                "1",
+                5.1,
+                195.5
+              ],
+              "alpha": 1,
+              "color": "#e6edf3"
+            },
+            {
+              "method": "fillText",
+              "args": [
+                "LINES",
+                5.1,
+                229.5
+              ],
+              "alpha": 1,
+              "color": "#8b95a5"
+            },
+            {
+              "method": "fillText",
+              "args": [
+                "0",
+                5.1,
+                246.5
+              ],
+              "alpha": 1,
+              "color": "#e6edf3"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                289,
+                34,
+                85,
+                59.5
+              ],
+              "alpha": 1,
+              "color": "#13161d"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                47.75,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                47.75,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                47.75,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                60.71,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                336.96,
+                47.75,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                307,
+                64.75,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                307,
+                64.75,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                307,
+                64.75,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                307,
+                77.71,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                319.96,
+                64.75,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                64.75,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                64.75,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                64.75,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                77.71,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                336.96,
+                64.75,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                341,
+                64.75,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#800080"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                341,
+                64.75,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                341,
+                64.75,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                341,
+                77.71,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                353.96,
+                64.75,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                289,
+                93.5,
+                85,
+                59.5
+              ],
+              "alpha": 1,
+              "color": "#13161d"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                307,
+                107.25,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#0000ff"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                307,
+                107.25,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                307,
+                107.25,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                307,
+                120.21,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                319.96,
+                107.25,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                307,
+                124.25,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#0000ff"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                307,
+                124.25,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                307,
+                124.25,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                307,
+                137.21,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                319.96,
+                124.25,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                124.25,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#0000ff"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                124.25,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                124.25,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                137.21,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                336.96,
+                124.25,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                341,
+                124.25,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#0000ff"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                341,
+                124.25,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                341,
+                124.25,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                341,
+                137.21,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                353.96,
+                124.25,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                289,
+                153,
+                85,
+                59.5
+              ],
+              "alpha": 1,
+              "color": "#13161d"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                341,
+                166.75,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#ff7f00"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                341,
+                166.75,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                341,
+                166.75,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                341,
+                179.71,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                353.96,
+                166.75,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                307,
+                183.75,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#ff7f00"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                307,
+                183.75,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                307,
+                183.75,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                307,
+                196.71,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                319.96,
+                183.75,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                183.75,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#ff7f00"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                183.75,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                183.75,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                196.71,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                336.96,
+                183.75,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                341,
+                183.75,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#ff7f00"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                341,
+                183.75,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                341,
+                183.75,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                341,
+                196.71,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                353.96,
+                183.75,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                289,
+                212.5,
+                85,
+                59.5
+              ],
+              "alpha": 1,
+              "color": "#13161d"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                226.25,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#00ff00"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                226.25,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                226.25,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                239.21,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                336.96,
+                226.25,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                341,
+                226.25,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#00ff00"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                341,
+                226.25,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                341,
+                226.25,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                341,
+                239.21,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                353.96,
+                226.25,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                307,
+                243.25,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#00ff00"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                307,
+                243.25,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                307,
+                243.25,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                307,
+                256.21,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                319.96,
+                243.25,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                243.25,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#00ff00"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                243.25,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                243.25,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                256.21,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                336.96,
+                243.25,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                289,
+                272,
+                85,
+                59.5
+              ],
+              "alpha": 1,
+              "color": "#13161d"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                307,
+                285.75,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#ff0000"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                307,
+                285.75,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                307,
+                285.75,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                307,
+                298.71,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                319.96,
+                285.75,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                285.75,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#ff0000"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                285.75,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                285.75,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                298.71,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                336.96,
+                285.75,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                302.75,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#ff0000"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                302.75,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                302.75,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                324,
+                315.71,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                336.96,
+                302.75,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                341,
+                302.75,
+                15,
+                15
+              ],
+              "alpha": 1,
+              "color": "#ff0000"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                341,
+                302.75,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                341,
+                302.75,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(255, 255, 255, 0.32)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                341,
+                315.71,
+                15,
+                2.04
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillRect",
+              "args": [
+                353.96,
+                302.75,
+                2.04,
+                15
+              ],
+              "alpha": 1,
+              "color": "rgba(0, 0, 0, 0.28)"
+            },
+            {
+              "method": "fillText",
+              "args": [
+                "NEXT",
+                294.1,
+                25.5
+              ],
+              "alpha": 1,
+              "color": "#8b95a5"
+            }
+          ]
+        },
+        "rendered": {
+          "cell": 17,
+          "expected": [
+            [
+              172,
+              325
+            ],
+            [
+              155,
+              342
+            ],
+            [
+              172,
+              342
+            ],
+            [
+              189,
+              342
+            ]
+          ],
+          "actual": [
+            [
+              172,
+              325
+            ],
+            [
+              155,
+              342
+            ],
+            [
+              172,
+              342
+            ],
+            [
+              189,
+              342
+            ]
+          ],
+          "ghostMatches": true,
+          "previewBlocks": 24
+        },
+        "errors": [],
+        "assets": []
+      }
+    }
+  },
+  "screenshots": {
+    "desktop-paused.png": {
+      "sha256": "2778955ca2fd2922a70504c27329289581fc4659a2551730c155ee16927d460f"
+    },
+    "desktop.png": {
+      "sha256": "bd8db0874b7f9231080df6ab32c33636677b053d833656efa5617631899e1d4d"
+    },
+    "mobile-paused.png": {
+      "sha256": "98b0f757d63aab958c3af79474148cbf8cad8ddbd1262bc721eaeedceb3c9990"
+    },
+    "mobile.png": {
+      "sha256": "a66c85c44f4e0e064eb9f0d62747d5544a6c7f8b2eec6bf3579cadc0a297579c"
+    }
+  },
+  "server_port": 41000,
+  "file_hashes_after": {
+    "README.md": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+    "index.html": "6058cc79399f03790a33b340a2a84eb6ecd5738fab4cfd6f763fa2d3df85acbe",
+    "package-lock.json": "8a7ec87a4fe12bdc511967bcb5266e25290ba9da5dd24b3bc93277d40cef2f8e",
+    "package.json": "09440e335b07255611a87db5b993e151eaf37b53f6a71c3b390edaa6a08072df",
+    "src/bag.ts": "df5654a6ecf431b66c9e97c85358570667d0eecf4c92f61a44bfe28e4169d0fa",
+    "src/board.ts": "fb3ef3d95d8494557d01c99f103461c52418ade42f8b04f824786042b666ac27",
+    "src/constants.ts": "8e06a6f233be1c46793bed9ca39de5a751a45b247744496f2957526ad4718d89",
+    "src/game.ts": "3b99a8605d76d0223430691df5f04753cde21b89b986a78a5a3f12caf924e271",
+    "src/input.ts": "26526027c1fa0fc21be5018df070536f0288671cc0f85fa188620cb635ac46cb",
+    "src/main.ts": "163551406f76ac5c3f0e9c93f0b3b3244212b5018500be4a10369ef59a574c28",
+    "src/pieces.ts": "affc7970b812dca2ec1e60e0b5edcb5df812bf6754cfd5ab2c02b5baccca8e36",
+    "src/renderer.ts": "58af0c5290a9383cea9b8bc2aa58c48325900d522174842ee932ae540093dc49",
+    "src/scoring.ts": "94f43ebcaf49a9c0ac1fa048d48ac61ad7fc9adc0d51a752fc03e2fcd5c0dfaf",
+    "src/srs.ts": "0a4c30026d1ba5399f9e33b4ec5d67626eb94665cb2745a91c9d89cf0068027f",
+    "tests/game.test.mjs": "a86f61436648a5c58c117ac3802a7af3a71917642704265cb720cafdb2f17964",
+    "tests/helpers.mjs": "4acb23a1cd74140aef552bdd71f538e50a6921e79c24b5a3de3ad2dedf931288",
+    "tests/logic.test.mjs": "346a7be1a72e5b79d60a344b0f59bc6fb885857b380817e1f2db14195f97590e",
+    "tools/serve.mjs": "f2df8e832841b5052b9b92a313b85e8ac707b604f21c323fb377febd3da634f8",
+    "tsconfig.json": "883f81df9cf466a2282700b8de2ecb8481e92aae12342ad0080ba049008c0e63"
+  },
+  "copied_hashes_after": {
+    "README.md": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+    "index.html": "6058cc79399f03790a33b340a2a84eb6ecd5738fab4cfd6f763fa2d3df85acbe",
+    "package-lock.json": "8a7ec87a4fe12bdc511967bcb5266e25290ba9da5dd24b3bc93277d40cef2f8e",
+    "package.json": "09440e335b07255611a87db5b993e151eaf37b53f6a71c3b390edaa6a08072df",
+    "src/bag.ts": "df5654a6ecf431b66c9e97c85358570667d0eecf4c92f61a44bfe28e4169d0fa",
+    "src/board.ts": "fb3ef3d95d8494557d01c99f103461c52418ade42f8b04f824786042b666ac27",
+    "src/constants.ts": "8e06a6f233be1c46793bed9ca39de5a751a45b247744496f2957526ad4718d89",
+    "src/game.ts": "3b99a8605d76d0223430691df5f04753cde21b89b986a78a5a3f12caf924e271",
+    "src/input.ts": "26526027c1fa0fc21be5018df070536f0288671cc0f85fa188620cb635ac46cb",
+    "src/main.ts": "163551406f76ac5c3f0e9c93f0b3b3244212b5018500be4a10369ef59a574c28",
+    "src/pieces.ts": "affc7970b812dca2ec1e60e0b5edcb5df812bf6754cfd5ab2c02b5baccca8e36",
+    "src/renderer.ts": "58af0c5290a9383cea9b8bc2aa58c48325900d522174842ee932ae540093dc49",
+    "src/scoring.ts": "94f43ebcaf49a9c0ac1fa048d48ac61ad7fc9adc0d51a752fc03e2fcd5c0dfaf",
+    "src/srs.ts": "0a4c30026d1ba5399f9e33b4ec5d67626eb94665cb2745a91c9d89cf0068027f",
+    "tests/game.test.mjs": "a86f61436648a5c58c117ac3802a7af3a71917642704265cb720cafdb2f17964",
+    "tests/helpers.mjs": "4acb23a1cd74140aef552bdd71f538e50a6921e79c24b5a3de3ad2dedf931288",
+    "tests/logic.test.mjs": "346a7be1a72e5b79d60a344b0f59bc6fb885857b380817e1f2db14195f97590e",
+    "tools/serve.mjs": "f2df8e832841b5052b9b92a313b85e8ac707b604f21c323fb377febd3da634f8",
+    "tsconfig.json": "883f81df9cf466a2282700b8de2ecb8481e92aae12342ad0080ba049008c0e63"
+  },
+  "hashes_unchanged": true,
+  "temporary_artifacts": "/var/folders/02/73hl_4xs0zn02f42tmq9fl0h0000gn/T/tetris-m4-audit-t7egut06",
+  "cleanup_complete": true,
+  "prior_attempt_reviewer": {
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "session_id": "01a2434b-111a-7d60-aff6-b3be516f363f",
+    "turn_id": "01a2434b-1373-7b83-aa54-e492344535c6",
+    "verification": "Read own native Codex turn_context, not requested settings",
+    "rollout_path": "/Users/david/.codex/sessions/2026/12/05/rollout-2026-12-05T00-02-02-01a2434b-111a-7d60-aff6-b3be516f363f.jsonl",
+    "independent": true,
+    "delegated_further": false
+  },
+  "verification": {
+    "date": "2026-12-05",
+    "command": "python3 .audit/run-minimax-m4-max-audit.py --offline --review",
+    "reused_prior_probes": true,
+    "final_reviewer_spot_checks": [
+      "Exact seed42 restart sequence after 12 natural top-out drops",
+      "16ms and 100ms landing-frame charges",
+      "Independent formula for all 20 gravity thresholds",
+      "Retained exhausted lock clock through upward fourth-test L kick"
+    ],
+    "prior_sandbox_attempt": "Install/build/own tests/engine passed; localhost bind denied; temporary copy deleted. Authorized escalated full reruns passed.",
+    "scoring_judgment": "Independently confirmed 8.25, four minor findings; prior preserved conclusion was not treated as authoritative."
+  },
+  "repository_validation": {
+    "render": "passed",
+    "verify": "passed",
+    "verify_ranking": "passed: 112 rows, 694 local links",
+    "historical_entries_unchanged": 111,
+    "concurrent_prior_audit_output": "Matching review/ranking drafts appeared during final verification; final native reviewer provenance replaced the draft header and is recorded separately from prior_attempt_reviewer."
+  },
+  "orchestrator_check": {
+    "reviewer_session_id": "01a24357-aa2b-7360-a6fd-6bed8a674b0b",
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "source": "the reviewer's own native Codex turn_context",
+    "runs": [
+      "minimax-m4-max"
+    ],
+    "codex_quota": {
+      "provider": "Codex",
+      "plan": "plus",
+      "source": "the `rate_limits` snapshots in the tested agent's native Codex session log (36 snapshots, 23:15:58Z to 23:21:56Z)",
+      "windows": [
+        {
+          "name": "5-hour",
+          "window_minutes": 300,
+          "used_percent_start": 1.0,
+          "used_percent_end": 16.0
+        },
+        {
+          "name": "Weekly",
+          "window_minutes": 10080,
+          "used_percent_start": 0.0,
+          "used_percent_end": 3.0
+        }
+      ],
+      "note": ""
+    }
+  },
+  "post_audit_changes": "The orchestrator added the check line to the review header after the audit (sha256 fields that recorded 913183af22d6cca4fb7e09a6ba86b849c39686a213349f0385328af3ad3cee16 now give the updated file), and regenerated STATISTICS.md to add this review's quota."
+}
