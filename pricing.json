@@ -8,7 +8,7 @@
     {"name": "OpenAI", "tiers": ["Astra", "Sol", "Terra", "Luna"]},
     {"name": "Anthropic", "tiers": ["Fable", "Opus", "Sonnet", "Haiku"]},
     {"name": "Meta", "tiers": ["Muse Spark"]},
-    {"name": "MiniMax", "tiers": ["M Flash"]},
+    {"name": "MiniMax", "tiers": ["M", "M Flash"]},
     {"name": "Alibaba", "tiers": ["Qwen Max", "Qwen Flash"]},
     {"name": "DeepSeek", "tiers": ["Pro", "Flash"]},
     {"name": "Google", "tiers": ["Gemini"]},
@@ -20,6 +20,14 @@
     {"name": "Unattributed", "tiers": ["Beam", "Space Bunny", "HungerG"]}
   ],
   "models": {
+    "minimax-m4": {
+      "label": "MiniMax M4",
+      "family": "MiniMax", "tier": "M", "version": "4",
+      "prices": {"input": 0.8, "cache_read": 0.05, "cache_write": null, "output": 3.1},
+      "evidence": "official",
+      "source": "https://platform.minimax.io/docs/pricing/overview.md",
+      "note": "Runs select opencode-go/minimax-m4. MiniMax standard pay-as-you-go rates; the OpenCode Go subscription charge is separate from this paid API comparison estimate."
+    },
     "minimax-m3.1-flash-free": {
       "label": "MiniMax M3.1 Flash",
       "family": "MiniMax", "tier": "M Flash", "version": "3.1",

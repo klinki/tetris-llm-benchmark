@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TetrisJS</title>
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        overflow: hidden;
+        background: #0b0d12;
+        color: #8b95a5;
+        font: 13px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      }
+
+      canvas {
+        display: block;
+      }
+
+      kbd {
+        padding: 1px 5px;
+        border: 1px solid #2b313c;
+        border-radius: 4px;
+        color: #e6edf3;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game" aria-label="Tetris playfield"></canvas>
+    <p>
+      <kbd>&larr;</kbd> <kbd>&rarr;</kbd> move &middot; <kbd>&uarr;</kbd> / <kbd>X</kbd> rotate &middot;
+      <kbd>Z</kbd> / <kbd>Ctrl</kbd> rotate back &middot; <kbd>&darr;</kbd> soft drop &middot;
+      <kbd>Space</kbd> hard drop &middot; <kbd>C</kbd> hold &middot; <kbd>P</kbd> pause
+    </p>
+    <script type="module" src="./dist/main.js"></script>
+  </body>
+</html>
