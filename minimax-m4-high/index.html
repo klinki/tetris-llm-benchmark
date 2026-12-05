@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tetris</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <aside class="panel">
+        <h2>Hold</h2>
+        <canvas id="hold" class="preview"></canvas>
+        <dl class="stats">
+          <div>
+            <dt>Score</dt>
+            <dd id="score">0</dd>
+          </div>
+          <div>
+            <dt>Level</dt>
+            <dd id="level">1</dd>
+          </div>
+          <div>
+            <dt>Lines</dt>
+            <dd id="lines">0</dd>
+          </div>
+        </dl>
+        <p id="chain" class="chain"></p>
+      </aside>
+
+      <section class="stage">
+        <canvas id="board"></canvas>
+        <div id="toast" class="toast"></div>
+        <div id="overlay" class="overlay" hidden>
+          <p id="overlay-title" class="overlay-title"></p>
+          <p id="overlay-hint" class="overlay-hint"></p>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <h2>Next</h2>
+        <canvas id="next" class="preview"></canvas>
+      </aside>
+    </main>
+
+    <footer class="controls">
+      <span><kbd>&larr;</kbd><kbd>&rarr;</kbd> move</span>
+      <span><kbd>&uarr;</kbd> / <kbd>X</kbd> rotate</span>
+      <span><kbd>Z</kbd> / <kbd>Ctrl</kbd> rotate back</span>
+      <span><kbd>&darr;</kbd> soft drop</span>
+      <span><kbd>Space</kbd> hard drop</span>
+      <span><kbd>C</kbd> hold</span>
+      <span><kbd>P</kbd> pause</span>
+      <span><kbd>R</kbd> restart</span>
+    </footer>
+
+    <script type="module" src="dist/main.js"></script>
+  </body>
+</html>

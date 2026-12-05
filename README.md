@@ -139,6 +139,7 @@ remain recorded completion steps.
 | 112 | [Beam (low)](beam-free-low/STATISTICS.md) | `beam-free` | `low` | T3 Code / OpenCode | **2.95** | 82,729 | — | 16.402s | Basic falling blocks; missing hold/ghost/next/SRS, incomplete scoring, wrong gravity and broken restart |
 | — | [MiniMax M4 (low)](minimax-m4-low/STATISTICS.md) | `minimax-m4` | `low` | T3 Code / OpenCode | Pending | 1,030,675 | $0.16 | 5m 13.959s | Not ranked yet |
 | — | [MiniMax M4 (medium)](minimax-m4-medium/STATISTICS.md) | `minimax-m4` | `medium` | T3 Code / OpenCode | Pending | 1,219,890 | $0.20 | 6m 10.545s | Not ranked yet |
+| — | [MiniMax M4 (high)](minimax-m4-high/STATISTICS.md) | `minimax-m4` | `high` | T3 Code / OpenCode | Pending | 2,075,681 | $0.36 | 11m 30.532s | Not ranked yet |
 
 **† Claude Opus 5.5 (medium, original):** Kept as a reference. This original medium run worked inside the benchmark repository and read its README, including the results table with other runs' scores and main defects, before implementing; it may have realized it was being rated, so it is not an independent comparison. The isolated re-run, Claude Opus 5.5 (medium), is the comparable medium result.
 
