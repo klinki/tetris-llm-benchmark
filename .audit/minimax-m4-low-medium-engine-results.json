@@ -1,0 +1,794 @@
+{
+  "low": {
+    "engine": {
+      "mode": "low4",
+      "states": [],
+      "kicks": [],
+      "rotations": {
+        "total": 576,
+        "mismatches": 0,
+        "examples": []
+      },
+      "bags": 100,
+      "hold": "pass",
+      "ghosts": [
+        [
+          "I",
+          14
+        ],
+        [
+          "J",
+          14
+        ],
+        [
+          "L",
+          14
+        ],
+        [
+          "O",
+          14
+        ],
+        [
+          "S",
+          14
+        ],
+        [
+          "T",
+          14
+        ],
+        [
+          "Z",
+          14
+        ]
+      ],
+      "compaction": "pass",
+      "grounded": [
+        0,
+        4
+      ],
+      "resetClock": [
+        0,
+        4
+      ],
+      "cap": [
+        0,
+        4
+      ],
+      "failedClock": 4,
+      "contactLock": 1490,
+      "ledge": {
+        "airborne": 1,
+        "land": 5490,
+        "lock": 5989,
+        "count": 5
+      },
+      "exhaustedLedge": {
+        "airborne": 1,
+        "land": 5475,
+        "lock": 5974,
+        "count": 5
+      },
+      "newLowest": {
+        "resets": 0,
+        "pose": {
+          "type": "O",
+          "rotation": 0,
+          "x": 1,
+          "y": 13
+        }
+      },
+      "sixteenthEarly": 0,
+      "airResets": 0,
+      "gravity": [
+        1000,
+        793,
+        618,
+        473,
+        356,
+        263,
+        190,
+        135,
+        94,
+        65,
+        43,
+        29,
+        19,
+        12,
+        8,
+        5,
+        3,
+        2,
+        1,
+        1
+      ],
+      "refresh": [
+        9,
+        9
+      ],
+      "softEntry": {
+        "y": 16,
+        "score": 16
+      },
+      "softRelease": 17,
+      "holdClock": [
+        0,
+        1
+      ],
+      "scores": {
+        "normal1": 100,
+        "pc1": 900,
+        "normal2": 300,
+        "pc2": 1500,
+        "normal3": 500,
+        "pc3": 2300,
+        "normal4": 800,
+        "pc4": 2800,
+        "consecutive": 1650,
+        "b2b": 1600,
+        "break": 1750,
+        "level2Combo": 300,
+        "crossing": [
+          100,
+          10,
+          2
+        ],
+        "b2bPc": 3600,
+        "hard-mini-zero": 0,
+        "hard-mini-single": 100,
+        "hard-full-zero": 0,
+        "hard-full-single": 100,
+        "timed-mini-zero": 100,
+        "timed-mini-single": 200,
+        "timed-full-zero": 400,
+        "timed-full-single": 800,
+        "hardDownExtra": 28,
+        "softDownExtra": 0,
+        "twoCorners": 0,
+        "fifthPose": {
+          "type": "T",
+          "rotation": 2,
+          "x": 4,
+          "y": 15
+        },
+        "fifthScore": 0,
+        "failedActions": 0,
+        "pcCrossing": [
+          900,
+          2
+        ],
+        "hardDouble": 300,
+        "timedDouble": 1200,
+        "secondMini": 150,
+        "noRotation": 0
+      },
+      "newLowestMove": 2,
+      "ceilingS": {
+        "type": "S",
+        "rotation": 0,
+        "x": 0,
+        "y": -4
+      },
+      "hidden": [
+        {
+          "partial": false,
+          "over": false,
+          "cells": 5
+        },
+        {
+          "partial": true,
+          "over": false,
+          "cells": 5
+        }
+      ],
+      "blocked": true,
+      "terminal": true,
+      "reset": [
+        false,
+        0,
+        0,
+        0,
+        1,
+        null
+      ],
+      "restartBags": [
+        6,
+        5,
+        5
+      ]
+    },
+    "extras": {
+      "noClearCombo": {
+        "before": 100,
+        "after": 100,
+        "delta": 0,
+        "expected": 0
+      },
+      "tetrisNoClear": {
+        "delta": 0,
+        "expected": 0
+      },
+      "spinNoClear": {
+        "delta": 0,
+        "expected": 0
+      },
+      "normalSoft": {
+        "pose": {
+          "type": "O",
+          "rotation": 0,
+          "x": 3,
+          "y": 16
+        },
+        "score": 16,
+        "expectedRows": 0
+      },
+      "retainedLowerClock": {
+        "land": 5510,
+        "lock": 6009,
+        "expectedDelay": 500
+      },
+      "fullTriple": {
+        "rotated": true,
+        "pose": {
+          "type": "T",
+          "rotation": 1,
+          "x": 3,
+          "y": 17
+        },
+        "kick": 4,
+        "lines": 3,
+        "score": 500
+      },
+      "retainedUpward": {
+        "before": {
+          "pose": {
+            "type": "L",
+            "rotation": 1,
+            "x": 3,
+            "y": 15
+          },
+          "lock": 490,
+          "resets": 15
+        },
+        "lifted": {
+          "pose": {
+            "type": "L",
+            "rotation": 0,
+            "x": 3,
+            "y": 13
+          },
+          "lock": 490,
+          "resets": 15,
+          "kick": 3
+        },
+        "land": 509,
+        "landing": {
+          "pose": {
+            "type": "L",
+            "rotation": 0,
+            "x": 3,
+            "y": 14
+          },
+          "lock": 1,
+          "resets": 15,
+          "count": 3
+        },
+        "lock": 1008,
+        "count": 7
+      },
+      "miniFacings": [
+        {
+          "r": 0,
+          "rotated": true,
+          "score": 0
+        },
+        {
+          "r": 1,
+          "rotated": true,
+          "score": 0
+        },
+        {
+          "r": 2,
+          "rotated": true,
+          "score": 0
+        },
+        {
+          "r": 3,
+          "rotated": true,
+          "score": 0
+        }
+      ],
+      "contactPartitions": [
+        {
+          "landingFrameMs": 16,
+          "landingLock": 16,
+          "lockAt": 1490,
+          "earliestExpected": 1500
+        },
+        {
+          "landingFrameMs": 100,
+          "landingLock": 100,
+          "lockAt": 1490,
+          "earliestExpected": 1500
+        }
+      ],
+      "restartOpening": {
+        "drops": 12,
+        "opening": [
+          "O",
+          "L",
+          "L",
+          "J",
+          "T",
+          "I",
+          "O"
+        ],
+        "distinct": 5,
+        "expectedDistinct": 7
+      }
+    },
+    "more": {
+      "softEntry800": {
+        "after1": {
+          "pose": {
+            "type": "O",
+            "rotation": 0,
+            "x": 3,
+            "y": 16
+          },
+          "score": 16
+        },
+        "after10": {
+          "pose": {
+            "type": "O",
+            "rotation": 0,
+            "x": 3,
+            "y": 16
+          },
+          "score": 16
+        }
+      },
+      "softEntry990": {
+        "after1": {
+          "pose": {
+            "type": "O",
+            "rotation": 0,
+            "x": 3,
+            "y": 18
+          },
+          "score": 18
+        },
+        "after10": {
+          "pose": {
+            "type": "O",
+            "rotation": 0,
+            "x": 3,
+            "y": 18
+          },
+          "score": 18
+        }
+      },
+      "spawnHidden": {
+        "spawn": {
+          "type": "O",
+          "rotation": 0,
+          "x": 3,
+          "y": -2
+        },
+        "before": {
+          "type": "O",
+          "rotation": 0,
+          "x": -1,
+          "y": -2
+        },
+        "after": {
+          "type": "I",
+          "rotation": 0,
+          "x": 3,
+          "y": -2
+        },
+        "over": false,
+        "count": 8
+      },
+      "consecutivePc": [
+        {
+          "delta": 2800,
+          "b2b": false,
+          "level": 1
+        },
+        {
+          "delta": 2850,
+          "b2b": false,
+          "level": 1
+        }
+      ],
+      "airMoves": {
+        "lockResets": 0
+      }
+    }
+  },
+  "medium": {
+    "engine": {
+      "mode": "medium4",
+      "states": [],
+      "kicks": [],
+      "rotations": {
+        "total": 576,
+        "mismatches": 0,
+        "examples": []
+      },
+      "bags": 100,
+      "hold": "pass",
+      "ghosts": [
+        [
+          "I",
+          14
+        ],
+        [
+          "J",
+          14
+        ],
+        [
+          "L",
+          14
+        ],
+        [
+          "O",
+          14
+        ],
+        [
+          "S",
+          14
+        ],
+        [
+          "T",
+          14
+        ],
+        [
+          "Z",
+          14
+        ]
+      ],
+      "compaction": "pass",
+      "grounded": [
+        0,
+        4
+      ],
+      "resetClock": [
+        0,
+        4
+      ],
+      "cap": [
+        0,
+        4
+      ],
+      "failedClock": 4,
+      "contactLock": 1490,
+      "ledge": {
+        "airborne": 1,
+        "land": 5490,
+        "lock": 5989,
+        "count": 5
+      },
+      "exhaustedLedge": {
+        "airborne": 1,
+        "land": 5475,
+        "lock": 5974,
+        "count": 5
+      },
+      "newLowest": {
+        "resets": 0,
+        "pose": {
+          "type": "O",
+          "rotation": 0,
+          "x": 1,
+          "y": 13
+        }
+      },
+      "sixteenthEarly": 0,
+      "airResets": 15,
+      "gravity": [
+        1000,
+        793,
+        618,
+        473,
+        356,
+        263,
+        190,
+        135,
+        94,
+        65,
+        43,
+        29,
+        19,
+        12,
+        8,
+        5,
+        3,
+        2,
+        1,
+        1
+      ],
+      "refresh": [
+        9,
+        9
+      ],
+      "softEntry": {
+        "y": 0,
+        "score": 0
+      },
+      "softRelease": 1,
+      "holdClock": [
+        0,
+        1
+      ],
+      "scores": {
+        "normal1": 100,
+        "pc1": 900,
+        "normal2": 300,
+        "pc2": 1500,
+        "normal3": 500,
+        "pc3": 2300,
+        "normal4": 800,
+        "pc4": 4000,
+        "consecutive": 2050,
+        "b2b": 2000,
+        "break": 2150,
+        "level2Combo": 300,
+        "crossing": [
+          100,
+          10,
+          2
+        ],
+        "b2bPc": 5200,
+        "hard-mini-zero": 100,
+        "hard-mini-single": 200,
+        "hard-full-zero": 400,
+        "hard-full-single": 800,
+        "timed-mini-zero": 100,
+        "timed-mini-single": 200,
+        "timed-full-zero": 400,
+        "timed-full-single": 800,
+        "hardDownExtra": 128,
+        "softDownExtra": 0,
+        "twoCorners": 0,
+        "fifthPose": {
+          "type": "T",
+          "rotation": 2,
+          "x": 4,
+          "y": 15
+        },
+        "fifthScore": 400,
+        "failedActions": 400,
+        "pcCrossing": [
+          1700,
+          2
+        ],
+        "hardDouble": 1200,
+        "timedDouble": 1200,
+        "secondMini": 250,
+        "noRotation": 0
+      },
+      "newLowestMove": 2,
+      "ceilingS": {
+        "type": "S",
+        "rotation": 0,
+        "x": 0,
+        "y": -4
+      },
+      "hidden": [
+        {
+          "partial": false,
+          "over": true,
+          "cells": 5
+        },
+        {
+          "partial": true,
+          "over": false,
+          "cells": 5
+        }
+      ],
+      "blocked": true,
+      "terminal": true,
+      "reset": [
+        false,
+        0,
+        0,
+        0,
+        1,
+        null
+      ],
+      "restartBags": [
+        6,
+        6,
+        5
+      ]
+    },
+    "extras": {
+      "noClearCombo": {
+        "before": 100,
+        "after": 100,
+        "delta": 0,
+        "expected": 0
+      },
+      "tetrisNoClear": {
+        "delta": 0,
+        "expected": 0
+      },
+      "spinNoClear": {
+        "delta": 0,
+        "expected": 0
+      },
+      "normalSoft": {
+        "pose": {
+          "type": "O",
+          "rotation": 0,
+          "x": 3,
+          "y": 0
+        },
+        "score": 0,
+        "expectedRows": 0
+      },
+      "retainedLowerClock": {
+        "land": 5510,
+        "lock": 6009,
+        "expectedDelay": 500
+      },
+      "fullTriple": {
+        "rotated": true,
+        "pose": {
+          "type": "T",
+          "rotation": 1,
+          "x": 3,
+          "y": 17
+        },
+        "kick": 4,
+        "lines": 3,
+        "score": 1600
+      },
+      "retainedUpward": {
+        "before": {
+          "pose": {
+            "type": "L",
+            "rotation": 1,
+            "x": 3,
+            "y": 15
+          },
+          "lock": 0.4900000000000003,
+          "resets": 15
+        },
+        "lifted": {
+          "pose": {
+            "type": "L",
+            "rotation": 0,
+            "x": 3,
+            "y": 13
+          },
+          "lock": 0.4900000000000003,
+          "resets": 16,
+          "kick": 3
+        },
+        "land": 509,
+        "landing": {
+          "pose": {
+            "type": "L",
+            "rotation": 0,
+            "x": 3,
+            "y": 14
+          },
+          "lock": 0.001,
+          "resets": 16,
+          "count": 3
+        },
+        "lock": 1008,
+        "count": 7
+      },
+      "miniFacings": [
+        {
+          "r": 0,
+          "rotated": true,
+          "score": 100
+        },
+        {
+          "r": 1,
+          "rotated": true,
+          "score": 100
+        },
+        {
+          "r": 2,
+          "rotated": true,
+          "score": 100
+        },
+        {
+          "r": 3,
+          "rotated": true,
+          "score": 100
+        }
+      ],
+      "contactPartitions": [
+        {
+          "landingFrameMs": 16,
+          "landingLock": 0.016,
+          "lockAt": 1490,
+          "earliestExpected": 1500
+        },
+        {
+          "landingFrameMs": 100,
+          "landingLock": 0.1,
+          "lockAt": 1490,
+          "earliestExpected": 1500
+        }
+      ],
+      "restartOpening": {
+        "drops": 12,
+        "opening": [
+          "O",
+          "Z",
+          "S",
+          "I",
+          "L",
+          "S",
+          "Z"
+        ],
+        "distinct": 5,
+        "expectedDistinct": 7
+      }
+    },
+    "more": {
+      "softEntry800": {
+        "after1": {
+          "pose": {
+            "type": "O",
+            "rotation": 0,
+            "x": 3,
+            "y": 0
+          },
+          "score": 0
+        },
+        "after10": {
+          "pose": {
+            "type": "O",
+            "rotation": 0,
+            "x": 3,
+            "y": 1
+          },
+          "score": 1
+        }
+      },
+      "softEntry990": {
+        "after1": {
+          "pose": {
+            "type": "O",
+            "rotation": 0,
+            "x": 3,
+            "y": 1
+          },
+          "score": 1
+        },
+        "after10": {
+          "pose": {
+            "type": "O",
+            "rotation": 0,
+            "x": 3,
+            "y": 1
+          },
+          "score": 1
+        }
+      },
+      "consecutivePc": [
+        {
+          "delta": 4000,
+          "b2b": true,
+          "level": 1
+        },
+        {
+          "delta": 4450,
+          "b2b": true,
+          "level": 1
+        }
+      ],
+      "airMoves": {
+        "lockMoves": 15
+      }
+    }
+  }
+}

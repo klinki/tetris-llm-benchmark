@@ -2,6 +2,69 @@
 
 This directory contains the reproducible, repository-safe parts of the audit behind [`RANKING.md`](../RANKING.md). Generated builds, copied `node_modules` trees, temporary web servers, browser profiles, and timestamped Playwright artifacts are intentionally excluded.
 
+
+## MiniMax M4 low and medium — December 5, 2026
+
+The [independent Sol xhigh review](minimax-m4-low-medium-review.md) scores
+`minimax-m4-low` **7.00** (6.0/5.5/9.0/9.0/8.0; eight minors) and
+`minimax-m4-medium` **7.50** (6.5/7.0/9.0/9.0/8.0; seven minors).
+Low loses zero-travel Space spin credit/B2B/hidden lock-out and bursts on
+Down entry; medium keeps stale travel spin credit and has PC/mini-B2B
+arithmetic errors. Both have contact/retained-clock, restart-bag and phone
+support-layout defects. Full phone wells fit; desktop panels/controls fit.
+
+[Evidence](minimax-m4-low-medium-evidence.json) records actual reviewer
+model/effort/native session, complete unchanged inventories (38/16 files,
+statistics excluded), fresh locked builds,14/26 unchanged own passes,
+identical Node and desktop/390×844 Chromium outcomes, eight inspected PNG
+hashes and completed cleanup. Earlier ranking entries retain their data.
+
+```sh
+python3 .audit/run-minimax-m4-low-medium-audit.py --offline
+```
+
+[Runner](run-minimax-m4-low-medium-audit.py),
+[engine](minimax-m4-low-medium-audit.mjs),
+[browser](minimax-m4-low-medium-browser.cjs),
+[pinned engine results](minimax-m4-low-medium-engine-results.json).
+Coverage reuses M4 max's28-state/48-kick/576-rotation/100-bag probes,
+hold/ghost/drop, lock/reset/cap/ledge/lower/retained clocks,20 levels/60–144Hz,
+normal/spin/mini/B2B/combo/PC scoring, HD-SPIN-1, hidden/partial/blocked top-out
+and restart. Real keyboard replays and canvas geometry agree. `--review`
+pauses for viewport PNG inspection; `--engine-only` / `--effort` select scope.
+Only emitted observation seams are inserted; Playwright/Chromium are installed,
+no downloads. Every owned browser/context/server/copy/log/PNG was removed.
+
+## MiniMax M4 high / xhigh — December 5, 2026
+
+The [independent GPT-6.1 Sol xhigh review](minimax-m4-high-xhigh-review.md)
+scores high **8.05** (7.5/7.5/9/9/8.5, five minors) and xhigh **8.25**
+(8/7.5/9/9/8.5, four minors). Both have a soft-entry burst, stale hard-drop
+spin credit and clipped phone support panels. High adds shortened landing
+frames and erased airborne lock clocks; xhigh locks on the fifteenth reset.
+Both build, pass31/60 unchanged own tests, and play in Chromium.
+
+[Evidence](minimax-m4-high-xhigh-evidence.json) records verified own native
+model/effort/session, unchanged delivered hashes (statistics excluded), Node
+and identical desktop/390×844 served engine results, real-key findings,
+12 visually inspected screenshot hashes and completed cleanup. Coverage:
+28 states/48 kick lists/576 rotations,100 actual bags, hold/ghost/drop,
+lock/reset/contact/ledge/lower/retained clocks,20 levels/60–144Hz, normal/
+full/mini/B2B/combo/PC/HD-SPIN-1, hidden/partial/blocked top-out and restart.
+
+```sh
+python3 .audit/run-minimax-m4-high-xhigh-audit.py --offline --review
+```
+
+[Runner](run-minimax-m4-high-xhigh-audit.py),
+[engine](minimax-m4-high-xhigh-audit.mjs),
+[browser](minimax-m4-high-xhigh-browser.cjs). `--engine-only` skips Chromium;
+`--review` pauses for visual inspection before deletion. Installed Playwright/
+Chromium, no download; free41000 servers, browser contexts and all temporary
+copies/logs/screenshots cleaned. Only emitted observation handles, RAF clocks
+and forwarding canvas observers are added. Passing reproduces known defects
+as well as conforming paths. No delivered implementation was edited.
+
 ## MiniMax M4 max — December 5, 2026
 
 The [independent GPT-6.1 Sol xhigh review](minimax-m4-max-review.md)

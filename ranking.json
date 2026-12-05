@@ -3858,6 +3858,182 @@
         }
       ],
       "summary": "Playable canonical Tetris with 29 deterministic own tests and a clear responsive canvas; four minor contact, soft-entry, combo-termination and restart-bag defects."
+    },
+    {
+      "run_id": "minimax-m4-high",
+      "audited": "2026-12-05",
+      "scores": {
+        "correctness": 7.5,
+        "tests": 7.5,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "Landing frames shorten lock delay",
+          "detail": "O0(3,17),990ms in <=16ms steps then16/483/1ms welds at1490ms rather than1500ms: the whole landing frame is charged to grounded time. Node and desktop/phone RAF agree."
+        },
+        {
+          "severity": "minor",
+          "title": "Soft-drop entry spends old gravity time",
+          "detail": "O0(3,0),800ms normal gravity,Down,1ms gives y16 and16points instead of a fresh soft cadence. Paused entry reproduces it. Fresh-phase soft drop is correct."
+        },
+        {
+          "severity": "minor",
+          "title": "Hard-drop travel preserves stale rotation credit",
+          "detail": "HD-SPIN-1: stack(0,17),(0,19),(2,19),T0(0,3),real CW then14-row hard drop gives128 rather than28. Zero-travel mini/full controls give100/400 correctly; manual-soft translation cancels credit."
+        },
+        {
+          "severity": "minor",
+          "title": "Airborne time erases a retained lock clock",
+          "detail": "L1(2,15),supports(5,16),(6,17),(4,18),13 alternating Right/Left moves,490ms,real CCW fourth kick to L0(3,13):490ms clock disappears in air. Landing at y14 is above the previous low15; it receives another499ms instead of the remaining10ms."
+        },
+        {
+          "severity": "minor",
+          "title": "Phone support panels clip and help overlaps the board",
+          "detail": "390x844: document437px,hold x-24.75,width66,next x348.75,width66; part of hold is unreachable to left scrolling and next extends beyond viewport. Board225x450 fits, but help overlaps its bottom. One grouped layout finding."
+        }
+      ],
+      "summary": "Playable canonical Tetris; landing/soft-entry/retained-clock edges, stale hard-drop spin credit and phone panel clipping"
+    },
+    {
+      "run_id": "minimax-m4-xhigh",
+      "audited": "2026-12-05",
+      "scores": {
+        "correctness": 8.0,
+        "tests": 7.5,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "The fifteenth reset locks immediately",
+          "detail": "Grounded O0(3,18),15 successful alternating Right/Left moves,1ms welds four cells rather than waiting the full500ms of the fifteenth reset. Fourteen moves pass499/500ms. untilLock becomes zero at resets>=15; real keys reproduce it."
+        },
+        {
+          "severity": "minor",
+          "title": "Soft-drop entry spends old gravity time",
+          "detail": "O0(3,0),800ms normal gravity,Down,1ms gives y16 and16points instead of a fresh soft cadence. Paused entry reproduces it. Fresh-phase soft drop is correct."
+        },
+        {
+          "severity": "minor",
+          "title": "Hard-drop travel preserves stale rotation credit",
+          "detail": "HD-SPIN-1: stack(0,17),(0,19),(2,19),T0(0,3),real CW then14-row hard drop gives128 rather than28. Zero-travel mini/full controls give100/400 correctly; manual-soft translation cancels credit."
+        },
+        {
+          "severity": "minor",
+          "title": "Phone supporting panels clip outside the viewport",
+          "detail": "390x844: document487px,hold x-97,width120,score x-84,width96,next x365,width120. Most hold/score content lies beyond the unreachable left edge and next extends right; the300x600 playfield fits. Original startup and later play agree."
+        }
+      ],
+      "summary": "Playable canonical Tetris; premature fifteenth-reset lock, soft-entry burst, stale hard-drop spin credit and phone panel clipping"
+    },
+    {
+      "run_id": "minimax-m4-low",
+      "audited": "2026-12-05",
+      "scores": {
+        "correctness": 6.0,
+        "tests": 5.5,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 8.0
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "Zero-distance hard drop discards spin credit",
+          "detail": "Real CW into zero-travel mini/full pockets at T0(3,17), then Space, scores0/0 instead of100/400; timed locks give100/400. Spin singles/doubles/triples and fifth-kick Space locks lose the same credit. hardDrop unconditionally clears rotation history."
+        },
+        {
+          "severity": "minor",
+          "title": "Back-to-back never starts and its PC variant is missing",
+          "detail": "Two non-PC Tetrises total1650 instead of2050; the first leaves backToBack=false. Tetris/no-clear/Tetris totals1600 instead of2000; substitute final PC4 and get3600 instead of5200. The helper returns incoming chained state, breaks it on no-clear and always uses2000 for PC4. One grouped B2B finding."
+        },
+        {
+          "severity": "minor",
+          "title": "Wholly hidden locks continue with an open next spawn",
+          "detail": "O0(-1,-2) supported at(0,0), next I, zero Space gives over=false instead of lock-out. Public centered O spawn with supports(4,0),(5,0),(0,0),(1,0), four Left taps and Space also continues with8 stored cells and an open I. Partial-lock continuation and blocked spawn pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Landing frames shorten lock delay",
+          "detail": "O0(3,17),990ms in <=16ms steps then16/483/1ms locks at1490 instead of1500. update adds the entire landing frame to the grounded clock; both served browser callbacks reproduce it."
+        },
+        {
+          "severity": "minor",
+          "title": "Airborne updates erase an exhausted retained lock clock",
+          "detail": "L1(2,15),supports(5,16),(6,17),(4,18),1ms,15 alternating successful shifts,490ms,real CCW lifts via candidate3 to L0(3,13). Airborne updates erase490ms; return to y14 after509ms and lock1008ms after rotation, granting499ms instead of about10ms remaining without a new low."
+        },
+        {
+          "severity": "minor",
+          "title": "Soft-drop entry spends old gravity time",
+          "detail": "O0(3,0),800ms normal gravity,Down then1ms gives y16 and16points rather than a fresh soft cadence. At990ms entry gives18rows. Fresh-phase150ms gives correct3rows/points; real keys reproduce the burst."
+        },
+        {
+          "severity": "minor",
+          "title": "Restart reuses a partial old seven-bag",
+          "detail": "LCG42,12 natural hard drops to top-out,R,seven active types while clearing between actual drops gives O,L,L,J,T,I,O (five unique), expected seven. Seeds1/2/42 give6/5/5 unique; live bags and other reset state pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Phone supporting panels clip outside the viewport",
+          "detail": "390x844: canvas x-133,width656,right523,document width523. Full320px well fits at x35..355, but HOLD/stats are beyond the unreachable left edge and NEXT beyond the right. Desktop fits and help wraps."
+        }
+      ],
+      "summary": "Playable canonical Tetris with eight grouped minors in spin/B2B scoring, hidden lock-out, lock clocks, soft entry, restart bags and phone support layout"
+    },
+    {
+      "run_id": "minimax-m4-medium",
+      "audited": "2026-12-05",
+      "scores": {
+        "correctness": 6.5,
+        "tests": 7.0,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 8.0
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "Hard-drop travel preserves stale rotation credit",
+          "detail": "HD-SPIN-1: stack(0,17),(0,19),(2,19),T0(0,3),real CW then verified14-row Space gives128 instead of28. Zero-travel mini/full hard and timed controls give100/400; manual soft descent cancels credit. Real keys agree."
+        },
+        {
+          "severity": "minor",
+          "title": "Perfect-clear bonuses use outgoing B2B and the new level",
+          "detail": "First level1 PC4 scores4000 instead of2800 because outgoing B2B=true selects3200 prematurely. Level1 PC1 crossing9 to10lines scores1700 instead of900: its800 PC bonus uses new level2. One PC arithmetic group; genuinely chained PC4 and fresh PC1-3 pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Mini line clears break and miss back-to-back",
+          "detail": "Two actual rotated mini singles: first200, second delta250 instead of350 including50combo. scoreLines treats only full spins and four-line clears as difficult, so mini singles also break prior B2B. Ordinary/full-spin B2B and no-clear continuity pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Landing frames shorten lock delay",
+          "detail": "O0(3,17),990ms in <=16ms steps then16/483/1ms locks1490 instead of1500. Whole landing-frame delta is charged to lock time; both served browser callbacks agree."
+        },
+        {
+          "severity": "minor",
+          "title": "Airborne updates erase an exhausted retained lock clock",
+          "detail": "L1(2,15),supports(5,16),(6,17),(4,18),1ms,15 successful shifts,490ms,real CCW lifts via candidate3 to L0(3,13). Airborne time erases.490s; return to y14 after509ms and lock1008ms after rotation rather than spending only about10ms of remaining credit. Lower-row renewal and ordinary cap pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Restart reuses a partial old seven-bag",
+          "detail": "mulberry32 seed42,12 natural hard drops to top-out,R,seven active types while clearing between drops gives O,Z,S,I,L,S,Z (five unique). Seeds1/2/42 give6/6/5, expected seven. Live bags and other state resets pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Phone supporting panels and help clip outside the viewport",
+          "detail": "390x844: fixed640px canvas x-125,right515,document width515. Full300px well fits at x45..345, but HOLD clips left and NEXT/stats right;638.5px help starts at-124.3. Desktop values and pause fit; one layout finding."
+        }
+      ],
+      "summary": "Playable canonical Tetris with stronger own integration tests; seven minors in spin history, PC/mini-B2B arithmetic, lock clocks, restart bags and phone support layout"
     }
   ]
 }
