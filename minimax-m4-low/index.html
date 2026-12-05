@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TetrisJS</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        background: #07080d;
+        color: #8b93b5;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      }
+      h1 {
+        margin: 0;
+        font-size: 20px;
+        letter-spacing: 0.3em;
+        color: #f2f4ff;
+      }
+      canvas {
+        display: block;
+        border-radius: 6px;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px 18px;
+        max-width: 656px;
+        font-size: 13px;
+        text-align: center;
+      }
+      kbd {
+        display: inline-block;
+        padding: 1px 6px;
+        border: 1px solid #2c3148;
+        border-radius: 4px;
+        background: #171a26;
+        color: #f2f4ff;
+        font: inherit;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>TETRIS</h1>
+    <canvas id="game" width="656" height="672"></canvas>
+    <p class="controls">
+      <span><kbd>←</kbd> <kbd>→</kbd> move</span>
+      <span><kbd>↑</kbd> / <kbd>X</kbd> rotate clockwise</span>
+      <span><kbd>Z</kbd> / <kbd>Left Ctrl</kbd> rotate anti-clockwise</span>
+      <span><kbd>↓</kbd> soft drop</span>
+      <span><kbd>Space</kbd> hard drop</span>
+      <span><kbd>C</kbd> hold</span>
+      <span><kbd>R</kbd> restart after game over</span>
+    </p>
+    <script type="module" src="./dist/main.js"></script>
+  </body>
+</html>
