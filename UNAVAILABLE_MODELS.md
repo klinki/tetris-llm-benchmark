@@ -8,6 +8,8 @@ availability. Catalog listings alone do not establish access.
 
 | Exact provider/model ID | Last confirmed | Reason | Scope |
 |---|---|---|---|
+| `opencode/tinsel-alpha-free` | 2026-12-05 | “This model is not available in your country” | OpenCode free endpoint on this connection; all reasoning efforts |
+| `openrouter/stealth/tinsel-alpha` | 2026-12-05 | `AI.Error.Authentication`: “Provider returned error” | OpenRouter on this account; all reasoning efforts |
 | `opencode/inkling-2-small-free` | 2026-11-16 | HTTP 403 `RegionError`: “This model is not available in your country” | OpenCode free endpoint on this connection; all reasoning efforts |
 | `opencode/crouton-alpha-free` | 2026-11-04 | `provider.auth`: “This model is not available in your country” | OpenCode free endpoint on this connection; all reasoning efforts |
 | `openrouter/meta/muse-ember` | 2026-11-16 | HTTP 402 `provider.quota`: “Insufficient credits. This account never purchased credits.” | Current OpenRouter account; all reasoning efforts until credits or account/key setup changes |
@@ -71,3 +73,22 @@ user's explicit request.
 No successful benchmark or quality score exists for these failed attempts.
 Other providers or paid endpoints are separate combinations; their access has
 not been established by these checks.
+
+## Tinsel Alpha
+
+Unavailable on both routes tried: the OpenCode free endpoint and OpenRouter.
+Skip it for all reasoning efforts until the user asks for a recheck.
+
+- **2026-12-05:** Availability check requested by the user (not a benchmark).
+  `opencode/tinsel-alpha-free` is listed by the local OpenCode CLI (v2.3.2), but
+  two minimal requests with the prompt “Reply with exactly: OK” were both
+  rejected with “This model is not available in your country” before any model
+  response. Native sessions: `ses_dba64c80cffeY2frB11LVSE6ca` and
+  `ses_dba64af9bffeO1vT369Cy24gB5`. No workspace or benchmark record was created.
+- **2026-12-05:** At the user's request, `openrouter/stealth/tinsel-alpha` was
+  tried with the same prompt through the same CLI. Three requests failed before
+  any model response with “Provider returned error”, which the OpenCode server
+  log classifies as `AI.Error.Authentication`. Native sessions:
+  `ses_dba63f947ffeMceCNwiuU3VJSY`, `ses_dba63cc90ffen0N4cjleGW4V3g` and
+  `ses_dba63be60ffeAuXijepbixuO6s`. The same OpenRouter account earlier
+  returned HTTP 402 for Muse Ember.
