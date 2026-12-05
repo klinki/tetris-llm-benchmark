@@ -12,8 +12,8 @@ availability. Catalog listings alone do not establish access.
 | `openrouter/stealth/tinsel-alpha` | 2026-12-05 | `AI.Error.Authentication`: “Provider returned error” | OpenRouter on this account; all reasoning efforts |
 | `opencode/inkling-2-small-free` | 2026-11-16 | HTTP 403 `RegionError`: “This model is not available in your country” | OpenCode free endpoint on this connection; all reasoning efforts |
 | `opencode/crouton-alpha-free` | 2026-11-04 | `provider.auth`: “This model is not available in your country” | OpenCode free endpoint on this connection; all reasoning efforts |
-| `openrouter/meta/muse-ember` | 2026-11-16 | HTTP 402 `provider.quota`: “Insufficient credits. This account never purchased credits.” | Current OpenRouter account; all reasoning efforts until credits or account/key setup changes |
-| `opencode/muse-ember-1.0` | 2026-11-16 | `provider.no-route`: “Model unavailable: opencode/muse-ember-1.0” | Installed OpenCode client cannot route this model ID; provider access remains unverified |
+| `openrouter/meta/muse-ember` | 2026-12-05 | HTTP 402 `provider.quota`: “Insufficient credits. This account never purchased credits.” | Current OpenRouter account; all reasoning efforts until credits or account/key setup changes |
+| `opencode/muse-ember-1.0` | 2026-12-05 | `provider.no-route`: “Model unavailable: opencode/muse-ember-1.0” | Installed OpenCode client cannot route this model ID; provider access remains unverified |
 
 ## Inkling 2 Small Free
 
@@ -56,6 +56,10 @@ Previously exposed as the stealth model `crouton-alpha`
   above and `limit_source: openrouter_credits`. No model response was received.
   Native session: `ses_e1c532f18ffe14lh6fL9pD7ybr`.
 
+- **2026-12-05:** Explicitly requested recheck with the same prompt through
+  OpenCode CLI v2.3.2. OpenRouter returned the same insufficient-credits error
+  before any model response. Native session: `ses_db9a9a0ceffeqY60OAP281GjFp`.
+
 This is an account billing block, not a confirmed model or regional restriction.
 Changing reasoning effort does not resolve it. Skip retries on this account
 until credits are added or the account/key configuration is corrected; those
@@ -69,6 +73,10 @@ client's model list. A minimal request to `opencode/muse-ember-1.0#low` returned
 this establishes a local routing block, not a regional or billing restriction
 on OpenCode's endpoint. Recheck after the client supports that route or at the
 user's explicit request.
+
+The **2026-12-05** recheck found the ID still missing from the OpenCode v2.3.2
+model list, and the same request again returned “Model unavailable:
+opencode/muse-ember-1.0”. Native session: `ses_db9a99effffeVIJPRgPekmqGEI`.
 
 No successful benchmark or quality score exists for these failed attempts.
 Other providers or paid endpoints are separate combinations; their access has
