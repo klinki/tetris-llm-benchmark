@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tetris</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game">
+      <section class="side">
+        <h2>Hold</h2>
+        <canvas id="hold" class="preview" aria-label="Held piece"></canvas>
+        <dl class="stats">
+          <div>
+            <dt>Score</dt>
+            <dd id="score">0</dd>
+          </div>
+          <div>
+            <dt>Level</dt>
+            <dd id="level">1</dd>
+          </div>
+          <div>
+            <dt>Lines</dt>
+            <dd id="lines">0</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="field">
+        <canvas id="board" aria-label="Playfield"></canvas>
+        <p id="overlay" class="overlay" role="status" hidden></p>
+      </section>
+
+      <section class="side">
+        <h2>Next</h2>
+        <canvas id="next" class="preview" aria-label="Next pieces"></canvas>
+      </section>
+    </main>
+
+    <ul class="keys">
+      <li><kbd>&larr;</kbd> <kbd>&rarr;</kbd> move</li>
+      <li><kbd>&uarr;</kbd> or <kbd>X</kbd> rotate clockwise</li>
+      <li><kbd>Z</kbd> or <kbd>Ctrl</kbd> rotate anti-clockwise</li>
+      <li><kbd>&darr;</kbd> soft drop</li>
+      <li><kbd>Space</kbd> drop to position</li>
+      <li><kbd>C</kbd> hold piece</li>
+      <li><kbd>P</kbd> pause</li>
+      <li><kbd>R</kbd> restart after game over</li>
+    </ul>
+
+    <script type="module" src="dist/main.js"></script>
+  </body>
+</html>
