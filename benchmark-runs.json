@@ -5520,6 +5520,35 @@
         "commit": "7358a898fdfddd52bf3e44cbaa9fb507bb7da3da",
         "modified": false
       }
+    },
+    {
+      "id": "minimax-m4-medium",
+      "label": "MiniMax M4 (medium)",
+      "order": 1140,
+      "project_dir": "minimax-m4-medium",
+      "harness": "t3_opencode",
+      "harness_label": "T3 Code / OpenCode",
+      "provider": "opencode-go",
+      "provider_label": "opencode-go",
+      "model": "minimax-m4",
+      "session_id": "ses_dbab86c96ffecliM38gFdEyoDq",
+      "t3_thread_id": "thread:project:c0d5694e-1cad-4589-95b2-7da3926cbd92:f135bde6-ea5c-44ae-9bbb-7f2945459a36",
+      "expected_cwd": "/Users/david/tetris-bench/runs/c48e1d6ec7e5/tetris",
+      "expected_cwd_basename": "tetris",
+      "reasoning_variant": "medium",
+      "web": "open",
+      "cutoff": {
+        "through_user_message": 1,
+        "exclude_inter_message_wait": true
+      },
+      "overhead": {
+        "kind": "unknown"
+      },
+      "spec": {
+        "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "commit": "6bca70b9b22161549792bbd9e11e54f21fa1d77c",
+        "modified": false
+      }
     }
   ]
 }
