@@ -5637,6 +5637,36 @@
         "modified": false
       },
       "t3_provider_instance": "opencode_sandbox"
+    },
+    {
+      "id": "subq-savant-1.4-free-high",
+      "label": "SubQ Savant 1.4 (high)",
+      "order": 1180,
+      "project_dir": "subq-savant-1.4-free-high",
+      "harness": "t3_opencode",
+      "harness_label": "T3 Code / OpenCode",
+      "provider": "opencode",
+      "provider_label": "opencode",
+      "model": "subq-savant-1.4-free",
+      "session_id": "ses_da988f612ffeQHHY8nSGsm7UPG",
+      "t3_thread_id": "thread:project:ee8b03d6-b301-454e-9e6d-e03788467c59:7db57a19-4aec-4f22-abc4-be823fe13aba",
+      "expected_cwd": "/Users/david/tetris-bench/runs/48c18fd86943/tetris",
+      "expected_cwd_basename": "tetris",
+      "reasoning_variant": "high",
+      "web": "open",
+      "cutoff": {
+        "through_user_message": 1,
+        "exclude_inter_message_wait": true
+      },
+      "overhead": {
+        "kind": "unknown"
+      },
+      "spec": {
+        "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "commit": "2b3b12f5b9278ce1b836330fbe247c160d3f5dd8",
+        "modified": false
+      },
+      "t3_provider_instance": "opencode_sandbox"
     }
   ]
 }
