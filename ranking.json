@@ -4034,6 +4034,104 @@
         }
       ],
       "summary": "Playable canonical Tetris with stronger own integration tests; seven minors in spin history, PC/mini-B2B arithmetic, lock clocks, restart bags and phone support layout"
+    },
+    {
+      "run_id": "subq-savant-1.4-free-max",
+      "audited": "2026-12-08",
+      "scores": {
+        "correctness": 5.5,
+        "tests": 6.5,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 8.0
+      },
+      "bugs": [
+        {
+          "severity": "major",
+          "title": "Multi-line clears corrupt the stack",
+          "detail": "Completing two bottom rows with grounded O at canonical(3,18) reports lines2/score300 but leaves ten cells in a full bottom row, expected none. clearLines uses original descending indexes while unshifting after every splice, changing the indexes still to remove. Nonadjacent clears delete an unrelated marker; four-row clears leave20 cells. One grouped compaction major."
+        },
+        {
+          "severity": "minor",
+          "title": "Zero-distance hard drop discards spins and fifth-kick promotion is missing",
+          "detail": "Real CW to grounded mini/full followed by zero-travel Space scores0/0 instead of100/400; timed locks give100/400. hardDrop always clears rotation credit. A real fifth-kick T1(3,17) to T2(4,15) timed lock scores100 instead of full400 because the classifier does not track kick index. Related spin edges grouped once, matching GLM-5.3. Travelling HD-SPIN-1 correctly gives28."
+        },
+        {
+          "severity": "minor",
+          "title": "Perfect-clear bonuses are absent",
+          "detail": "A zero-travel horizontal I clears the only occupied row and leaves an empty board but scores100, expected900. This single isolates missing PC scoring from the multi-row compaction defect. The scoring implementation has no perfect-clear branch; ordinary clear/B2B/combo paths work."
+        },
+        {
+          "severity": "minor",
+          "title": "Landing frames shorten lock delay",
+          "detail": "Empty-board O(3,17), advance990ms in at most16ms steps then16/483/1ms: locks at1490 instead of1500ms. Gravity lands at1000ms but the entire contact frame is charged to lockTimer.16ms/100ms partitions and real keyboard/RAF browser checks agree."
+        },
+        {
+          "severity": "minor",
+          "title": "Airborne movement erases retained lock time and reset usage",
+          "detail": "L1(2,15) with supports(5,16),(6,17),(4,18),13 alternating moves then490ms, real CCW to L0(3,13):490ms retained clock becomes0. It lands above its old lowest row509ms later and locks1008ms after rotation,499ms after contact instead of10. A fifteen-reset400ms ledge-return control also renews the clock and budget. One grouped airborne-state minor."
+        },
+        {
+          "severity": "minor",
+          "title": "Restart continues a partial old seven-bag",
+          "detail": "Seed42 LCG,12 natural hard drops to game-over, R, then seven actual pieces with board cleared between drops gives I,O,J,Z,Z,T,L: six types instead of seven. Seeds1/2/42 all give six unique types. reset clears nextQueue but never resets Bag.pieces. Both browser sizes match."
+        },
+        {
+          "severity": "minor",
+          "title": "Partial above-buffer locks silently lose a mino",
+          "detail": "Supports(5,1),(3,1),(6,1), I0(3,-1), next O: real CW fifth kick reaches I1(4,-3), zero ghost travel. Space continues with six stored cells instead of seven: the mino at visible y-3/native y-1 is discarded. Visible y0 correctly prevents whole-hidden lock-out. Both real-key browser replays match."
+        }
+      ],
+      "summary": "Multi-line stack corruption; spin, PC, clock, restart-bag and partial-buffer defects"
+    },
+    {
+      "run_id": "subq-savant-1.4-free-high",
+      "audited": "2026-12-08",
+      "scores": {
+        "correctness": 5.5,
+        "tests": 5.5,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "major",
+          "title": "Two I-piece kick lists are interchanged",
+          "detail": "I0>3 and I3>0 contain each other's offsets:2/48 ordered non-O lists differ and12/576 obstructed real rotations disagree. Empty I0(0,17), CCW should reach I3(-1,15) but rotation fails; I3(-1,8) with stack(4,9), CW reaches(1,9) instead of(0,8). One ordinary SRS feature major."
+        },
+        {
+          "severity": "minor",
+          "title": "Zero-distance hard drop discards spins and fifth-kick promotion is missing",
+          "detail": "Real CW to grounded mini/full followed by zero-travel Space scores0/0 instead of100/400; timed locks give100/400. hardDrop always clears rotation credit. A real fifth-kick T1(3,17) to T2(4,15) timed lock scores100 instead of full400 because the classifier does not track kick index. Related spin edges grouped once, matching GLM-5.3. Travelling HD-SPIN-1 correctly gives28."
+        },
+        {
+          "severity": "minor",
+          "title": "Back-to-back Tetris perfect clear misses its chained PC bonus",
+          "detail": "Tetris800, no-clear O to break combo while retaining B2B, then Tetris PC yields4000 total instead of5200. The final clear gives1200+2000 instead of1200+3200. The PC table always uses2000 for four rows. Fresh PC1-4, ordinary B2B and combo controls pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Landing frames shorten lock delay",
+          "detail": "Empty-board O(3,17), advance990ms in at most16ms steps then16/483/1ms: locks at1490 instead of1500ms. Gravity lands at1000ms but the entire contact frame is charged to lockTimer.16ms/100ms partitions and real keyboard/RAF browser checks agree."
+        },
+        {
+          "severity": "minor",
+          "title": "Airborne movement erases retained lock time and reset usage",
+          "detail": "L1(2,15) with supports(5,16),(6,17),(4,18),13 alternating moves then490ms, real CCW to L0(3,13):490ms retained clock becomes0. It lands above its old lowest row509ms later and locks1008ms after rotation,499ms after contact instead of10. A fifteen-reset400ms ledge-return control also renews the clock and budget. One grouped airborne-state minor."
+        },
+        {
+          "severity": "minor",
+          "title": "Down entry spends old gravity time as soft-drop rows",
+          "detail": "O(3,0),800ms normal gravity, setSoftDrop(true), update1ms gives y16/score16. Expected a fresh50ms cadence, at most one row under immediate-entry policy. setSoftDrop changes only the flag and spends the old timer against50ms. Fresh Down150ms gives3/3; both real-key browser checks reproduce16."
+        },
+        {
+          "severity": "minor",
+          "title": "Partial above-buffer locks silently lose a mino",
+          "detail": "Supports(5,1),(3,1),(6,1), I0(3,-1), next O: real CW fifth kick reaches I1(4,-3), zero ghost travel. Space continues with six stored cells instead of seven: the mino at visible y-3/native y-1 is discarded. Visible y0 correctly prevents whole-hidden lock-out. Both real-key browser replays match."
+        }
+      ],
+      "summary": "Two wrong I kick lists; spin, chained PC, clock, soft-entry and partial-buffer defects"
     }
   ]
 }

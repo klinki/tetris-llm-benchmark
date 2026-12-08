@@ -3,6 +3,41 @@
 This directory contains the reproducible, repository-safe parts of the audit behind [`RANKING.md`](../RANKING.md). Generated builds, copied `node_modules` trees, temporary web servers, browser profiles, and timestamped Playwright artifacts are intentionally excluded.
 
 
+## SubQ Savant 1.4 max / high — December 8, 2026
+
+The [independent GPT-6.1 Sol xhigh review](subq-savant-1.4-max-high-review.md)
+scores max **7.00** (5.5/6.5/9/9/8) and high **6.85**
+(5.5/5.5/9/9/8.5), each one major and six grouped minors. Max corrupts
+multi-line compaction; high swaps two I-piece SRS lists. Both lose zero-drop
+spins/fifth-kick promotion, mishandle PC scoring, shorten contact delay,
+erase airborne retained clocks and lose a partial above-buffer mino.
+Max additionally reuses a restart bag; high bursts on soft-drop entry.
+Both build/start and pass **21/10** unchanged own cases. Both phone cabinets
+fit; high supplies a visible key legend, max supplies it only in its README.
+
+[Evidence](subq-savant-1.4-max-high-evidence.json) records actual reviewer
+model/effort/native session and own thread metadata,17 unchanged delivered
+hashes each (STATISTICS excluded), fresh locked offline builds, identical
+Node and desktop/390×844 served outcomes, real keyboard replays,12 inspected
+PNG hashes and completed cleanup. Coverage includes28 states/48 kick lists/
+576 rotations,100 actual bags, hold/ghost/drop, compaction, contact/reset/
+cap/ledge/retained clocks,20 levels/60–144Hz, normal/full/mini/fifth-kick/
+B2B/combo/PC/HD-SPIN-1, hidden/partial/buffer/blocked top-out and restart.
+
+```sh
+python3 .audit/run-subq-savant-1.4-max-high-audit.py --offline --review
+```
+
+[Runner](run-subq-savant-1.4-max-high-audit.py),
+[engine](subq-savant-1.4-max-high-audit.mjs),
+[browser](subq-savant-1.4-max-high-browser.cjs). `--engine-only` / `--effort`
+select scope. Only emitted observation seams, controlled RAF/performance and
+forwarding canvas observers are added. Installed Playwright/Chromium, no
+download. High serves its own built dist assets; only its fixed port8321
+is redirected to free41000 by an external launcher. Every owned server,
+browser/context and random `/tmp` copy/log/PNG was removed.
+
+
 ## MiniMax M4 low and medium — December 5, 2026
 
 The [independent Sol xhigh review](minimax-m4-low-medium-review.md) scores

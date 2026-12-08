@@ -5666,7 +5666,8 @@
         "commit": "2b3b12f5b9278ce1b836330fbe247c160d3f5dd8",
         "modified": false
       },
-      "t3_provider_instance": "opencode_sandbox"
+      "t3_provider_instance": "opencode_sandbox",
+      "web_root": "dist"
     },
     {
       "id": "subq-savant-1.4-free-low",
