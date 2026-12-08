@@ -3,6 +3,37 @@
 This directory contains the reproducible, repository-safe parts of the audit behind [`RANKING.md`](../RANKING.md). Generated builds, copied `node_modules` trees, temporary web servers, browser profiles, and timestamped Playwright artifacts are intentionally excluded.
 
 
+## Step 5 default — December 8, 2026
+
+The [independent GPT-6.1 Sol xhigh review](step-5-default-review.md) scores
+`step-5-default` **7.05** (5.5/6.5/9/9/8.5), nine minors. It builds/starts
+and passes **17/17** unchanged own cases. Findings cover grouped landing
+clock/reset-budget accounting, Down-entry burst, erased retained airborne
+lock credit, mini-clear base points, missing B2B PC4 bonus, frozen hidden-row
+compaction, reachable above-buffer cell loss, stale next previews after
+automatic locks and the next panel hidden by phone CSS. All28 states/48 kick
+lists/576 rotations match; HD-SPIN-1 travel/zero controls and fresh bags pass.
+
+[Evidence](step-5-default-evidence.json) records actual reviewer model,
+effort/native session/own thread,13 unchanged delivered hashes (STATISTICS
+excluded), fresh locked offline build/tests, identical Node and desktop/
+390×844 served probes, trusted key witnesses, seven inspected PNG hashes
+and cleanup. The actual browser route was shared T3 Chromium152; broad
+keyboard/RAF sequences use the unchanged listeners with controlled time.
+
+```sh
+python3 .audit/run-step-5-default-audit.py --offline --review
+```
+
+[Runner](run-step-5-default-audit.py), [engine](step-5-default-audit.mjs),
+[browser](step-5-default-browser.cjs). `--engine-only` skips browser checks;
+`--shared-preview --review` accepts evidence from the shared T3 browser.
+The default replay uses installed Playwright/Chromium without downloading.
+The unchanged PORT-aware server uses a free41000–49999 port; all emitted
+observation seams and controlled RAF/canvas observations stay in random
+copies. Every owned copy/server/tab was removed. Accounting, reviewer quota
+recording and run-project archival remain orchestrator responsibilities.
+
 ## SubQ Savant 1.4 low — December 8, 2026
 
 The [independent GPT-6.1 Sol xhigh review](subq-savant-1.4-low-review.md)

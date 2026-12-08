@@ -4176,6 +4176,65 @@
         }
       ],
       "summary": "Grouped spin/chain/PC scoring gaps; soft-entry, retained-clock, restart-bag, hidden-cell and phone-panel defects"
+    },
+    {
+      "run_id": "step-5-default",
+      "audited": "2026-12-08",
+      "scores": {
+        "correctness": 5.5,
+        "tests": 6.5,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "Natural landing spends lock time and a reset allowance",
+          "detail": "O one row above the floor locks1490ms instead of1500ms after990/16/483/1ms frames. Landing also consumes reset1, refusing the fifteenth player reset; grouped landing accounting."
+        },
+        {
+          "severity": "minor",
+          "title": "Soft-drop entry spends old gravity time",
+          "detail": "After800ms normal gravity, enable Down and update1ms:16 rows/points in engine,17 through immediate keyboard Down; a fresh entry permits at most its one immediate row."
+        },
+        {
+          "severity": "minor",
+          "title": "Airborne updates erase retained lock credit",
+          "detail": "Exhausted L1 on supports retains490ms at a real upward kick, then airborne ticks erase it. It lands509ms and locks1008ms after rotation, granting499ms instead of the remaining10ms."
+        },
+        {
+          "severity": "minor",
+          "title": "Mini line clears are underscored",
+          "detail": "A real rotated zero-travel mini single gives100 rather than200; its consecutive B2B delta is200 rather than350 including combo. Full/zero-line/fifth-kick spin recognition passes."
+        },
+        {
+          "severity": "minor",
+          "title": "Back-to-back Tetris perfect clear misses bonus",
+          "detail": "First PC4 correctly gives2800. Consecutive second PC4 gives3250 instead of4450, because its PC bonus is2000 rather than3200; fresh PC1\u20134 and old-level crossing pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Hidden cells remain fixed during line compaction",
+          "detail": "After a real bottom single, markers at(0,-1),(1,-2) stay hidden instead of shifting to(0,0),(1,-1). Visible adjacent/nonadjacent/multiple-row compaction passes."
+        },
+        {
+          "severity": "minor",
+          "title": "Partial lock discards an above-buffer mino",
+          "detail": "Normal I spawn, one Down, Left\u00d73, real fifth CW kick reaches I1(1,-3). Zero-drop with incoming O open stores6 cells rather than7 and continues play; one I mino is discarded."
+        },
+        {
+          "severity": "minor",
+          "title": "Automatic locks leave next previews stale",
+          "detail": "At a timed no-clear lock the actual queue changes O Z T L I to Z T L I J, but labels/drawings retain the old sequence indefinitely until another input synchronizes UI."
+        },
+        {
+          "severity": "minor",
+          "title": "Phone CSS removes the next queue",
+          "detail": "At390\u00d7844 the entire next panel has display:none and no replacement preview. The well fits, hold/stats scroll accessibly, and desktop next previews are available."
+        }
+      ],
+      "summary": "Playable canonical Tetris; landing/retained/Down timing, mini/B2B-PC arithmetic, hidden-cell bookkeeping and next-preview gaps"
     }
   ]
 }
