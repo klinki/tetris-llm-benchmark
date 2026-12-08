@@ -17,6 +17,8 @@
     {"name": "NVIDIA", "tiers": ["Nemotron Ultra", "Nemotron Super"]},
     {"name": "Z.ai", "tiers": ["GLM", "GLM Flash"]},
     {"name": "Xiaomi", "tiers": ["MiMo Flash"]},
+    {"name": "StepFun", "tiers": ["Step"]},
+    {"name": "SubQ", "tiers": ["Savant"]},
     {"name": "Unattributed", "tiers": ["Beam", "Space Bunny", "HungerG"]}
   ],
   "models": {
@@ -242,6 +244,22 @@
       "label": "Beam",
       "family": "Unattributed", "tier": "Beam", "version": "",
       "unpriced": "Free model on OpenCode with no public per-token price."
+    },
+    "step-5": {
+      "label": "Step 5",
+      "family": "StepFun", "tier": "Step", "version": "5",
+      "prices": {"input": 1.0, "cache_read": 0.10, "cache_write": null, "output": 2.7},
+      "evidence": "third-party",
+      "source": "https://models.dev/api.json",
+      "checked": "2026-12-08",
+      "note": "Rates from the OpenCode model catalog (models.dev) for both opencode-go/step-5 and openrouter/stepfun/step-5, checked December 8, 2026; used as the API comparison estimate, not the OpenCode Go subscription charge. Runs select opencode-go/step-5, which exposes no reasoning variants, so it runs at its default."
+    },
+    "subq-savant-1.4-free": {
+      "label": "SubQ Savant 1.4",
+      "family": "SubQ", "tier": "Savant", "version": "1.4",
+      "unpriced": "Offered free for a limited time on OpenCode; no public per-token price.",
+      "checked": "2026-12-08",
+      "note": "Runs select opencode/subq-savant-1.4-free (variants low, high, max) through a T3 OpenCode instance whose server runs under a macOS sandbox-exec profile that denies writes outside the run workspace, OpenCode data, caches and temp folders. The model was reported to remove directories; the sandbox limits writes only, not reads or network."
     },
     "hungerg-free": {
       "label": "HungerG",
