@@ -3,6 +3,40 @@
 This directory contains the reproducible, repository-safe parts of the audit behind [`RANKING.md`](../RANKING.md). Generated builds, copied `node_modules` trees, temporary web servers, browser profiles, and timestamped Playwright artifacts are intentionally excluded.
 
 
+## SubQ Savant 1.4 low — December 8, 2026
+
+The [independent GPT-6.1 Sol xhigh review](subq-savant-1.4-low-review.md)
+scores low **6.80** (6/4.5/9/9/8): one grouped scoring major and five minors.
+Zero-drop spin loss, missing mini distinction, incorrect zero-line combo/B2B
+and absent PC bonuses form the scoring group. Remaining findings cover
+Down-entry burst, erased airborne lock clocks/reset usage, restart partial
+bags, a reachable partial lock's discarded hidden cells and clipped phone
+support panels. SRS/compaction pass; the full phone well and key legend fit.
+It builds/starts and passes **11/11** unchanged own cases in `test/`.
+
+[Evidence](subq-savant-1.4-low-evidence.json) records actual reviewer
+model/effort/native session and own thread metadata,15 unchanged delivery
+hashes (STATISTICS excluded), locked offline build/tests, identical Node and
+desktop/390×844 served probes, real-key replay, six inspected PNG hashes and
+completed cleanup. Coverage includes28 states/48 kick tables/576 rotations,
+100 actual bags, hold/ghost/drop, multi-line compaction, contact/reset/cap/
+retained clocks,20 levels/60–144Hz, normal/full/mini/fifth-kick/zero-line/
+B2B/combo/PC/HD-SPIN-1, hidden/partial/blocked top-out and natural restart.
+Contact's ordinary frame-delayed observation is accepted as in GLM-5.3 MAX.
+
+```sh
+python3 .audit/run-subq-savant-1.4-low-audit.py --offline --review
+```
+
+[Runner](run-subq-savant-1.4-low-audit.py),
+[engine](subq-savant-1.4-low-audit.mjs),
+[browser](subq-savant-1.4-low-browser.cjs). `--engine-only` skips Chromium;
+`--observe` records development diagnostics. The unchanged root server uses
+its own PORT option in41000–49999. Only emitted observation seams, controlled
+RAF/performance and forwarding canvas observations are added to the copy.
+Installed Playwright/Chromium, no download. All copies/servers/browsers removed;
+accounting and run-project archival remain orchestrator responsibilities.
+
 ## SubQ Savant 1.4 max / high — December 8, 2026
 
 The [independent GPT-6.1 Sol xhigh review](subq-savant-1.4-max-high-review.md)

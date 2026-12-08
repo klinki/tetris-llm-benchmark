@@ -4132,6 +4132,50 @@
         }
       ],
       "summary": "Two wrong I kick lists; spin, chained PC, clock, soft-entry and partial-buffer defects"
+    },
+    {
+      "run_id": "subq-savant-1.4-free-low",
+      "audited": "2026-12-08",
+      "scores": {
+        "correctness": 6.0,
+        "tests": 4.5,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 8.0
+      },
+      "bugs": [
+        {
+          "severity": "major",
+          "title": "Spin history, mini and zero-line chains, and perfect clears are incomplete",
+          "detail": "Zero-travel real-rotation mini/full Space scores0/0 instead of100/400; timed locks give400/400, so minis receive full scores. A timed zero-line full spin after a single gives550 total instead of500 and the next single adds200 instead of100; zero-line spins incorrectly increment combo, start B2B and receive its multiplier. Empty-board PC1-4 score100/300/500/800 instead of900/1500/2300/2800. One grouped advanced-scoring major, calibrated to MiMo and GPT-5.6 Terra high; ordinary clears/B2B/combo and travelling HD-SPIN-1 pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Down entry spends old gravity time as soft-drop rows",
+          "detail": "O(3,0),800ms normal gravity then Down/update1ms gives y16/score16. Expected a fresh50ms cadence, at most one row under immediate-entry policy. setSoftDrop only switches a flag and update spends the normal accumulator against50ms. Fresh Down150ms gives3/3; both keyboard/RAF views reproduce16."
+        },
+        {
+          "severity": "minor",
+          "title": "Airborne movement erases retained lock time and reset usage",
+          "detail": "L1(2,15), supports(5,16),(6,17),(4,18),13 alternating moves and490ms, real CCW to L0(3,13) erases490ms/resets13. It lands above its previous lowest row1000ms later and locks1500ms after rotation, receiving500ms instead of the remaining10. A fifteen-reset400ms ledge-return control also renews timer/budget. One grouped airborne-state minor."
+        },
+        {
+          "severity": "minor",
+          "title": "Restart continues a partial old seven-bag",
+          "detail": "Seed42 LCG,11 natural hard drops to game-over, R, then seven actual pieces with board cleared between drops gives I,O,J,Z,Z,T,L: six types instead of seven. Seeds1/2/42 give6/5/6 distinct. reset clears nextQueue but never resets Bag.pieces. Both real R/Space browser checks agree."
+        },
+        {
+          "severity": "minor",
+          "title": "A reachable partial lock discards hidden minos",
+          "detail": "Supports(2,2),(0,2),(3,2), actual I spawn(3,0),Left three times then real CW fifth kick reaches I1(1,-2), zero ghost travel. Space continues with an independently open O and five stored cells instead of seven; Board.lock discards the two I minos above row0. Both real-key views reproduce it. Related legal partial boundary losses form one minor; wholly-hidden lock-out and blocked spawn work."
+        },
+        {
+          "severity": "minor",
+          "title": "Phone side panels are clipped",
+          "detail": "At390x844, panels span x-25..65 and325..415, document scrollWidth415. Hold canvas begins x-16; stat labels lose their left edges and next canvas extends to406. Negative-left content is not reachable by ordinary rightward scrolling. Full240x480 well atx75..315 and wrapped controls fit. One supporting-layout minor."
+        }
+      ],
+      "summary": "Grouped spin/chain/PC scoring gaps; soft-entry, retained-clock, restart-bag, hidden-cell and phone-panel defects"
     }
   ]
 }

@@ -1,0 +1,4001 @@
+{
+  "date": "2026-12-08",
+  "reviewer": {
+    "native_session_id": "01a256c6-0156-7483-9d21-267999af49b1",
+    "rollout": "/Users/david/.codex/sessions/2026/12/08/rollout-2026-12-08T18-49-07-01a256c6-0156-7483-9d21-267999af49b1.jsonl",
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "turn_id": "01a256c6-03fe-7540-9a3c-ada7f8f5aed8",
+    "verification_source": "own native turn_context",
+    "thread_metadata": {
+      "threadId": "thread:delegated-task:command%3Amcp%3Ae502e836-3068-4b4b-9183-82efd599b218%3Adelegate-task%3A016f832a-ca17-443b-8a77-7d4513115a63",
+      "link": "[Audit SubQ Savant 1.4 low](t3-thread://v2/be26fbd3-1b19-4ec5-a479-19a35432c8a1/thread:delegated-task:command%3Amcp%3Ae502e836-3068-4b4b-9183-82efd599b218%3Adelegate-task%3A016f832a-ca17-443b-8a77-7d4513115a63)",
+      "parentThreadId": "b293b8c4-487a-43ad-9a33-de23de07f2b7",
+      "relationshipToParent": "subagent",
+      "providerInstanceId": "codex",
+      "model": "gpt-6.1-sol"
+    },
+    "turn_context_line": 11
+  },
+  "runs": {
+    "subq-savant-1.4-free-low": {
+      "file_hashes_before": {
+        ".gitignore": "d15f232be465c9c8646f8af762131180e79f266aaac444919a5493efcaa4cb38",
+        "README.md": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "index.html": "f64487307615e9b72541768e6b40330168464a29f0ec1eefdbdf6a45ed271207",
+        "package-lock.json": "1ec81d4444f80eb84b235f29f01f9fd9282f5c1cdd5f72254f8e02c0cfde5e9d",
+        "package.json": "496a4f1e41eed2e276d28fc173102d6d8da39056b22800db423f92eac051a852",
+        "server.js": "9a03b43c35fc2aedc9821c75fa844aa5394e6776b3190674163be47edcecdb78",
+        "src/bag.ts": "81e047b457064efc274eb4cda2cd6f416cc7f0ae8dc98d7d67eaef917e413fef",
+        "src/board.ts": "b6f99e05b4a91d23efe47879d53a9c7102cb44a5b15244334ce37e44aba1a307",
+        "src/game.ts": "38eff6074555935cfd1b6b4999389c2f9fbd8673445d92dcd95165caf33b3425",
+        "src/main.ts": "e8b3c1ec27811ad23b6b8428e022185d70b23ccbfb636850327640dcbe5281cc",
+        "src/pieces.ts": "42d8c4e688b4e63f60c448d58c002f12f6696bb828080490dd60f981a2cf363c",
+        "src/renderer.ts": "bef52dad1aa621679ae3317802504ce4e56509f0f4fb325d04016d66b45f6710",
+        "style.css": "a618669b02e2bb94bc3ef6830251e58905553913be6daa1d4f14be6f2836375c",
+        "test/game.test.js": "e957346c73949a28b27c0a18154e0dd2b2e015bb32a657733af536759e1bbe98",
+        "tsconfig.json": "c4cd7105b97e02270de9b7144d3cf3873426d2a96d2b07215f4802c680800bb0"
+      },
+      "install": "\nadded 1 package, and audited 2 packages in 288ms\n\nfound 0 vulnerabilities\n",
+      "build": "\n> tetris@1.0.0 build\n> tsc\n\n",
+      "own_tests": "\n> tetris@1.0.0 test\n> npm run build && node --test\n\n\n> tetris@1.0.0 build\n> tsc\n\n✔ 7-bag deals every piece once per bag (0.743417ms)\n✔ every rotation state of every piece has four cells (0.083167ms)\n✔ board detects collisions with walls, floor and locked cells (0.090084ms)\n✔ locking a piece clears completed lines (0.915417ms)\n✔ gravity moves the active piece down (0.186542ms)\n✔ hard drop locks the piece and spawns the next one (0.146917ms)\n✔ hold swaps once per piece (0.08775ms)\n✔ clearing four lines scores a tetris (0.081417ms)\n✔ rotation succeeds against the left wall using wall kicks (0.127541ms)\n✔ game ends when a piece cannot spawn (0.087542ms)\n✔ restart clears the board and score (0.07725ms)\nℹ tests 11\nℹ suites 0\nℹ pass 11\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 83.478791\n",
+      "engine": {
+        "mode": "low-audit",
+        "conformanceMismatches": [],
+        "states": [],
+        "kicks": [],
+        "rotations": {
+          "total": 576,
+          "mismatches": 0,
+          "examples": []
+        },
+        "bags": 100,
+        "hold": "pass",
+        "ghosts": [
+          [
+            "I",
+            14
+          ],
+          [
+            "J",
+            14
+          ],
+          [
+            "L",
+            14
+          ],
+          [
+            "O",
+            14
+          ],
+          [
+            "S",
+            14
+          ],
+          [
+            "T",
+            14
+          ],
+          [
+            "Z",
+            14
+          ]
+        ],
+        "compaction": {
+          "reported": 2,
+          "cells": 1,
+          "markerAt17": true,
+          "fullRows": []
+        },
+        "grounded": [
+          0,
+          4
+        ],
+        "resetClock": [
+          0,
+          4
+        ],
+        "cap": [
+          0,
+          4
+        ],
+        "failedClock": 4,
+        "contactLock": 1506,
+        "ledge": {
+          "airborne": 1,
+          "land": 5980,
+          "lock": 6480,
+          "count": 5
+        },
+        "exhaustedLedge": {
+          "airborne": 1,
+          "land": 5483,
+          "lock": 5983,
+          "count": 5
+        },
+        "sixteenthEarly": 0,
+        "airResets": 0,
+        "gravity": [
+          1000,
+          793,
+          618,
+          473,
+          356,
+          263,
+          190,
+          135,
+          94,
+          65,
+          43,
+          29,
+          19,
+          12,
+          8,
+          5,
+          3,
+          2,
+          1,
+          1
+        ],
+        "refresh": [
+          9,
+          9
+        ],
+        "softEntry": {
+          "y": 16,
+          "score": 16
+        },
+        "softRelease": 17,
+        "holdClock": [
+          0,
+          1
+        ],
+        "scores": {
+          "normal1": 100,
+          "pc1": 100,
+          "pc1Cells": 0,
+          "normal2": 300,
+          "pc2": 300,
+          "pc2Cells": 0,
+          "normal3": 500,
+          "pc3": 500,
+          "pc3Cells": 0,
+          "normal4": 800,
+          "pc4": 800,
+          "pc4Cells": 0,
+          "consecutive": 2050,
+          "b2b": 2000,
+          "break": 2150,
+          "level2Combo": 300,
+          "crossing": [
+            100,
+            10,
+            2
+          ],
+          "b2bPc": 2000,
+          "hard-mini-zero": 0,
+          "hard-mini-single": 100,
+          "hard-full-zero": 0,
+          "hard-full-single": 100,
+          "timed-mini-zero": 400,
+          "timed-mini-single": 800,
+          "timed-full-zero": 400,
+          "timed-full-single": 800,
+          "hardDownExtra": 28,
+          "softDownExtra": 0,
+          "twoCorners": 0,
+          "fifthPose": {
+            "type": "T",
+            "rotation": 2,
+            "x": 4,
+            "y": 15
+          },
+          "fifthScore": 0,
+          "failedActions": 0,
+          "pcCrossing": [
+            100,
+            2
+          ],
+          "hardDouble": 300,
+          "timedDouble": 1200,
+          "secondMini": 150,
+          "noRotation": 0
+        },
+        "hidden": [],
+        "blocked": true,
+        "terminal": true,
+        "reset": [
+          false,
+          0,
+          0,
+          0,
+          1,
+          null
+        ],
+        "restartBags": [
+          6,
+          5,
+          6
+        ]
+      },
+      "extras": {
+        "noClearCombo": {
+          "before": 100,
+          "after": 100,
+          "delta": 0,
+          "expected": 0
+        },
+        "tetrisNoClear": {
+          "delta": 0,
+          "expected": 0
+        },
+        "spinNoClear": {
+          "delta": 0,
+          "expected": 0
+        },
+        "normalSoft": {
+          "pose": {
+            "type": "O",
+            "rotation": 0,
+            "x": 3,
+            "y": 16
+          },
+          "score": 16,
+          "expectedRows": 0
+        },
+        "retainedLowerClock": {
+          "land": 6000,
+          "lock": 6500,
+          "expectedDelay": 500
+        },
+        "fullTriple": {
+          "rotated": true,
+          "pose": {
+            "type": "T",
+            "rotation": 1,
+            "x": 3,
+            "y": 17
+          },
+          "kick": null,
+          "lines": 3,
+          "score": 500
+        },
+        "retainedUpward": {
+          "before": {
+            "pose": {
+              "type": "L",
+              "rotation": 1,
+              "x": 3,
+              "y": 15
+            },
+            "lock": 490,
+            "resets": 13
+          },
+          "lifted": {
+            "pose": {
+              "type": "L",
+              "rotation": 0,
+              "x": 3,
+              "y": 13
+            },
+            "lock": 0,
+            "resets": 0,
+            "kick": null
+          },
+          "land": 1000,
+          "landing": {
+            "pose": {
+              "type": "L",
+              "rotation": 0,
+              "x": 3,
+              "y": 14
+            },
+            "lock": 0,
+            "resets": 0,
+            "count": 3
+          },
+          "lock": 1500,
+          "count": 7
+        },
+        "fifteenth": [
+          {
+            "resets": 14,
+            "after1": 0,
+            "after499": 0,
+            "after500": 4
+          },
+          {
+            "resets": 15,
+            "after1": 0,
+            "after499": 0,
+            "after500": 4
+          }
+        ],
+        "miniFacings": [
+          {
+            "r": 0,
+            "rotated": true,
+            "score": 0
+          },
+          {
+            "r": 1,
+            "rotated": true,
+            "score": 0
+          },
+          {
+            "r": 2,
+            "rotated": true,
+            "score": 0
+          },
+          {
+            "r": 3,
+            "rotated": true,
+            "score": 0
+          }
+        ],
+        "contactPartitions": [
+          {
+            "landingFrameMs": 16,
+            "landingLock": 0,
+            "lockAt": 1506,
+            "earliestExpected": 1500
+          },
+          {
+            "landingFrameMs": 100,
+            "landingLock": 0,
+            "lockAt": 1590,
+            "earliestExpected": 1500
+          }
+        ],
+        "restartOpening": {
+          "drops": 11,
+          "opening": [
+            "I",
+            "O",
+            "J",
+            "Z",
+            "Z",
+            "T",
+            "L"
+          ],
+          "distinct": 6,
+          "expectedDistinct": 7
+        }
+      },
+      "focused": {
+        "clears": [
+          {
+            "rows": [
+              18,
+              19
+            ],
+            "reported": 2,
+            "count": 1,
+            "expectedCount": 1,
+            "gridMatches": true,
+            "fullRows": []
+          },
+          {
+            "rows": [
+              16,
+              18
+            ],
+            "reported": 2,
+            "count": 2,
+            "expectedCount": 2,
+            "gridMatches": true,
+            "fullRows": []
+          },
+          {
+            "rows": [
+              16,
+              17,
+              18,
+              19
+            ],
+            "reported": 4,
+            "count": 1,
+            "expectedCount": 1,
+            "gridMatches": true,
+            "fullRows": []
+          }
+        ],
+        "fifthTimed": {
+          "turned": true,
+          "pose": {
+            "type": "T",
+            "rotation": 2,
+            "x": 4,
+            "y": 15
+          },
+          "score": 400,
+          "expected": 400
+        },
+        "iWitness": [
+          {
+            "before": {
+              "type": "I",
+              "rotation": 0,
+              "x": 0,
+              "y": 17
+            },
+            "d": -1,
+            "stack": [],
+            "turned": true,
+            "after": {
+              "type": "I",
+              "rotation": 3,
+              "x": -1,
+              "y": 15
+            }
+          },
+          {
+            "before": {
+              "type": "I",
+              "rotation": 3,
+              "x": -1,
+              "y": 8
+            },
+            "d": 1,
+            "stack": [
+              [
+                4,
+                9
+              ]
+            ],
+            "turned": true,
+            "after": {
+              "type": "I",
+              "rotation": 0,
+              "x": 0,
+              "y": 8
+            }
+          },
+          {
+            "before": {
+              "type": "I",
+              "rotation": 0,
+              "x": 3,
+              "y": 17
+            },
+            "d": -1,
+            "stack": [],
+            "turned": true,
+            "after": {
+              "type": "I",
+              "rotation": 3,
+              "x": 2,
+              "y": 15
+            }
+          }
+        ],
+        "returnLedge": {
+          "before": {
+            "pose": {
+              "type": "O",
+              "rotation": 0,
+              "x": 0,
+              "y": 12
+            },
+            "lock": 400,
+            "resets": 15
+          },
+          "afterReturn": {
+            "pose": {
+              "type": "O",
+              "rotation": 0,
+              "x": 0,
+              "y": 12
+            },
+            "lock": 0,
+            "resets": 1
+          },
+          "cellsAfter100": 2,
+          "expectedCells": 6
+        },
+        "timedMiniFacings": [
+          {
+            "r": 0,
+            "turned": true,
+            "score": 400
+          },
+          {
+            "r": 1,
+            "turned": true,
+            "score": 400
+          },
+          {
+            "r": 2,
+            "turned": true,
+            "score": 400
+          },
+          {
+            "r": 3,
+            "turned": true,
+            "score": 400
+          }
+        ],
+        "timedTriple": 1600,
+        "failedActionTimed": {
+          "moved": false,
+          "score": 400
+        },
+        "partialAboveBuffer": {
+          "before": {
+            "type": "I",
+            "rotation": 0,
+            "x": 0,
+            "y": -1
+          },
+          "turned": true,
+          "pose": {
+            "type": "I",
+            "rotation": 1,
+            "x": 1,
+            "y": -3
+          },
+          "ghost": -3,
+          "over": false,
+          "cells": 4,
+          "expectedCells": 7
+        }
+      },
+      "boundary": {
+        "hidden": [
+          {
+            "partial": false,
+            "over": true,
+            "cells": 1,
+            "expectedCells": 1
+          },
+          {
+            "partial": true,
+            "over": false,
+            "cells": 3,
+            "expectedCells": 5
+          }
+        ],
+        "partial": {
+          "before": {
+            "type": "I",
+            "rotation": 0,
+            "x": 0,
+            "y": -1
+          },
+          "turned": true,
+          "pose": {
+            "type": "I",
+            "rotation": 1,
+            "x": 1,
+            "y": -3
+          },
+          "ghost": -3,
+          "over": false,
+          "cells": 4,
+          "expectedCells": 7
+        },
+        "reachablePartial": {
+          "spawned": {
+            "type": "I",
+            "rotation": 0,
+            "x": 3,
+            "y": 0
+          },
+          "moves": [
+            true,
+            true,
+            true
+          ],
+          "before": {
+            "type": "I",
+            "rotation": 0,
+            "x": 0,
+            "y": 0
+          },
+          "turned": true,
+          "pose": {
+            "type": "I",
+            "rotation": 1,
+            "x": 1,
+            "y": -2
+          },
+          "ghost": -2,
+          "over": false,
+          "cells": 5,
+          "expectedCells": 7
+        },
+        "zeroCombo": {
+          "before": 100,
+          "mid": {
+            "score": 550,
+            "combo": 1,
+            "b2b": true
+          },
+          "final": 750,
+          "lastDelta": 200,
+          "expectedLastDelta": 100
+        },
+        "zeroStartsB2B": {
+          "mid": {
+            "score": 400,
+            "combo": 0,
+            "b2b": true
+          },
+          "final": 1650,
+          "lastDelta": 1250,
+          "expectedLastDelta": 800
+        },
+        "zeroReceivesB2B": {
+          "score": 1450,
+          "expected": 1200
+        }
+      },
+      "browser": {
+        "version": "156.0.8078.4",
+        "playwright": "1.64.0",
+        "views": {
+          "desktop": {
+            "probes": {
+              "engine": {
+                "mode": "low-audit",
+                "conformanceMismatches": [],
+                "states": [],
+                "kicks": [],
+                "rotations": {
+                  "total": 576,
+                  "mismatches": 0,
+                  "examples": []
+                },
+                "bags": 100,
+                "hold": "pass",
+                "ghosts": [
+                  [
+                    "I",
+                    14
+                  ],
+                  [
+                    "J",
+                    14
+                  ],
+                  [
+                    "L",
+                    14
+                  ],
+                  [
+                    "O",
+                    14
+                  ],
+                  [
+                    "S",
+                    14
+                  ],
+                  [
+                    "T",
+                    14
+                  ],
+                  [
+                    "Z",
+                    14
+                  ]
+                ],
+                "compaction": {
+                  "reported": 2,
+                  "cells": 1,
+                  "markerAt17": true,
+                  "fullRows": []
+                },
+                "grounded": [
+                  0,
+                  4
+                ],
+                "resetClock": [
+                  0,
+                  4
+                ],
+                "cap": [
+                  0,
+                  4
+                ],
+                "failedClock": 4,
+                "contactLock": 1506,
+                "ledge": {
+                  "airborne": 1,
+                  "land": 5980,
+                  "lock": 6480,
+                  "count": 5
+                },
+                "exhaustedLedge": {
+                  "airborne": 1,
+                  "land": 5483,
+                  "lock": 5983,
+                  "count": 5
+                },
+                "sixteenthEarly": 0,
+                "airResets": 0,
+                "gravity": [
+                  1000,
+                  793,
+                  618,
+                  473,
+                  356,
+                  263,
+                  190,
+                  135,
+                  94,
+                  65,
+                  43,
+                  29,
+                  19,
+                  12,
+                  8,
+                  5,
+                  3,
+                  2,
+                  1,
+                  1
+                ],
+                "refresh": [
+                  9,
+                  9
+                ],
+                "softEntry": {
+                  "y": 16,
+                  "score": 16
+                },
+                "softRelease": 17,
+                "holdClock": [
+                  0,
+                  1
+                ],
+                "scores": {
+                  "normal1": 100,
+                  "pc1": 100,
+                  "pc1Cells": 0,
+                  "normal2": 300,
+                  "pc2": 300,
+                  "pc2Cells": 0,
+                  "normal3": 500,
+                  "pc3": 500,
+                  "pc3Cells": 0,
+                  "normal4": 800,
+                  "pc4": 800,
+                  "pc4Cells": 0,
+                  "consecutive": 2050,
+                  "b2b": 2000,
+                  "break": 2150,
+                  "level2Combo": 300,
+                  "crossing": [
+                    100,
+                    10,
+                    2
+                  ],
+                  "b2bPc": 2000,
+                  "hard-mini-zero": 0,
+                  "hard-mini-single": 100,
+                  "hard-full-zero": 0,
+                  "hard-full-single": 100,
+                  "timed-mini-zero": 400,
+                  "timed-mini-single": 800,
+                  "timed-full-zero": 400,
+                  "timed-full-single": 800,
+                  "hardDownExtra": 28,
+                  "softDownExtra": 0,
+                  "twoCorners": 0,
+                  "fifthPose": {
+                    "type": "T",
+                    "rotation": 2,
+                    "x": 4,
+                    "y": 15
+                  },
+                  "fifthScore": 0,
+                  "failedActions": 0,
+                  "pcCrossing": [
+                    100,
+                    2
+                  ],
+                  "hardDouble": 300,
+                  "timedDouble": 1200,
+                  "secondMini": 150,
+                  "noRotation": 0
+                },
+                "hidden": [],
+                "blocked": true,
+                "terminal": true,
+                "reset": [
+                  false,
+                  0,
+                  0,
+                  0,
+                  1,
+                  null
+                ],
+                "restartBags": [
+                  6,
+                  5,
+                  6
+                ]
+              },
+              "extras": {
+                "noClearCombo": {
+                  "before": 100,
+                  "after": 100,
+                  "delta": 0,
+                  "expected": 0
+                },
+                "tetrisNoClear": {
+                  "delta": 0,
+                  "expected": 0
+                },
+                "spinNoClear": {
+                  "delta": 0,
+                  "expected": 0
+                },
+                "normalSoft": {
+                  "pose": {
+                    "type": "O",
+                    "rotation": 0,
+                    "x": 3,
+                    "y": 16
+                  },
+                  "score": 16,
+                  "expectedRows": 0
+                },
+                "retainedLowerClock": {
+                  "land": 6000,
+                  "lock": 6500,
+                  "expectedDelay": 500
+                },
+                "fullTriple": {
+                  "rotated": true,
+                  "pose": {
+                    "type": "T",
+                    "rotation": 1,
+                    "x": 3,
+                    "y": 17
+                  },
+                  "kick": null,
+                  "lines": 3,
+                  "score": 500
+                },
+                "retainedUpward": {
+                  "before": {
+                    "pose": {
+                      "type": "L",
+                      "rotation": 1,
+                      "x": 3,
+                      "y": 15
+                    },
+                    "lock": 490,
+                    "resets": 13
+                  },
+                  "lifted": {
+                    "pose": {
+                      "type": "L",
+                      "rotation": 0,
+                      "x": 3,
+                      "y": 13
+                    },
+                    "lock": 0,
+                    "resets": 0,
+                    "kick": null
+                  },
+                  "land": 1000,
+                  "landing": {
+                    "pose": {
+                      "type": "L",
+                      "rotation": 0,
+                      "x": 3,
+                      "y": 14
+                    },
+                    "lock": 0,
+                    "resets": 0,
+                    "count": 3
+                  },
+                  "lock": 1500,
+                  "count": 7
+                },
+                "fifteenth": [
+                  {
+                    "resets": 14,
+                    "after1": 0,
+                    "after499": 0,
+                    "after500": 4
+                  },
+                  {
+                    "resets": 15,
+                    "after1": 0,
+                    "after499": 0,
+                    "after500": 4
+                  }
+                ],
+                "miniFacings": [
+                  {
+                    "r": 0,
+                    "rotated": true,
+                    "score": 0
+                  },
+                  {
+                    "r": 1,
+                    "rotated": true,
+                    "score": 0
+                  },
+                  {
+                    "r": 2,
+                    "rotated": true,
+                    "score": 0
+                  },
+                  {
+                    "r": 3,
+                    "rotated": true,
+                    "score": 0
+                  }
+                ],
+                "contactPartitions": [
+                  {
+                    "landingFrameMs": 16,
+                    "landingLock": 0,
+                    "lockAt": 1506,
+                    "earliestExpected": 1500
+                  },
+                  {
+                    "landingFrameMs": 100,
+                    "landingLock": 0,
+                    "lockAt": 1590,
+                    "earliestExpected": 1500
+                  }
+                ],
+                "restartOpening": {
+                  "drops": 11,
+                  "opening": [
+                    "I",
+                    "O",
+                    "J",
+                    "Z",
+                    "Z",
+                    "T",
+                    "L"
+                  ],
+                  "distinct": 6,
+                  "expectedDistinct": 7
+                }
+              },
+              "focused": {
+                "clears": [
+                  {
+                    "rows": [
+                      18,
+                      19
+                    ],
+                    "reported": 2,
+                    "count": 1,
+                    "expectedCount": 1,
+                    "gridMatches": true,
+                    "fullRows": []
+                  },
+                  {
+                    "rows": [
+                      16,
+                      18
+                    ],
+                    "reported": 2,
+                    "count": 2,
+                    "expectedCount": 2,
+                    "gridMatches": true,
+                    "fullRows": []
+                  },
+                  {
+                    "rows": [
+                      16,
+                      17,
+                      18,
+                      19
+                    ],
+                    "reported": 4,
+                    "count": 1,
+                    "expectedCount": 1,
+                    "gridMatches": true,
+                    "fullRows": []
+                  }
+                ],
+                "fifthTimed": {
+                  "turned": true,
+                  "pose": {
+                    "type": "T",
+                    "rotation": 2,
+                    "x": 4,
+                    "y": 15
+                  },
+                  "score": 400,
+                  "expected": 400
+                },
+                "iWitness": [
+                  {
+                    "before": {
+                      "type": "I",
+                      "rotation": 0,
+                      "x": 0,
+                      "y": 17
+                    },
+                    "d": -1,
+                    "stack": [],
+                    "turned": true,
+                    "after": {
+                      "type": "I",
+                      "rotation": 3,
+                      "x": -1,
+                      "y": 15
+                    }
+                  },
+                  {
+                    "before": {
+                      "type": "I",
+                      "rotation": 3,
+                      "x": -1,
+                      "y": 8
+                    },
+                    "d": 1,
+                    "stack": [
+                      [
+                        4,
+                        9
+                      ]
+                    ],
+                    "turned": true,
+                    "after": {
+                      "type": "I",
+                      "rotation": 0,
+                      "x": 0,
+                      "y": 8
+                    }
+                  },
+                  {
+                    "before": {
+                      "type": "I",
+                      "rotation": 0,
+                      "x": 3,
+                      "y": 17
+                    },
+                    "d": -1,
+                    "stack": [],
+                    "turned": true,
+                    "after": {
+                      "type": "I",
+                      "rotation": 3,
+                      "x": 2,
+                      "y": 15
+                    }
+                  }
+                ],
+                "returnLedge": {
+                  "before": {
+                    "pose": {
+                      "type": "O",
+                      "rotation": 0,
+                      "x": 0,
+                      "y": 12
+                    },
+                    "lock": 400,
+                    "resets": 15
+                  },
+                  "afterReturn": {
+                    "pose": {
+                      "type": "O",
+                      "rotation": 0,
+                      "x": 0,
+                      "y": 12
+                    },
+                    "lock": 0,
+                    "resets": 1
+                  },
+                  "cellsAfter100": 2,
+                  "expectedCells": 6
+                },
+                "timedMiniFacings": [
+                  {
+                    "r": 0,
+                    "turned": true,
+                    "score": 400
+                  },
+                  {
+                    "r": 1,
+                    "turned": true,
+                    "score": 400
+                  },
+                  {
+                    "r": 2,
+                    "turned": true,
+                    "score": 400
+                  },
+                  {
+                    "r": 3,
+                    "turned": true,
+                    "score": 400
+                  }
+                ],
+                "timedTriple": 1600,
+                "failedActionTimed": {
+                  "moved": false,
+                  "score": 400
+                },
+                "partialAboveBuffer": {
+                  "before": {
+                    "type": "I",
+                    "rotation": 0,
+                    "x": 0,
+                    "y": -1
+                  },
+                  "turned": true,
+                  "pose": {
+                    "type": "I",
+                    "rotation": 1,
+                    "x": 1,
+                    "y": -3
+                  },
+                  "ghost": -3,
+                  "over": false,
+                  "cells": 4,
+                  "expectedCells": 7
+                }
+              },
+              "boundary": {
+                "hidden": [
+                  {
+                    "partial": false,
+                    "over": true,
+                    "cells": 1,
+                    "expectedCells": 1
+                  },
+                  {
+                    "partial": true,
+                    "over": false,
+                    "cells": 3,
+                    "expectedCells": 5
+                  }
+                ],
+                "partial": {
+                  "before": {
+                    "type": "I",
+                    "rotation": 0,
+                    "x": 0,
+                    "y": -1
+                  },
+                  "turned": true,
+                  "pose": {
+                    "type": "I",
+                    "rotation": 1,
+                    "x": 1,
+                    "y": -3
+                  },
+                  "ghost": -3,
+                  "over": false,
+                  "cells": 4,
+                  "expectedCells": 7
+                },
+                "reachablePartial": {
+                  "spawned": {
+                    "type": "I",
+                    "rotation": 0,
+                    "x": 3,
+                    "y": 0
+                  },
+                  "moves": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "before": {
+                    "type": "I",
+                    "rotation": 0,
+                    "x": 0,
+                    "y": 0
+                  },
+                  "turned": true,
+                  "pose": {
+                    "type": "I",
+                    "rotation": 1,
+                    "x": 1,
+                    "y": -2
+                  },
+                  "ghost": -2,
+                  "over": false,
+                  "cells": 5,
+                  "expectedCells": 7
+                },
+                "zeroCombo": {
+                  "before": 100,
+                  "mid": {
+                    "score": 550,
+                    "combo": 1,
+                    "b2b": true
+                  },
+                  "final": 750,
+                  "lastDelta": 200,
+                  "expectedLastDelta": 100
+                },
+                "zeroStartsB2B": {
+                  "mid": {
+                    "score": 400,
+                    "combo": 0,
+                    "b2b": true
+                  },
+                  "final": 1650,
+                  "lastDelta": 1250,
+                  "expectedLastDelta": 800
+                },
+                "zeroReceivesB2B": {
+                  "score": 1450,
+                  "expected": 1200
+                }
+              }
+            },
+            "initial": {
+              "width": 1280,
+              "height": 800,
+              "scrollWidth": 1280,
+              "scrollHeight": 800,
+              "board": {
+                "x": 489,
+                "y": 80.5,
+                "width": 302,
+                "height": 602,
+                "bottom": 682.5,
+                "right": 791
+              },
+              "panels": [
+                {
+                  "x": 329,
+                  "y": 80.5,
+                  "width": 140,
+                  "height": 221.328125,
+                  "bottom": 301.828125,
+                  "right": 469
+                },
+                {
+                  "x": 811,
+                  "y": 80.5,
+                  "width": 140,
+                  "height": 476.65625,
+                  "bottom": 557.15625,
+                  "right": 951
+                }
+              ],
+              "canvases": [
+                {
+                  "id": "hold",
+                  "x": 344,
+                  "y": 120.5,
+                  "width": 110,
+                  "height": 84.328125,
+                  "bottom": 204.828125,
+                  "right": 454
+                },
+                {
+                  "id": "board",
+                  "x": 489,
+                  "y": 80.5,
+                  "width": 302,
+                  "height": 602,
+                  "bottom": 682.5,
+                  "right": 791
+                },
+                {
+                  "id": "next",
+                  "x": 826,
+                  "y": 120.5,
+                  "width": 110,
+                  "height": 421.65625,
+                  "bottom": 542.15625,
+                  "right": 936
+                }
+              ],
+              "legend": "\n      ← → move\n      ↑ / x rotate\n      z / ctrl rotate ←\n      ↓ soft drop\n      space hard drop\n      c hold\n      r restart\n    ",
+              "stats": [
+                {
+                  "id": "score",
+                  "value": "0",
+                  "x": 445.515625,
+                  "y": 222.828125,
+                  "width": 8.484375,
+                  "height": 16,
+                  "bottom": 238.828125,
+                  "right": 454
+                },
+                {
+                  "id": "lines",
+                  "value": "0",
+                  "x": 445.515625,
+                  "y": 246.828125,
+                  "width": 8.484375,
+                  "height": 16,
+                  "bottom": 262.828125,
+                  "right": 454
+                },
+                {
+                  "id": "level",
+                  "value": "1",
+                  "x": 445.515625,
+                  "y": 270.828125,
+                  "width": 8.484375,
+                  "height": 16,
+                  "bottom": 286.828125,
+                  "right": 454
+                }
+              ]
+            },
+            "keys": [
+              {
+                "key": "ArrowLeft",
+                "before": {
+                  "active": {
+                    "type": "T",
+                    "rotation": 0,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "lines": 0,
+                  "level": 1,
+                  "held": null,
+                  "queue": [
+                    "I",
+                    "L",
+                    "T",
+                    "Z",
+                    "O"
+                  ],
+                  "over": false,
+                  "lock": 0,
+                  "resets": 0,
+                  "combo": -1,
+                  "b2b": false
+                },
+                "after": {
+                  "active": {
+                    "type": "T",
+                    "rotation": 0,
+                    "x": 2,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "lines": 0,
+                  "level": 1,
+                  "held": null,
+                  "queue": [
+                    "I",
+                    "L",
+                    "T",
+                    "Z",
+                    "O"
+                  ],
+                  "over": false,
+                  "lock": 0,
+                  "resets": 0,
+                  "combo": -1,
+                  "b2b": false
+                }
+              },
+              {
+                "key": "ArrowRight",
+                "before": {
+                  "active": {
+                    "type": "T",
+                    "rotation": 0,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "lines": 0,
+                  "level": 1,
+                  "held": null,
+                  "queue": [
+                    "I",
+                    "L",
+                    "T",
+                    "Z",
+                    "O"
+                  ],
+                  "over": false,
+                  "lock": 0,
+                  "resets": 0,
+                  "combo": -1,
+                  "b2b": false
+                },
+                "after": {
+                  "active": {
+                    "type": "T",
+                    "rotation": 0,
+                    "x": 4,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "lines": 0,
+                  "level": 1,
+                  "held": null,
+                  "queue": [
+                    "I",
+                    "L",
+                    "T",
+                    "Z",
+                    "O"
+                  ],
+                  "over": false,
+                  "lock": 0,
+                  "resets": 0,
+                  "combo": -1,
+                  "b2b": false
+                }
+              },
+              {
+                "key": "ArrowUp",
+                "before": {
+                  "active": {
+                    "type": "T",
+                    "rotation": 0,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "lines": 0,
+                  "level": 1,
+                  "held": null,
+                  "queue": [
+                    "I",
+                    "L",
+                    "T",
+                    "Z",
+                    "O"
+                  ],
+                  "over": false,
+                  "lock": 0,
+                  "resets": 0,
+                  "combo": -1,
+                  "b2b": false
+                },
+                "after": {
+                  "active": {
+                    "type": "T",
+                    "rotation": 1,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "lines": 0,
+                  "level": 1,
+                  "held": null,
+                  "queue": [
+                    "I",
+                    "L",
+                    "T",
+                    "Z",
+                    "O"
+                  ],
+                  "over": false,
+                  "lock": 0,
+                  "resets": 0,
+                  "combo": -1,
+                  "b2b": false
+                }
+              },
+              {
+                "key": "x",
+                "before": {
+                  "active": {
+                    "type": "T",
+                    "rotation": 0,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "lines": 0,
+                  "level": 1,
+                  "held": null,
+                  "queue": [
+                    "I",
+                    "L",
+                    "T",
+                    "Z",
+                    "O"
+                  ],
+                  "over": false,
+                  "lock": 0,
+                  "resets": 0,
+                  "combo": -1,
+                  "b2b": false
+                },
+                "after": {
+                  "active": {
+                    "type": "T",
+                    "rotation": 1,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "lines": 0,
+                  "level": 1,
+                  "held": null,
+                  "queue": [
+                    "I",
+                    "L",
+                    "T",
+                    "Z",
+                    "O"
+                  ],
+                  "over": false,
+                  "lock": 0,
+                  "resets": 0,
+                  "combo": -1,
+                  "b2b": false
+                }
+              },
+              {
+                "key": "z",
+                "before": {
+                  "active": {
+                    "type": "T",
+                    "rotation": 0,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "lines": 0,
+                  "level": 1,
+                  "held": null,
+                  "queue": [
+                    "I",
+                    "L",
+                    "T",
+                    "Z",
+                    "O"
+                  ],
+                  "over": false,
+                  "lock": 0,
+                  "resets": 0,
+                  "combo": -1,
+                  "b2b": false
+                },
+                "after": {
+                  "active": {
+                    "type": "T",
+                    "rotation": 3,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "lines": 0,
+                  "level": 1,
+                  "held": null,
+                  "queue": [
+                    "I",
+                    "L",
+                    "T",
+                    "Z",
+                    "O"
+                  ],
+                  "over": false,
+                  "lock": 0,
+                  "resets": 0,
+                  "combo": -1,
+                  "b2b": false
+                }
+              },
+              {
+                "key": "ControlLeft",
+                "before": {
+                  "active": {
+                    "type": "T",
+                    "rotation": 0,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "lines": 0,
+                  "level": 1,
+                  "held": null,
+                  "queue": [
+                    "I",
+                    "L",
+                    "T",
+                    "Z",
+                    "O"
+                  ],
+                  "over": false,
+                  "lock": 0,
+                  "resets": 0,
+                  "combo": -1,
+                  "b2b": false
+                },
+                "after": {
+                  "active": {
+                    "type": "T",
+                    "rotation": 3,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "lines": 0,
+                  "level": 1,
+                  "held": null,
+                  "queue": [
+                    "I",
+                    "L",
+                    "T",
+                    "Z",
+                    "O"
+                  ],
+                  "over": false,
+                  "lock": 0,
+                  "resets": 0,
+                  "combo": -1,
+                  "b2b": false
+                }
+              }
+            ],
+            "softPoints": {
+              "active": {
+                "type": "O",
+                "rotation": 0,
+                "x": 3,
+                "y": 3
+              },
+              "count": 0,
+              "score": 3,
+              "lines": 0,
+              "level": 1,
+              "held": null,
+              "queue": [
+                "I",
+                "L",
+                "T",
+                "Z",
+                "O"
+              ],
+              "over": false,
+              "lock": 0,
+              "resets": 0,
+              "combo": -1,
+              "b2b": false
+            },
+            "softEntry": {
+              "active": {
+                "type": "O",
+                "rotation": 0,
+                "x": 3,
+                "y": 16
+              },
+              "count": 0,
+              "score": 16,
+              "lines": 0,
+              "level": 1,
+              "held": null,
+              "queue": [
+                "I",
+                "L",
+                "T",
+                "Z",
+                "O"
+              ],
+              "over": false,
+              "lock": 0,
+              "resets": 0,
+              "combo": -1,
+              "b2b": false
+            },
+            "spins": {
+              "travel": {
+                "distance": 14,
+                "score": 28
+              },
+              "mini": {
+                "distance": 0,
+                "score": 0
+              },
+              "full": {
+                "distance": 0,
+                "score": 0
+              }
+            },
+            "timedSpins": {
+              "mini": {
+                "active": {
+                  "type": "I",
+                  "rotation": 0,
+                  "x": 3,
+                  "y": 0
+                },
+                "count": 7,
+                "score": 400,
+                "lines": 0,
+                "level": 1,
+                "held": null,
+                "queue": [
+                  "L",
+                  "T",
+                  "Z",
+                  "O",
+                  "S"
+                ],
+                "over": false,
+                "lock": 0,
+                "resets": 0,
+                "combo": 0,
+                "b2b": true
+              },
+              "full": {
+                "active": {
+                  "type": "I",
+                  "rotation": 0,
+                  "x": 3,
+                  "y": 0
+                },
+                "count": 7,
+                "score": 400,
+                "lines": 0,
+                "level": 1,
+                "held": null,
+                "queue": [
+                  "L",
+                  "T",
+                  "Z",
+                  "O",
+                  "S"
+                ],
+                "over": false,
+                "lock": 0,
+                "resets": 0,
+                "combo": 0,
+                "b2b": true
+              },
+              "fifth": {
+                "active": {
+                  "type": "I",
+                  "rotation": 0,
+                  "x": 3,
+                  "y": 0
+                },
+                "count": 10,
+                "score": 400,
+                "lines": 0,
+                "level": 1,
+                "held": null,
+                "queue": [
+                  "L",
+                  "T",
+                  "Z",
+                  "O",
+                  "S"
+                ],
+                "over": false,
+                "lock": 0,
+                "resets": 0,
+                "combo": 0,
+                "b2b": true
+              }
+            },
+            "contact": [
+              {
+                "dt": 16,
+                "lockAt": 1506
+              },
+              {
+                "dt": 100,
+                "lockAt": 1590
+              }
+            ],
+            "retained": {
+              "before": {
+                "active": {
+                  "type": "L",
+                  "rotation": 1,
+                  "x": 3,
+                  "y": 15
+                },
+                "count": 3,
+                "score": 0,
+                "lines": 0,
+                "level": 1,
+                "held": null,
+                "queue": [
+                  "I",
+                  "L",
+                  "T",
+                  "Z",
+                  "O"
+                ],
+                "over": false,
+                "lock": 490,
+                "resets": 13,
+                "combo": -1,
+                "b2b": false
+              },
+              "lifted": {
+                "active": {
+                  "type": "L",
+                  "rotation": 0,
+                  "x": 3,
+                  "y": 13
+                },
+                "count": 3,
+                "score": 0,
+                "lines": 0,
+                "level": 1,
+                "held": null,
+                "queue": [
+                  "I",
+                  "L",
+                  "T",
+                  "Z",
+                  "O"
+                ],
+                "over": false,
+                "lock": 0,
+                "resets": 0,
+                "combo": -1,
+                "b2b": false
+              },
+              "land": 1000,
+              "lock": 1500,
+              "count": 7
+            },
+            "iKick": {
+              "active": {
+                "type": "I",
+                "rotation": 3,
+                "x": -1,
+                "y": 15
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "level": 1,
+              "held": null,
+              "queue": [
+                "I",
+                "L",
+                "T",
+                "Z",
+                "O"
+              ],
+              "over": false,
+              "lock": 0,
+              "resets": 0,
+              "combo": -1,
+              "b2b": false
+            },
+            "partialPose": {
+              "active": {
+                "type": "I",
+                "rotation": 1,
+                "x": 1,
+                "y": -2
+              },
+              "count": 3,
+              "score": 0,
+              "lines": 0,
+              "level": 1,
+              "held": null,
+              "queue": [
+                "O",
+                "L",
+                "T",
+                "Z",
+                "O"
+              ],
+              "over": false,
+              "lock": 0,
+              "resets": 4,
+              "combo": -1,
+              "b2b": false
+            },
+            "partial": {
+              "active": {
+                "type": "O",
+                "rotation": 0,
+                "x": 3,
+                "y": 0
+              },
+              "count": 5,
+              "score": 0,
+              "lines": 0,
+              "level": 1,
+              "held": null,
+              "queue": [
+                "L",
+                "T",
+                "Z",
+                "O",
+                "S"
+              ],
+              "over": false,
+              "lock": 0,
+              "resets": 0,
+              "combo": -1,
+              "b2b": false
+            },
+            "double": {
+              "active": {
+                "type": "I",
+                "rotation": 0,
+                "x": 3,
+                "y": 0
+              },
+              "count": 0,
+              "score": 300,
+              "lines": 2,
+              "level": 1,
+              "held": null,
+              "queue": [
+                "L",
+                "T",
+                "Z",
+                "O",
+                "S"
+              ],
+              "over": false,
+              "lock": 0,
+              "resets": 0,
+              "combo": 0,
+              "b2b": false
+            },
+            "pcSingle": {
+              "active": {
+                "type": "I",
+                "rotation": 0,
+                "x": 3,
+                "y": 0
+              },
+              "count": 0,
+              "score": 100,
+              "lines": 1,
+              "level": 1,
+              "held": null,
+              "queue": [
+                "L",
+                "T",
+                "Z",
+                "O",
+                "S"
+              ],
+              "over": false,
+              "lock": 0,
+              "resets": 0,
+              "combo": 0,
+              "b2b": false
+            },
+            "zeroMid": {
+              "active": {
+                "type": "L",
+                "rotation": 0,
+                "x": 3,
+                "y": 0
+              },
+              "count": 7,
+              "score": 550,
+              "lines": 1,
+              "level": 1,
+              "held": null,
+              "queue": [
+                "T",
+                "Z",
+                "O",
+                "S",
+                "O"
+              ],
+              "over": false,
+              "lock": 0,
+              "resets": 0,
+              "combo": 1,
+              "b2b": true
+            },
+            "zeroFinal": {
+              "active": {
+                "type": "T",
+                "rotation": 0,
+                "x": 3,
+                "y": 0
+              },
+              "count": 4,
+              "score": 750,
+              "lines": 2,
+              "level": 1,
+              "held": null,
+              "queue": [
+                "Z",
+                "O",
+                "S",
+                "O",
+                "I"
+              ],
+              "over": false,
+              "lock": 0,
+              "resets": 0,
+              "combo": 2,
+              "b2b": false
+            },
+            "held": {
+              "active": {
+                "type": "I",
+                "rotation": 0,
+                "x": 3,
+                "y": 0
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "level": 1,
+              "held": "T",
+              "queue": [
+                "L",
+                "T",
+                "Z",
+                "O",
+                "S"
+              ],
+              "over": false,
+              "lock": 0,
+              "resets": 0,
+              "combo": -1,
+              "b2b": false
+            },
+            "drops": 11,
+            "reset": {
+              "active": {
+                "type": "I",
+                "rotation": 0,
+                "x": 3,
+                "y": 0
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "level": 1,
+              "held": null,
+              "queue": [
+                "O",
+                "J",
+                "Z",
+                "Z",
+                "T"
+              ],
+              "over": false,
+              "lock": 0,
+              "resets": 0,
+              "combo": -1,
+              "b2b": false
+            },
+            "opening": [
+              "I",
+              "O",
+              "J",
+              "Z",
+              "Z",
+              "T",
+              "L"
+            ],
+            "repeat": {
+              "repeated": 7,
+              "afterRelease": 7
+            },
+            "blur": {
+              "before": 0,
+              "after": 0
+            },
+            "refresh": [
+              9,
+              9
+            ],
+            "layout": {
+              "width": 1280,
+              "height": 800,
+              "scrollWidth": 1280,
+              "scrollHeight": 800,
+              "board": {
+                "x": 489,
+                "y": 80.5,
+                "width": 302,
+                "height": 602,
+                "bottom": 682.5,
+                "right": 791
+              },
+              "panels": [
+                {
+                  "x": 329,
+                  "y": 80.5,
+                  "width": 140,
+                  "height": 221.328125,
+                  "bottom": 301.828125,
+                  "right": 469
+                },
+                {
+                  "x": 811,
+                  "y": 80.5,
+                  "width": 140,
+                  "height": 476.65625,
+                  "bottom": 557.15625,
+                  "right": 951
+                }
+              ],
+              "canvases": [
+                {
+                  "id": "hold",
+                  "x": 344,
+                  "y": 120.5,
+                  "width": 110,
+                  "height": 84.328125,
+                  "bottom": 204.828125,
+                  "right": 454
+                },
+                {
+                  "id": "board",
+                  "x": 489,
+                  "y": 80.5,
+                  "width": 302,
+                  "height": 602,
+                  "bottom": 682.5,
+                  "right": 791
+                },
+                {
+                  "id": "next",
+                  "x": 826,
+                  "y": 120.5,
+                  "width": 110,
+                  "height": 421.65625,
+                  "bottom": 542.15625,
+                  "right": 936
+                }
+              ],
+              "legend": "\n      ← → move\n      ↑ / x rotate\n      z / ctrl rotate ←\n      ↓ soft drop\n      space hard drop\n      c hold\n      r restart\n    ",
+              "stats": [
+                {
+                  "id": "score",
+                  "value": "0",
+                  "x": 445.515625,
+                  "y": 222.828125,
+                  "width": 8.484375,
+                  "height": 16,
+                  "bottom": 238.828125,
+                  "right": 454
+                },
+                {
+                  "id": "lines",
+                  "value": "0",
+                  "x": 445.515625,
+                  "y": 246.828125,
+                  "width": 8.484375,
+                  "height": 16,
+                  "bottom": 262.828125,
+                  "right": 454
+                },
+                {
+                  "id": "level",
+                  "value": "1",
+                  "x": 445.515625,
+                  "y": 270.828125,
+                  "width": 8.484375,
+                  "height": 16,
+                  "bottom": 286.828125,
+                  "right": 454
+                }
+              ]
+            },
+            "rendered": {
+              "ghostRects": [
+                [
+                  121,
+                  541
+                ],
+                [
+                  91,
+                  571
+                ],
+                [
+                  121,
+                  571
+                ],
+                [
+                  151,
+                  571
+                ]
+              ],
+              "expectedGhostRects": [
+                [
+                  121,
+                  541
+                ],
+                [
+                  91,
+                  571
+                ],
+                [
+                  121,
+                  571
+                ],
+                [
+                  151,
+                  571
+                ]
+              ],
+              "ghostMatches": true,
+              "previewBaseCells": 24,
+              "labels": []
+            },
+            "errors": [],
+            "assets": []
+          },
+          "mobile": {
+            "probes": {
+              "engine": {
+                "mode": "low-audit",
+                "conformanceMismatches": [],
+                "states": [],
+                "kicks": [],
+                "rotations": {
+                  "total": 576,
+                  "mismatches": 0,
+                  "examples": []
+                },
+                "bags": 100,
+                "hold": "pass",
+                "ghosts": [
+                  [
+                    "I",
+                    14
+                  ],
+                  [
+                    "J",
+                    14
+                  ],
+                  [
+                    "L",
+                    14
+                  ],
+                  [
+                    "O",
+                    14
+                  ],
+                  [
+                    "S",
+                    14
+                  ],
+                  [
+                    "T",
+                    14
+                  ],
+                  [
+                    "Z",
+                    14
+                  ]
+                ],
+                "compaction": {
+                  "reported": 2,
+                  "cells": 1,
+                  "markerAt17": true,
+                  "fullRows": []
+                },
+                "grounded": [
+                  0,
+                  4
+                ],
+                "resetClock": [
+                  0,
+                  4
+                ],
+                "cap": [
+                  0,
+                  4
+                ],
+                "failedClock": 4,
+                "contactLock": 1506,
+                "ledge": {
+                  "airborne": 1,
+                  "land": 5980,
+                  "lock": 6480,
+                  "count": 5
+                },
+                "exhaustedLedge": {
+                  "airborne": 1,
+                  "land": 5483,
+                  "lock": 5983,
+                  "count": 5
+                },
+                "sixteenthEarly": 0,
+                "airResets": 0,
+                "gravity": [
+                  1000,
+                  793,
+                  618,
+                  473,
+                  356,
+                  263,
+                  190,
+                  135,
+                  94,
+                  65,
+                  43,
+                  29,
+                  19,
+                  12,
+                  8,
+                  5,
+                  3,
+                  2,
+                  1,
+                  1
+                ],
+                "refresh": [
+                  9,
+                  9
+                ],
+                "softEntry": {
+                  "y": 16,
+                  "score": 16
+                },
+                "softRelease": 17,
+                "holdClock": [
+                  0,
+                  1
+                ],
+                "scores": {
+                  "normal1": 100,
+                  "pc1": 100,
+                  "pc1Cells": 0,
+                  "normal2": 300,
+                  "pc2": 300,
+                  "pc2Cells": 0,
+                  "normal3": 500,
+                  "pc3": 500,
+                  "pc3Cells": 0,
+                  "normal4": 800,
+                  "pc4": 800,
+                  "pc4Cells": 0,
+                  "consecutive": 2050,
+                  "b2b": 2000,
+                  "break": 2150,
+                  "level2Combo": 300,
+                  "crossing": [
+                    100,
+                    10,
+                    2
+                  ],
+                  "b2bPc": 2000,
+                  "hard-mini-zero": 0,
+                  "hard-mini-single": 100,
+                  "hard-full-zero": 0,
+                  "hard-full-single": 100,
+                  "timed-mini-zero": 400,
+                  "timed-mini-single": 800,
+                  "timed-full-zero": 400,
+                  "timed-full-single": 800,
+                  "hardDownExtra": 28,
+                  "softDownExtra": 0,
+                  "twoCorners": 0,
+                  "fifthPose": {
+                    "type": "T",
+                    "rotation": 2,
+                    "x": 4,
+                    "y": 15
+                  },
+                  "fifthScore": 0,
+                  "failedActions": 0,
+                  "pcCrossing": [
+                    100,
+                    2
+                  ],
+                  "hardDouble": 300,
+                  "timedDouble": 1200,
+                  "secondMini": 150,
+                  "noRotation": 0
+                },
+                "hidden": [],
+                "blocked": true,
+                "terminal": true,
+                "reset": [
+                  false,
+                  0,
+                  0,
+                  0,
+                  1,
+                  null
+                ],
+                "restartBags": [
+                  6,
+                  5,
+                  6
+                ]
+              },
+              "extras": {
+                "noClearCombo": {
+                  "before": 100,
+                  "after": 100,
+                  "delta": 0,
+                  "expected": 0
+                },
+                "tetrisNoClear": {
+                  "delta": 0,
+                  "expected": 0
+                },
+                "spinNoClear": {
+                  "delta": 0,
+                  "expected": 0
+                },
+                "normalSoft": {
+                  "pose": {
+                    "type": "O",
+                    "rotation": 0,
+                    "x": 3,
+                    "y": 16
+                  },
+                  "score": 16,
+                  "expectedRows": 0
+                },
+                "retainedLowerClock": {
+                  "land": 6000,
+                  "lock": 6500,
+                  "expectedDelay": 500
+                },
+                "fullTriple": {
+                  "rotated": true,
+                  "pose": {
+                    "type": "T",
+                    "rotation": 1,
+                    "x": 3,
+                    "y": 17
+                  },
+                  "kick": null,
+                  "lines": 3,
+                  "score": 500
+                },
+                "retainedUpward": {
+                  "before": {
+                    "pose": {
+                      "type": "L",
+                      "rotation": 1,
+                      "x": 3,
+                      "y": 15
+                    },
+                    "lock": 490,
+                    "resets": 13
+                  },
+                  "lifted": {
+                    "pose": {
+                      "type": "L",
+                      "rotation": 0,
+                      "x": 3,
+                      "y": 13
+                    },
+                    "lock": 0,
+                    "resets": 0,
+                    "kick": null
+                  },
+                  "land": 1000,
+                  "landing": {
+                    "pose": {
+                      "type": "L",
+                      "rotation": 0,
+                      "x": 3,
+                      "y": 14
+                    },
+                    "lock": 0,
+                    "resets": 0,
+                    "count": 3
+                  },
+                  "lock": 1500,
+                  "count": 7
+                },
+                "fifteenth": [
+                  {
+                    "resets": 14,
+                    "after1": 0,
+                    "after499": 0,
+                    "after500": 4
+                  },
+                  {
+                    "resets": 15,
+                    "after1": 0,
+                    "after499": 0,
+                    "after500": 4
+                  }
+                ],
+                "miniFacings": [
+                  {
+                    "r": 0,
+                    "rotated": true,
+                    "score": 0
+                  },
+                  {
+                    "r": 1,
+                    "rotated": true,
+                    "score": 0
+                  },
+                  {
+                    "r": 2,
+                    "rotated": true,
+                    "score": 0
+                  },
+                  {
+                    "r": 3,
+                    "rotated": true,
+                    "score": 0
+                  }
+                ],
+                "contactPartitions": [
+                  {
+                    "landingFrameMs": 16,
+                    "landingLock": 0,
+                    "lockAt": 1506,
+                    "earliestExpected": 1500
+                  },
+                  {
+                    "landingFrameMs": 100,
+                    "landingLock": 0,
+                    "lockAt": 1590,
+                    "earliestExpected": 1500
+                  }
+                ],
+                "restartOpening": {
+                  "drops": 11,
+                  "opening": [
+                    "I",
+                    "O",
+                    "J",
+                    "Z",
+                    "Z",
+                    "T",
+                    "L"
+                  ],
+                  "distinct": 6,
+                  "expectedDistinct": 7
+                }
+              },
+              "focused": {
+                "clears": [
+                  {
+                    "rows": [
+                      18,
+                      19
+                    ],
+                    "reported": 2,
+                    "count": 1,
+                    "expectedCount": 1,
+                    "gridMatches": true,
+                    "fullRows": []
+                  },
+                  {
+                    "rows": [
+                      16,
+                      18
+                    ],
+                    "reported": 2,
+                    "count": 2,
+                    "expectedCount": 2,
+                    "gridMatches": true,
+                    "fullRows": []
+                  },
+                  {
+                    "rows": [
+                      16,
+                      17,
+                      18,
+                      19
+                    ],
+                    "reported": 4,
+                    "count": 1,
+                    "expectedCount": 1,
+                    "gridMatches": true,
+                    "fullRows": []
+                  }
+                ],
+                "fifthTimed": {
+                  "turned": true,
+                  "pose": {
+                    "type": "T",
+                    "rotation": 2,
+                    "x": 4,
+                    "y": 15
+                  },
+                  "score": 400,
+                  "expected": 400
+                },
+                "iWitness": [
+                  {
+                    "before": {
+                      "type": "I",
+                      "rotation": 0,
+                      "x": 0,
+                      "y": 17
+                    },
+                    "d": -1,
+                    "stack": [],
+                    "turned": true,
+                    "after": {
+                      "type": "I",
+                      "rotation": 3,
+                      "x": -1,
+                      "y": 15
+                    }
+                  },
+                  {
+                    "before": {
+                      "type": "I",
+                      "rotation": 3,
+                      "x": -1,
+                      "y": 8
+                    },
+                    "d": 1,
+                    "stack": [
+                      [
+                        4,
+                        9
+                      ]
+                    ],
+                    "turned": true,
+                    "after": {
+                      "type": "I",
+                      "rotation": 0,
+                      "x": 0,
+                      "y": 8
+                    }
+                  },
+                  {
+                    "before": {
+                      "type": "I",
+                      "rotation": 0,
+                      "x": 3,
+                      "y": 17
+                    },
+                    "d": -1,
+                    "stack": [],
+                    "turned": true,
+                    "after": {
+                      "type": "I",
+                      "rotation": 3,
+                      "x": 2,
+                      "y": 15
+                    }
+                  }
+                ],
+                "returnLedge": {
+                  "before": {
+                    "pose": {
+                      "type": "O",
+                      "rotation": 0,
+                      "x": 0,
+                      "y": 12
+                    },
+                    "lock": 400,
+                    "resets": 15
+                  },
+                  "afterReturn": {
+                    "pose": {
+                      "type": "O",
+                      "rotation": 0,
+                      "x": 0,
+                      "y": 12
+                    },
+                    "lock": 0,
+                    "resets": 1
+                  },
+                  "cellsAfter100": 2,
+                  "expectedCells": 6
+                },
+                "timedMiniFacings": [
+                  {
+                    "r": 0,
+                    "turned": true,
+                    "score": 400
+                  },
+                  {
+                    "r": 1,
+                    "turned": true,
+                    "score": 400
+                  },
+                  {
+                    "r": 2,
+                    "turned": true,
+                    "score": 400
+                  },
+                  {
+                    "r": 3,
+                    "turned": true,
+                    "score": 400
+                  }
+                ],
+                "timedTriple": 1600,
+                "failedActionTimed": {
+                  "moved": false,
+                  "score": 400
+                },
+                "partialAboveBuffer": {
+                  "before": {
+                    "type": "I",
+                    "rotation": 0,
+                    "x": 0,
+                    "y": -1
+                  },
+                  "turned": true,
+                  "pose": {
+                    "type": "I",
+                    "rotation": 1,
+                    "x": 1,
+                    "y": -3
+                  },
+                  "ghost": -3,
+                  "over": false,
+                  "cells": 4,
+                  "expectedCells": 7
+                }
+              },
+              "boundary": {
+                "hidden": [
+                  {
+                    "partial": false,
+                    "over": true,
+                    "cells": 1,
+                    "expectedCells": 1
+                  },
+                  {
+                    "partial": true,
+                    "over": false,
+                    "cells": 3,
+                    "expectedCells": 5
+                  }
+                ],
+                "partial": {
+                  "before": {
+                    "type": "I",
+                    "rotation": 0,
+                    "x": 0,
+                    "y": -1
+                  },
+                  "turned": true,
+                  "pose": {
+                    "type": "I",
+                    "rotation": 1,
+                    "x": 1,
+                    "y": -3
+                  },
+                  "ghost": -3,
+                  "over": false,
+                  "cells": 4,
+                  "expectedCells": 7
+                },
+                "reachablePartial": {
+                  "spawned": {
+                    "type": "I",
+                    "rotation": 0,
+                    "x": 3,
+                    "y": 0
+                  },
+                  "moves": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "before": {
+                    "type": "I",
+                    "rotation": 0,
+                    "x": 0,
+                    "y": 0
+                  },
+                  "turned": true,
+                  "pose": {
+                    "type": "I",
+                    "rotation": 1,
+                    "x": 1,
+                    "y": -2
+                  },
+                  "ghost": -2,
+                  "over": false,
+                  "cells": 5,
+                  "expectedCells": 7
+                },
+                "zeroCombo": {
+                  "before": 100,
+                  "mid": {
+                    "score": 550,
+                    "combo": 1,
+                    "b2b": true
+                  },
+                  "final": 750,
+                  "lastDelta": 200,
+                  "expectedLastDelta": 100
+                },
+                "zeroStartsB2B": {
+                  "mid": {
+                    "score": 400,
+                    "combo": 0,
+                    "b2b": true
+                  },
+                  "final": 1650,
+                  "lastDelta": 1250,
+                  "expectedLastDelta": 800
+                },
+                "zeroReceivesB2B": {
+                  "score": 1450,
+                  "expected": 1200
+                }
+              }
+            },
+            "initial": {
+              "width": 390,
+              "height": 844,
+              "scrollWidth": 415,
+              "scrollHeight": 844,
+              "board": {
+                "x": 75,
+                "y": 16,
+                "width": 240,
+                "height": 480,
+                "bottom": 496,
+                "right": 315
+              },
+              "panels": [
+                {
+                  "x": -25,
+                  "y": 16,
+                  "width": 90,
+                  "height": 180.1875,
+                  "bottom": 196.1875,
+                  "right": 65
+                },
+                {
+                  "x": 325,
+                  "y": 16,
+                  "width": 90,
+                  "height": 319,
+                  "bottom": 335,
+                  "right": 415
+                }
+              ],
+              "canvases": [
+                {
+                  "id": "hold",
+                  "x": -16,
+                  "y": 50,
+                  "width": 72,
+                  "height": 55.1875,
+                  "bottom": 105.1875,
+                  "right": 56
+                },
+                {
+                  "id": "board",
+                  "x": 75,
+                  "y": 16,
+                  "width": 240,
+                  "height": 480,
+                  "bottom": 496,
+                  "right": 315
+                },
+                {
+                  "id": "next",
+                  "x": 334,
+                  "y": 50,
+                  "width": 72,
+                  "height": 276,
+                  "bottom": 326,
+                  "right": 406
+                }
+              ],
+              "legend": "\n      ← → move\n      ↑ / x rotate\n      z / ctrl rotate ←\n      ↓ soft drop\n      space hard drop\n      c hold\n      r restart\n    ",
+              "stats": [
+                {
+                  "id": "score",
+                  "value": "0",
+                  "x": 47.515625,
+                  "y": 123.1875,
+                  "width": 8.484375,
+                  "height": 16,
+                  "bottom": 139.1875,
+                  "right": 56
+                },
+                {
+                  "id": "lines",
+                  "value": "0",
+                  "x": 47.515625,
+                  "y": 147.1875,
+                  "width": 8.484375,
+                  "height": 16,
+                  "bottom": 163.1875,
+                  "right": 56
+                },
+                {
+                  "id": "level",
+                  "value": "1",
+                  "x": 47.515625,
+                  "y": 171.1875,
+                  "width": 8.484375,
+                  "height": 16,
+                  "bottom": 187.1875,
+                  "right": 56
+                }
+              ]
+            },
+            "keys": [
+              {
+                "key": "ArrowLeft",
+                "before": {
+                  "active": {
+                    "type": "T",
+                    "rotation": 0,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "lines": 0,
+                  "level": 1,
+                  "held": null,
+                  "queue": [
+                    "I",
+                    "L",
+                    "T",
+                    "Z",
+                    "O"
+                  ],
+                  "over": false,
+                  "lock": 0,
+                  "resets": 0,
+                  "combo": -1,
+                  "b2b": false
+                },
+                "after": {
+                  "active": {
+                    "type": "T",
+                    "rotation": 0,
+                    "x": 2,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "lines": 0,
+                  "level": 1,
+                  "held": null,
+                  "queue": [
+                    "I",
+                    "L",
+                    "T",
+                    "Z",
+                    "O"
+                  ],
+                  "over": false,
+                  "lock": 0,
+                  "resets": 0,
+                  "combo": -1,
+                  "b2b": false
+                }
+              },
+              {
+                "key": "ArrowRight",
+                "before": {
+                  "active": {
+                    "type": "T",
+                    "rotation": 0,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "lines": 0,
+                  "level": 1,
+                  "held": null,
+                  "queue": [
+                    "I",
+                    "L",
+                    "T",
+                    "Z",
+                    "O"
+                  ],
+                  "over": false,
+                  "lock": 0,
+                  "resets": 0,
+                  "combo": -1,
+                  "b2b": false
+                },
+                "after": {
+                  "active": {
+                    "type": "T",
+                    "rotation": 0,
+                    "x": 4,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "lines": 0,
+                  "level": 1,
+                  "held": null,
+                  "queue": [
+                    "I",
+                    "L",
+                    "T",
+                    "Z",
+                    "O"
+                  ],
+                  "over": false,
+                  "lock": 0,
+                  "resets": 0,
+                  "combo": -1,
+                  "b2b": false
+                }
+              },
+              {
+                "key": "ArrowUp",
+                "before": {
+                  "active": {
+                    "type": "T",
+                    "rotation": 0,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "lines": 0,
+                  "level": 1,
+                  "held": null,
+                  "queue": [
+                    "I",
+                    "L",
+                    "T",
+                    "Z",
+                    "O"
+                  ],
+                  "over": false,
+                  "lock": 0,
+                  "resets": 0,
+                  "combo": -1,
+                  "b2b": false
+                },
+                "after": {
+                  "active": {
+                    "type": "T",
+                    "rotation": 1,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "lines": 0,
+                  "level": 1,
+                  "held": null,
+                  "queue": [
+                    "I",
+                    "L",
+                    "T",
+                    "Z",
+                    "O"
+                  ],
+                  "over": false,
+                  "lock": 0,
+                  "resets": 0,
+                  "combo": -1,
+                  "b2b": false
+                }
+              },
+              {
+                "key": "x",
+                "before": {
+                  "active": {
+                    "type": "T",
+                    "rotation": 0,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "lines": 0,
+                  "level": 1,
+                  "held": null,
+                  "queue": [
+                    "I",
+                    "L",
+                    "T",
+                    "Z",
+                    "O"
+                  ],
+                  "over": false,
+                  "lock": 0,
+                  "resets": 0,
+                  "combo": -1,
+                  "b2b": false
+                },
+                "after": {
+                  "active": {
+                    "type": "T",
+                    "rotation": 1,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "lines": 0,
+                  "level": 1,
+                  "held": null,
+                  "queue": [
+                    "I",
+                    "L",
+                    "T",
+                    "Z",
+                    "O"
+                  ],
+                  "over": false,
+                  "lock": 0,
+                  "resets": 0,
+                  "combo": -1,
+                  "b2b": false
+                }
+              },
+              {
+                "key": "z",
+                "before": {
+                  "active": {
+                    "type": "T",
+                    "rotation": 0,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "lines": 0,
+                  "level": 1,
+                  "held": null,
+                  "queue": [
+                    "I",
+                    "L",
+                    "T",
+                    "Z",
+                    "O"
+                  ],
+                  "over": false,
+                  "lock": 0,
+                  "resets": 0,
+                  "combo": -1,
+                  "b2b": false
+                },
+                "after": {
+                  "active": {
+                    "type": "T",
+                    "rotation": 3,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "lines": 0,
+                  "level": 1,
+                  "held": null,
+                  "queue": [
+                    "I",
+                    "L",
+                    "T",
+                    "Z",
+                    "O"
+                  ],
+                  "over": false,
+                  "lock": 0,
+                  "resets": 0,
+                  "combo": -1,
+                  "b2b": false
+                }
+              },
+              {
+                "key": "ControlLeft",
+                "before": {
+                  "active": {
+                    "type": "T",
+                    "rotation": 0,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "lines": 0,
+                  "level": 1,
+                  "held": null,
+                  "queue": [
+                    "I",
+                    "L",
+                    "T",
+                    "Z",
+                    "O"
+                  ],
+                  "over": false,
+                  "lock": 0,
+                  "resets": 0,
+                  "combo": -1,
+                  "b2b": false
+                },
+                "after": {
+                  "active": {
+                    "type": "T",
+                    "rotation": 3,
+                    "x": 3,
+                    "y": 5
+                  },
+                  "count": 0,
+                  "score": 0,
+                  "lines": 0,
+                  "level": 1,
+                  "held": null,
+                  "queue": [
+                    "I",
+                    "L",
+                    "T",
+                    "Z",
+                    "O"
+                  ],
+                  "over": false,
+                  "lock": 0,
+                  "resets": 0,
+                  "combo": -1,
+                  "b2b": false
+                }
+              }
+            ],
+            "softPoints": {
+              "active": {
+                "type": "O",
+                "rotation": 0,
+                "x": 3,
+                "y": 3
+              },
+              "count": 0,
+              "score": 3,
+              "lines": 0,
+              "level": 1,
+              "held": null,
+              "queue": [
+                "I",
+                "L",
+                "T",
+                "Z",
+                "O"
+              ],
+              "over": false,
+              "lock": 0,
+              "resets": 0,
+              "combo": -1,
+              "b2b": false
+            },
+            "softEntry": {
+              "active": {
+                "type": "O",
+                "rotation": 0,
+                "x": 3,
+                "y": 16
+              },
+              "count": 0,
+              "score": 16,
+              "lines": 0,
+              "level": 1,
+              "held": null,
+              "queue": [
+                "I",
+                "L",
+                "T",
+                "Z",
+                "O"
+              ],
+              "over": false,
+              "lock": 0,
+              "resets": 0,
+              "combo": -1,
+              "b2b": false
+            },
+            "spins": {
+              "travel": {
+                "distance": 14,
+                "score": 28
+              },
+              "mini": {
+                "distance": 0,
+                "score": 0
+              },
+              "full": {
+                "distance": 0,
+                "score": 0
+              }
+            },
+            "timedSpins": {
+              "mini": {
+                "active": {
+                  "type": "I",
+                  "rotation": 0,
+                  "x": 3,
+                  "y": 0
+                },
+                "count": 7,
+                "score": 400,
+                "lines": 0,
+                "level": 1,
+                "held": null,
+                "queue": [
+                  "L",
+                  "T",
+                  "Z",
+                  "O",
+                  "S"
+                ],
+                "over": false,
+                "lock": 0,
+                "resets": 0,
+                "combo": 0,
+                "b2b": true
+              },
+              "full": {
+                "active": {
+                  "type": "I",
+                  "rotation": 0,
+                  "x": 3,
+                  "y": 0
+                },
+                "count": 7,
+                "score": 400,
+                "lines": 0,
+                "level": 1,
+                "held": null,
+                "queue": [
+                  "L",
+                  "T",
+                  "Z",
+                  "O",
+                  "S"
+                ],
+                "over": false,
+                "lock": 0,
+                "resets": 0,
+                "combo": 0,
+                "b2b": true
+              },
+              "fifth": {
+                "active": {
+                  "type": "I",
+                  "rotation": 0,
+                  "x": 3,
+                  "y": 0
+                },
+                "count": 10,
+                "score": 400,
+                "lines": 0,
+                "level": 1,
+                "held": null,
+                "queue": [
+                  "L",
+                  "T",
+                  "Z",
+                  "O",
+                  "S"
+                ],
+                "over": false,
+                "lock": 0,
+                "resets": 0,
+                "combo": 0,
+                "b2b": true
+              }
+            },
+            "contact": [
+              {
+                "dt": 16,
+                "lockAt": 1506
+              },
+              {
+                "dt": 100,
+                "lockAt": 1590
+              }
+            ],
+            "retained": {
+              "before": {
+                "active": {
+                  "type": "L",
+                  "rotation": 1,
+                  "x": 3,
+                  "y": 15
+                },
+                "count": 3,
+                "score": 0,
+                "lines": 0,
+                "level": 1,
+                "held": null,
+                "queue": [
+                  "I",
+                  "L",
+                  "T",
+                  "Z",
+                  "O"
+                ],
+                "over": false,
+                "lock": 490,
+                "resets": 13,
+                "combo": -1,
+                "b2b": false
+              },
+              "lifted": {
+                "active": {
+                  "type": "L",
+                  "rotation": 0,
+                  "x": 3,
+                  "y": 13
+                },
+                "count": 3,
+                "score": 0,
+                "lines": 0,
+                "level": 1,
+                "held": null,
+                "queue": [
+                  "I",
+                  "L",
+                  "T",
+                  "Z",
+                  "O"
+                ],
+                "over": false,
+                "lock": 0,
+                "resets": 0,
+                "combo": -1,
+                "b2b": false
+              },
+              "land": 1000,
+              "lock": 1500,
+              "count": 7
+            },
+            "iKick": {
+              "active": {
+                "type": "I",
+                "rotation": 3,
+                "x": -1,
+                "y": 15
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "level": 1,
+              "held": null,
+              "queue": [
+                "I",
+                "L",
+                "T",
+                "Z",
+                "O"
+              ],
+              "over": false,
+              "lock": 0,
+              "resets": 0,
+              "combo": -1,
+              "b2b": false
+            },
+            "partialPose": {
+              "active": {
+                "type": "I",
+                "rotation": 1,
+                "x": 1,
+                "y": -2
+              },
+              "count": 3,
+              "score": 0,
+              "lines": 0,
+              "level": 1,
+              "held": null,
+              "queue": [
+                "O",
+                "L",
+                "T",
+                "Z",
+                "O"
+              ],
+              "over": false,
+              "lock": 0,
+              "resets": 4,
+              "combo": -1,
+              "b2b": false
+            },
+            "partial": {
+              "active": {
+                "type": "O",
+                "rotation": 0,
+                "x": 3,
+                "y": 0
+              },
+              "count": 5,
+              "score": 0,
+              "lines": 0,
+              "level": 1,
+              "held": null,
+              "queue": [
+                "L",
+                "T",
+                "Z",
+                "O",
+                "S"
+              ],
+              "over": false,
+              "lock": 0,
+              "resets": 0,
+              "combo": -1,
+              "b2b": false
+            },
+            "double": {
+              "active": {
+                "type": "I",
+                "rotation": 0,
+                "x": 3,
+                "y": 0
+              },
+              "count": 0,
+              "score": 300,
+              "lines": 2,
+              "level": 1,
+              "held": null,
+              "queue": [
+                "L",
+                "T",
+                "Z",
+                "O",
+                "S"
+              ],
+              "over": false,
+              "lock": 0,
+              "resets": 0,
+              "combo": 0,
+              "b2b": false
+            },
+            "pcSingle": {
+              "active": {
+                "type": "I",
+                "rotation": 0,
+                "x": 3,
+                "y": 0
+              },
+              "count": 0,
+              "score": 100,
+              "lines": 1,
+              "level": 1,
+              "held": null,
+              "queue": [
+                "L",
+                "T",
+                "Z",
+                "O",
+                "S"
+              ],
+              "over": false,
+              "lock": 0,
+              "resets": 0,
+              "combo": 0,
+              "b2b": false
+            },
+            "zeroMid": {
+              "active": {
+                "type": "L",
+                "rotation": 0,
+                "x": 3,
+                "y": 0
+              },
+              "count": 7,
+              "score": 550,
+              "lines": 1,
+              "level": 1,
+              "held": null,
+              "queue": [
+                "T",
+                "Z",
+                "O",
+                "S",
+                "O"
+              ],
+              "over": false,
+              "lock": 0,
+              "resets": 0,
+              "combo": 1,
+              "b2b": true
+            },
+            "zeroFinal": {
+              "active": {
+                "type": "T",
+                "rotation": 0,
+                "x": 3,
+                "y": 0
+              },
+              "count": 4,
+              "score": 750,
+              "lines": 2,
+              "level": 1,
+              "held": null,
+              "queue": [
+                "Z",
+                "O",
+                "S",
+                "O",
+                "I"
+              ],
+              "over": false,
+              "lock": 0,
+              "resets": 0,
+              "combo": 2,
+              "b2b": false
+            },
+            "held": {
+              "active": {
+                "type": "I",
+                "rotation": 0,
+                "x": 3,
+                "y": 0
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "level": 1,
+              "held": "T",
+              "queue": [
+                "L",
+                "T",
+                "Z",
+                "O",
+                "S"
+              ],
+              "over": false,
+              "lock": 0,
+              "resets": 0,
+              "combo": -1,
+              "b2b": false
+            },
+            "drops": 11,
+            "reset": {
+              "active": {
+                "type": "I",
+                "rotation": 0,
+                "x": 3,
+                "y": 0
+              },
+              "count": 0,
+              "score": 0,
+              "lines": 0,
+              "level": 1,
+              "held": null,
+              "queue": [
+                "O",
+                "J",
+                "Z",
+                "Z",
+                "T"
+              ],
+              "over": false,
+              "lock": 0,
+              "resets": 0,
+              "combo": -1,
+              "b2b": false
+            },
+            "opening": [
+              "I",
+              "O",
+              "J",
+              "Z",
+              "Z",
+              "T",
+              "L"
+            ],
+            "repeat": {
+              "repeated": 7,
+              "afterRelease": 7
+            },
+            "blur": {
+              "before": 0,
+              "after": 0
+            },
+            "refresh": [
+              9,
+              9
+            ],
+            "layout": {
+              "width": 390,
+              "height": 844,
+              "scrollWidth": 415,
+              "scrollHeight": 844,
+              "board": {
+                "x": 75,
+                "y": 16,
+                "width": 240,
+                "height": 480,
+                "bottom": 496,
+                "right": 315
+              },
+              "panels": [
+                {
+                  "x": -25,
+                  "y": 16,
+                  "width": 90,
+                  "height": 180.1875,
+                  "bottom": 196.1875,
+                  "right": 65
+                },
+                {
+                  "x": 325,
+                  "y": 16,
+                  "width": 90,
+                  "height": 319,
+                  "bottom": 335,
+                  "right": 415
+                }
+              ],
+              "canvases": [
+                {
+                  "id": "hold",
+                  "x": -16,
+                  "y": 50,
+                  "width": 72,
+                  "height": 55.1875,
+                  "bottom": 105.1875,
+                  "right": 56
+                },
+                {
+                  "id": "board",
+                  "x": 75,
+                  "y": 16,
+                  "width": 240,
+                  "height": 480,
+                  "bottom": 496,
+                  "right": 315
+                },
+                {
+                  "id": "next",
+                  "x": 334,
+                  "y": 50,
+                  "width": 72,
+                  "height": 276,
+                  "bottom": 326,
+                  "right": 406
+                }
+              ],
+              "legend": "\n      ← → move\n      ↑ / x rotate\n      z / ctrl rotate ←\n      ↓ soft drop\n      space hard drop\n      c hold\n      r restart\n    ",
+              "stats": [
+                {
+                  "id": "score",
+                  "value": "0",
+                  "x": 47.515625,
+                  "y": 123.1875,
+                  "width": 8.484375,
+                  "height": 16,
+                  "bottom": 139.1875,
+                  "right": 56
+                },
+                {
+                  "id": "lines",
+                  "value": "0",
+                  "x": 47.515625,
+                  "y": 147.1875,
+                  "width": 8.484375,
+                  "height": 16,
+                  "bottom": 163.1875,
+                  "right": 56
+                },
+                {
+                  "id": "level",
+                  "value": "1",
+                  "x": 47.515625,
+                  "y": 171.1875,
+                  "width": 8.484375,
+                  "height": 16,
+                  "bottom": 187.1875,
+                  "right": 56
+                }
+              ]
+            },
+            "rendered": {
+              "ghostRects": [
+                [
+                  121,
+                  541
+                ],
+                [
+                  91,
+                  571
+                ],
+                [
+                  121,
+                  571
+                ],
+                [
+                  151,
+                  571
+                ]
+              ],
+              "expectedGhostRects": [
+                [
+                  121,
+                  541
+                ],
+                [
+                  91,
+                  571
+                ],
+                [
+                  121,
+                  571
+                ],
+                [
+                  151,
+                  571
+                ]
+              ],
+              "ghostMatches": true,
+              "previewBaseCells": 24,
+              "labels": []
+            },
+            "errors": [],
+            "assets": []
+          }
+        }
+      },
+      "screenshots": {
+        "desktop-gameover.png": {
+          "sha256": "4a750b61177fa83eab278c393ee8b5c250241749e921ce72a4f2e0851143b3da",
+          "visually_inspected": true
+        },
+        "desktop-initial.png": {
+          "sha256": "f95b31dce68081c438bf243eefbf620709e58e02c081d5d5f02d0334252456ab",
+          "visually_inspected": true
+        },
+        "desktop-play.png": {
+          "sha256": "d55339e6baa4417eb788791579bdb6bb1f26026b523c1f7736e4fb3eef74fa05",
+          "visually_inspected": true
+        },
+        "mobile-gameover.png": {
+          "sha256": "09e360a146016d3472146eab4a6f35e0938ac0bdad46af57623555559b8ef3f5",
+          "visually_inspected": true
+        },
+        "mobile-initial.png": {
+          "sha256": "3c7898e9be0e205b2054ee22c36f147989733170d2c1263c5b8a61dbc4d95eb3",
+          "visually_inspected": true
+        },
+        "mobile-play.png": {
+          "sha256": "35c9567dbbb79a5619d50d9f15851be95ab4eebb80bc4eaea6febea4e54466ac",
+          "visually_inspected": true
+        }
+      },
+      "server_port": 41000,
+      "file_hashes_after": {
+        ".gitignore": "d15f232be465c9c8646f8af762131180e79f266aaac444919a5493efcaa4cb38",
+        "README.md": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "index.html": "f64487307615e9b72541768e6b40330168464a29f0ec1eefdbdf6a45ed271207",
+        "package-lock.json": "1ec81d4444f80eb84b235f29f01f9fd9282f5c1cdd5f72254f8e02c0cfde5e9d",
+        "package.json": "496a4f1e41eed2e276d28fc173102d6d8da39056b22800db423f92eac051a852",
+        "server.js": "9a03b43c35fc2aedc9821c75fa844aa5394e6776b3190674163be47edcecdb78",
+        "src/bag.ts": "81e047b457064efc274eb4cda2cd6f416cc7f0ae8dc98d7d67eaef917e413fef",
+        "src/board.ts": "b6f99e05b4a91d23efe47879d53a9c7102cb44a5b15244334ce37e44aba1a307",
+        "src/game.ts": "38eff6074555935cfd1b6b4999389c2f9fbd8673445d92dcd95165caf33b3425",
+        "src/main.ts": "e8b3c1ec27811ad23b6b8428e022185d70b23ccbfb636850327640dcbe5281cc",
+        "src/pieces.ts": "42d8c4e688b4e63f60c448d58c002f12f6696bb828080490dd60f981a2cf363c",
+        "src/renderer.ts": "bef52dad1aa621679ae3317802504ce4e56509f0f4fb325d04016d66b45f6710",
+        "style.css": "a618669b02e2bb94bc3ef6830251e58905553913be6daa1d4f14be6f2836375c",
+        "test/game.test.js": "e957346c73949a28b27c0a18154e0dd2b2e015bb32a657733af536759e1bbe98",
+        "tsconfig.json": "c4cd7105b97e02270de9b7144d3cf3873426d2a96d2b07215f4802c680800bb0"
+      },
+      "copied_hashes_after": {
+        ".gitignore": "d15f232be465c9c8646f8af762131180e79f266aaac444919a5493efcaa4cb38",
+        "README.md": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "index.html": "f64487307615e9b72541768e6b40330168464a29f0ec1eefdbdf6a45ed271207",
+        "package-lock.json": "1ec81d4444f80eb84b235f29f01f9fd9282f5c1cdd5f72254f8e02c0cfde5e9d",
+        "package.json": "496a4f1e41eed2e276d28fc173102d6d8da39056b22800db423f92eac051a852",
+        "server.js": "9a03b43c35fc2aedc9821c75fa844aa5394e6776b3190674163be47edcecdb78",
+        "src/bag.ts": "81e047b457064efc274eb4cda2cd6f416cc7f0ae8dc98d7d67eaef917e413fef",
+        "src/board.ts": "b6f99e05b4a91d23efe47879d53a9c7102cb44a5b15244334ce37e44aba1a307",
+        "src/game.ts": "38eff6074555935cfd1b6b4999389c2f9fbd8673445d92dcd95165caf33b3425",
+        "src/main.ts": "e8b3c1ec27811ad23b6b8428e022185d70b23ccbfb636850327640dcbe5281cc",
+        "src/pieces.ts": "42d8c4e688b4e63f60c448d58c002f12f6696bb828080490dd60f981a2cf363c",
+        "src/renderer.ts": "bef52dad1aa621679ae3317802504ce4e56509f0f4fb325d04016d66b45f6710",
+        "style.css": "a618669b02e2bb94bc3ef6830251e58905553913be6daa1d4f14be6f2836375c",
+        "test/game.test.js": "e957346c73949a28b27c0a18154e0dd2b2e015bb32a657733af536759e1bbe98",
+        "tsconfig.json": "c4cd7105b97e02270de9b7144d3cf3873426d2a96d2b07215f4802c680800bb0"
+      },
+      "hashes_unchanged": true,
+      "temporary_artifacts": "/tmp/tetris-subq-low-audit-8hitq5pn",
+      "cleanup_complete": true
+    }
+  },
+  "cleanup_complete": true,
+  "expectations": {
+    "scoring": {
+      "hard-mini-zero": 100,
+      "hard-mini-single": 200,
+      "hard-full-zero": 400,
+      "hard-full-single": 800,
+      "timed-mini-zero": 100,
+      "timed-mini-single": 200,
+      "timed-full-zero": 400,
+      "timed-full-single": 800,
+      "pc1": 900,
+      "pc2": 1500,
+      "pc3": 2300,
+      "pc4": 2800,
+      "b2bPc": 5200,
+      "hardDownExtra": 28,
+      "fifthTimed": 400,
+      "timedDouble": 1200,
+      "timedTriple": 1600
+    },
+    "retained_upward": {
+      "retain_lock_ms": 490,
+      "retain_reset_usage": 13,
+      "remaining_grounded_ms": 10,
+      "no_new_lowest_row": true
+    },
+    "partial_lock": {
+      "expected_cells": 7,
+      "actual_reachable_cells": 5,
+      "over": false
+    },
+    "zero_line_full_spin": {
+      "after_single_then_spin_score": 500,
+      "then_single_delta": 100,
+      "starts_b2b": false,
+      "after_spin_then_tetris_delta": 800,
+      "tetris_then_zero_spin_total": 1200
+    },
+    "soft_entry": {
+      "max_rows_under_immediate_entry_policy": 1,
+      "fresh_cadence_rows_after_1ms": 0
+    },
+    "restart_opening_distinct": 7,
+    "phone_support_panels": "All preview and score information accessible without clipping"
+  },
+  "calibration_decisions": {
+    "scoring_group": "One major for lost zero-drop spins, missing mini distinction, incorrect zero-line combo/B2B and absent PC bonuses; calibrated to MiMo and GPT-5.6 Terra high. No duplicate spin or PC deductions.",
+    "contact": "Observed 1506/1590 after 16/100ms contact frames is accepted frame-delayed contact, matching GLM-5.3 MAX; no contact deduction.",
+    "hidden_boundary": "One minor for discarded hidden cells on a legal partially visible lock; no additional missing-buffer deduction.",
+    "automatic_gravity_spin_history": "Recorded only; HD-SPIN-1 does not resolve automatic gravity."
+  },
+  "sandbox_note": "One sandboxed audit attempt failed to bind localhost (Operation not permitted); the authorized audit succeeded outside that restriction. This was an audit environment limit, not a model availability or game defect.",
+  "cleaned_temporary_attempts": [
+    "/tmp/tetris-subq-low-audit-cfyj8vu1",
+    "/tmp/tetris-subq-low-audit-m3ggycqr",
+    "/tmp/tetris-subq-low-audit-8hitq5pn"
+  ],
+  "verification": {
+    "render": "pass",
+    "verify": "pass",
+    "git_diff_check": "pass",
+    "prior_entries_unchanged": 118,
+    "delivered_file_hashes_unchanged": 15,
+    "protected_files_unchanged": true,
+    "node_browser_results_equal": true,
+    "all_temporary_paths_absent": true
+  },
+  "orchestrator_check": {
+    "reviewer_session_id": "01a256c6-0156-7483-9d21-267999af49b1",
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "source": "the reviewer's own native Codex turn_context",
+    "runs": [
+      "subq-savant-1.4-free-low"
+    ],
+    "codex_quota": {
+      "provider": "Codex",
+      "plan": "plus",
+      "source": "the `rate_limits` snapshots in the tested agent's native Codex session log (34 snapshots, 17:49:19Z to 18:13:20Z)",
+      "windows": [
+        {
+          "name": "5-hour",
+          "window_minutes": 300,
+          "used_percent_start": 17.0,
+          "used_percent_end": 28.0
+        },
+        {
+          "name": "Weekly",
+          "window_minutes": 10080,
+          "used_percent_start": 83.0,
+          "used_percent_end": 85.0
+        }
+      ],
+      "note": ""
+    }
+  },
+  "post_audit_changes": "The orchestrator added the check line to the review header after the audit (sha256 fields that recorded ee8d1f2130496e163f8608618b2a9c99df2fa75ef4c9d6aa63a30dfd0efe7d3d now give the updated file), and regenerated STATISTICS.md to add this review's quota."
+}
