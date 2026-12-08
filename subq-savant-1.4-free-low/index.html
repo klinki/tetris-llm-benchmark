@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tetris</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game">
+      <section class="panel">
+        <h2>Hold</h2>
+        <canvas id="hold" width="120" height="92"></canvas>
+        <dl class="stats">
+          <dt>Score</dt>
+          <dd id="score">0</dd>
+          <dt>Lines</dt>
+          <dd id="lines">0</dd>
+          <dt>Level</dt>
+          <dd id="level">1</dd>
+        </dl>
+      </section>
+
+      <canvas id="board" width="300" height="600" aria-label="Tetris board"></canvas>
+
+      <section class="panel">
+        <h2>Next</h2>
+        <canvas id="next" width="120" height="460"></canvas>
+      </section>
+    </main>
+
+    <footer class="controls">
+      <span>&larr; &rarr; move</span>
+      <span>&uarr; / x rotate</span>
+      <span>z / ctrl rotate &larr;</span>
+      <span>&darr; soft drop</span>
+      <span>space hard drop</span>
+      <span>c hold</span>
+      <span>r restart</span>
+    </footer>
+
+    <script type="module" src="dist/main.js"></script>
+  </body>
+</html>
