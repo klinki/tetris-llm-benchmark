@@ -13,6 +13,7 @@ availability. Catalog listings alone do not establish access.
 | `opencode/inkling-2-small-free` | 2026-11-16 | HTTP 403 `RegionError`: “This model is not available in your country” | OpenCode free endpoint on this connection; all reasoning efforts |
 | `opencode/crouton-alpha-free` | 2026-11-04 | `provider.auth`: “This model is not available in your country” | OpenCode free endpoint on this connection; all reasoning efforts |
 | `openrouter/meta/muse-ember` | 2026-12-05 | HTTP 402 `provider.quota`: “Insufficient credits. This account never purchased credits.” | Current OpenRouter account; all reasoning efforts until credits or account/key setup changes |
+| `opencode/muse-ember-1.1-free` | 2026-12-08 | `provider.auth` HTTP 403 `RegionError`: “This model is not available in your country” | OpenCode free endpoint on this connection; all reasoning efforts |
 | `opencode/muse-ember-1.0` | 2026-12-05 | `provider.no-route`: “Model unavailable: opencode/muse-ember-1.0” | Installed OpenCode client cannot route this model ID; provider access remains unverified |
 
 ## Inkling 2 Small Free
@@ -77,6 +78,13 @@ user's explicit request.
 The **2026-12-05** recheck found the ID still missing from the OpenCode v2.3.2
 model list, and the same request again returned “Model unavailable:
 opencode/muse-ember-1.0”. Native session: `ses_db9a99effffeVIJPRgPekmqGEI`.
+
+On **2026-12-08** the OpenCode v2.3.2 model list showed a new free ID,
+`opencode/muse-ember-1.1-free`. A minimal request with the prompt “Reply with
+exactly OK. Do not use tools or read or modify files.” returned `provider.auth`,
+HTTP 403, `RegionError`: “This model is not available in your country”, before
+any model response. Native session: `ses_da95704d4ffe7xPwhBOAzARQPk`. This was an
+availability check, not a benchmark; no workspace was created.
 
 No successful benchmark or quality score exists for these failed attempts.
 Other providers or paid endpoints are separate combinations; their access has
