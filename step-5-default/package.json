@@ -1,0 +1,15 @@
+{
+  "name": "tetrisjs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A dependency-free, Guideline-compliant Tetris game for the browser.",
+  "scripts": {
+    "build": "tsc",
+    "start": "node scripts/serve.mjs",
+    "test": "npm run build && node tests/smoke.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

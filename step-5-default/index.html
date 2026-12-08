@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b14" />
+    <meta name="description" content="A modern, dependency-free Tetris game with Guideline rules." />
+    <title>TetrisJS</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div>
+            <h1>TETRIS<span>JS</span></h1>
+            <p>Stack. Clear. Repeat.</p>
+          </div>
+        </div>
+        <div class="status-pill" id="status-pill">
+          <span class="status-dot"></span>
+          <span id="status-text">Playing</span>
+        </div>
+      </header>
+
+      <main class="game-layout">
+        <aside class="panel side-panel" aria-label="Hold and statistics">
+          <section class="panel-section hold-section">
+            <div class="section-heading">
+              <h2>Hold</h2>
+              <kbd>C</kbd>
+            </div>
+            <canvas id="hold" class="preview-canvas" width="120" height="80" aria-label="Held piece"></canvas>
+          </section>
+
+          <section class="panel-section stats-section">
+            <div class="stat stat-score">
+              <span class="stat-label">Score</span>
+              <strong id="score">0</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Best</span>
+              <strong id="best">0</strong>
+            </div>
+            <div class="stat-grid">
+              <div class="stat">
+                <span class="stat-label">Level</span>
+                <strong id="level">1</strong>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Lines</span>
+                <strong id="lines">0</strong>
+              </div>
+            </div>
+          </section>
+        </aside>
+
+        <section class="board-column" aria-label="Game">
+          <div class="board-frame">
+            <canvas id="board" width="300" height="600" aria-label="Tetris board, 10 columns by 20 rows"></canvas>
+            <div class="board-overlay" id="game-overlay" hidden>
+              <div class="overlay-card">
+                <span class="overlay-eyebrow" id="overlay-eyebrow">Nice run</span>
+                <h2 id="overlay-title">Game over</h2>
+                <p id="overlay-text">You scored 0 points.</p>
+                <button id="overlay-button" type="button">Play again</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="touch-controls" aria-label="Touch controls">
+            <button type="button" data-action="left" aria-label="Move left">←</button>
+            <button type="button" data-action="rotate" aria-label="Rotate clockwise">↻</button>
+            <button type="button" data-action="right" aria-label="Move right">→</button>
+            <button type="button" data-action="down" aria-label="Soft drop">↓</button>
+            <button type="button" data-action="drop" aria-label="Hard drop">⤓</button>
+            <button type="button" data-action="hold" aria-label="Hold piece">C</button>
+          </div>
+          <p class="board-hint"><kbd>Space</kbd> hard drop <span>·</span> <kbd>C</kbd> hold</p>
+        </section>
+
+        <aside class="panel side-panel next-panel" aria-label="Next pieces">
+          <section class="panel-section">
+            <div class="section-heading">
+              <h2>Next</h2>
+              <span class="queue-count">5</span>
+            </div>
+            <div class="next-list">
+              <canvas class="preview-canvas next-piece" width="120" height="80" aria-label="Next piece 1"></canvas>
+              <canvas class="preview-canvas next-piece" width="120" height="80" aria-label="Next piece 2"></canvas>
+              <canvas class="preview-canvas next-piece" width="120" height="80" aria-label="Next piece 3"></canvas>
+              <canvas class="preview-canvas next-piece" width="120" height="80" aria-label="Next piece 4"></canvas>
+              <canvas class="preview-canvas next-piece" width="120" height="80" aria-label="Next piece 5"></canvas>
+            </div>
+          </section>
+          <div class="tip-card">
+            <span class="tip-icon" aria-hidden="true">✦</span>
+            <p>Clear four lines at once for a <strong>Tetris</strong> and a big score.</p>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="controls-bar" aria-label="Keyboard controls">
+        <div class="control-group"><span><kbd>←</kbd><kbd>→</kbd></span><small>Move</small></div>
+        <div class="control-group"><span><kbd>↑</kbd><kbd>X</kbd></span><small>Rotate CW</small></div>
+        <div class="control-group"><span><kbd>Z</kbd><kbd>Ctrl</kbd></span><small>Rotate CCW</small></div>
+        <div class="control-group"><span><kbd>↓</kbd></span><small>Soft drop</small></div>
+        <div class="control-group"><span><kbd>Space</kbd></span><small>Hard drop</small></div>
+        <div class="control-group"><span><kbd>C</kbd></span><small>Hold</small></div>
+        <div class="control-group"><span><kbd>P</kbd></span><small>Pause</small></div>
+        <div class="control-group"><span><kbd>R</kbd></span><small>Restart</small></div>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/dist/main.js"></script>
+  </body>
+</html>

@@ -144,6 +144,7 @@ remain recorded completion steps.
 | — | [SubQ Savant 1.4 (max)](subq-savant-1.4-free-max/STATISTICS.md) | `subq-savant-1.4-free` | `max` | T3 Code / OpenCode | Pending | 1,630,675 | — | 14m 42.424s | Not ranked yet |
 | — | [SubQ Savant 1.4 (high)](subq-savant-1.4-free-high/STATISTICS.md) | `subq-savant-1.4-free` | `high` | T3 Code / OpenCode | Pending | 982,305 | — | 9m 29.083s | Not ranked yet |
 | — | [SubQ Savant 1.4 (low)](subq-savant-1.4-free-low/STATISTICS.md) | `subq-savant-1.4-free` | `low` | T3 Code / OpenCode | Pending | 586,947 | — | 3m 33.288s | Not ranked yet |
+| — | [Step 5 (default)](step-5-default/STATISTICS.md) | `step-5` | `default` | T3 Code / OpenCode | Pending | 2,458,798 | $0.43 | 6m 49.040s | Not ranked yet |
 
 **† Claude Opus 5.5 (medium, original):** Kept as a reference. This original medium run worked inside the benchmark repository and read its README, including the results table with other runs' scores and main defects, before implementing; it may have realized it was being rated, so it is not an independent comparison. The isolated re-run, Claude Opus 5.5 (medium), is the comparable medium result.
 

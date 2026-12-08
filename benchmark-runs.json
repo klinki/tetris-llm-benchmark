@@ -5697,6 +5697,51 @@
         "modified": false
       },
       "t3_provider_instance": "opencode_sandbox"
+    },
+    {
+      "id": "step-5-default",
+      "label": "Step 5 (default)",
+      "order": 1200,
+      "project_dir": "step-5-default",
+      "harness": "t3_opencode",
+      "harness_label": "T3 Code / OpenCode",
+      "provider": "opencode-go",
+      "provider_label": "opencode-go",
+      "model": "step-5",
+      "session_id": "ses_da97b73d2ffeUIPIyI55OopZEY",
+      "t3_thread_id": "thread:project:3da8f827-9984-4956-b6b9-6d977d233252:f07ede72-17e1-4ff5-b615-227ee65c5fce",
+      "expected_cwd": "/Users/david/tetris-bench/runs/be3ae974ec6b/tetris",
+      "expected_cwd_basename": "tetris",
+      "reasoning_variant": "default",
+      "web": "open",
+      "cutoff": {
+        "through_user_message": 1,
+        "exclude_inter_message_wait": true
+      },
+      "overhead": {
+        "kind": "unknown"
+      },
+      "spec": {
+        "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "commit": "e01938d540d6b8111ddc073c304d1c0ccf074795",
+        "modified": false
+      },
+      "isolation": {
+        "outside_access": [
+          {
+            "time": "2026-12-08T16:37:43.325Z",
+            "tool": "read",
+            "kind": "path",
+            "reference": "/Users/david/.claude/CLAUDE.md"
+          },
+          {
+            "time": "2026-12-08T16:37:43.379Z",
+            "tool": "read",
+            "kind": "path",
+            "reference": "/Users/david/.codex/AGENTS.md"
+          }
+        ]
+      }
     }
   ]
 }
