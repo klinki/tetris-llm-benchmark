@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b2b">
+  <title>Starfall · Falling block puzzle</title>
+  <link rel="icon" href="/star.svg">
+  <link rel="preload" href="/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/dist/main.js"></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><div class="planet"></div></div>
+  <main>
+    <header>
+      <h1><i></i><img src="/title.svg" alt="Starfall"><i></i></h1>
+      <nav aria-label="Game options">
+        <button id="sound" class="icon" aria-label="Mute sound" title="Mute sound (M)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/>
+            <path class="waves" d="M16 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13"/>
+            <path class="mute" d="m16 10 5 5m-5 0 5-5"/>
+          </svg>
+        </button>
+        <button id="pause" class="icon" aria-label="Pause game" title="Pause (P)">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none">
+            <path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+            <path class="play" d="M6 3.5v17l14-8.5z"/>
+          </svg>
+        </button>
+        <button id="help" class="icon" aria-label="How to play" title="How to play (?)">?</button>
+      </nav>
+    </header>
+
+    <section class="game" aria-label="Starfall game">
+      <div class="panel hold">
+        <h2>Hold</h2>
+        <canvas id="hold" role="img" aria-label="Empty"></canvas>
+      </div>
+
+      <section class="panel scores" aria-label="Score">
+        <div><h2>Score</h2><strong id="score">000000</strong></div>
+        <div>
+          <h2>
+            <svg viewBox="0 0 15 14" aria-hidden="true" shape-rendering="crispEdges">
+              <path fill="#ffa035" fill-rule="evenodd" d="M0 1h15v4h-1v1h-1v1h-2v1H4V7H2V6H1V5H0zm1 1v2h1v1h1V2zm13 0h-2v3h1V4h1zM6 7h3v5H6zm-3 6h9v1H3z"/>
+              <path fill="#ffdf4c" d="M3 0h9v6h-1v1h-1v1H9v1H6V8H5V7H4V6H3zm2 11h5v1h1v1H4v-1h1z"/>
+              <path fill="#fffaa9" d="M4 1h2v4H4z"/>
+            </svg>Best
+          </h2>
+          <strong id="best">000000</strong>
+        </div>
+      </section>
+
+      <section class="panel progress" aria-label="Progress">
+        <div><h2>Level</h2><strong id="level">01</strong></div>
+        <div><h2>Lines</h2><strong id="lines">00</strong></div>
+      </section>
+
+      <div class="well">
+        <canvas id="board" role="img" aria-label="Falling block game board"></canvas>
+        <output id="message" aria-live="polite"></output>
+      </div>
+
+      <section class="panel upcoming" aria-label="Upcoming pieces">
+        <h2>Next</h2>
+        <canvas id="next" role="img" aria-label="Upcoming pieces"></canvas>
+      </section>
+      <div class="panel stars" title="Clear rows containing all three stars for a bonus and a new wave">
+        <h2>Stars</h2>
+        <div id="stars" role="img" aria-label="0 of 3 stars collected">
+          <i></i><i></i><i></i>
+        </div>
+      </div>
+    </section>
+
+    <div class="keys" role="group" aria-label="Game controls">
+      <div class="pair">
+        <button data-key="ArrowLeft" aria-label="Move left"><kbd>←</kbd></button>
+        <button data-key="ArrowRight" aria-label="Move right"><kbd>→</kbd></button>
+        <span>Move</span>
+      </div>
+      <button data-key="KeyZ" aria-label="Rotate counterclockwise">
+        <kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 2 8"/></svg></kbd>
+      </button>
+      <button data-key="ArrowUp" aria-label="Rotate clockwise">
+        <kbd><span>↑</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v6h-6m6 0a8 8 0 1 0-2 8"/></svg></kbd><span>Rotate</span>
+      </button>
+      <button data-key="ArrowDown" aria-label="Soft drop"><kbd>↓</kbd><span>Soft drop</span></button>
+      <button data-key="Space" aria-label="Hard drop"><kbd><span>Space</span><b>Drop</b></kbd><span>Hard drop</span></button>
+      <button data-key="KeyC" aria-label="Hold piece"><kbd><span>C</span><b>Hold</b></kbd><span>Hold</span></button>
+    </div>
+
+    <dialog id="guide" aria-labelledby="guide-title">
+      <button class="close" aria-label="Close instructions">×</button>
+      <h2 id="guide-title">How to play</h2>
+      <p>Move or drop a piece to start. Fill a row to clear it. Keep the stack low so the next piece can enter.</p>
+      <div class="objective"><img src="/star.svg" alt=""><p>Clear all three stars to earn <b>1,000 points × level</b> and uncover a new wave of blocks.</p></div>
+      <dl>
+        <dt>Move</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd>
+        <dt>Rotate clockwise</dt><dd><kbd>↑</kbd> <kbd>X</kbd></dd>
+        <dt>Rotate left</dt><dd><kbd>Z</kbd> <kbd>Left Ctrl</kbd></dd>
+        <dt>Soft drop</dt><dd><kbd>↓</kbd></dd>
+        <dt>Hard drop</dt><dd><kbd>Space</kbd></dd>
+        <dt>Hold or swap</dt><dd><kbd>C</kbd></dd>
+        <dt>Pause or resume</dt><dd><kbd>Esc</kbd> <kbd>P</kbd></dd>
+        <dt>Restart after game over</dt><dd><kbd>R</kbd></dd>
+      </dl>
+      <button class="primary">Got it</button>
+    </dialog>
+
+    <dialog id="break" aria-labelledby="break-title">
+      <h2 id="break-title">Paused</h2>
+      <p id="result"></p>
+      <button class="primary">Resume</button>
+      <p id="shortcut">Press P to resume</p>
+    </dialog>
+  </main>
+</body>
+</html>
