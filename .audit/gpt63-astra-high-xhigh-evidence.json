@@ -115668,7 +115668,7 @@
       "source": "the `rate_limits` snapshots in the tested agent's native Codex session log (39 snapshots, 22:32:21Z to 22:49:13Z)",
       "windows": [
         {
-          "name": "5-hour",
+          "name": "Weekly",
           "window_minutes": 10080,
           "used_percent_start": 0.0,
           "used_percent_end": 1.0
@@ -115677,5 +115677,5 @@
       "note": ""
     }
   },
-  "post_audit_changes": "The orchestrator added the check line to the review header after the audit (sha256 fields that recorded d83c8cf4eb53dd4424bf501a60bdca22a3cf9e11db6df32756dc3d5c7075c12d now give the updated file), and regenerated STATISTICS.md to add this review's quota."
+  "post_audit_changes": "The orchestrator added the check line to the review header after the audit (sha256 fields that recorded d83c8cf4eb53dd4424bf501a60bdca22a3cf9e11db6df32756dc3d5c7075c12d now give the updated file; it later relabelled the review quota's 10080-minute window from \"5-hour\" to \"Weekly\"), and regenerated STATISTICS.md to add this review's quota."
 }

@@ -2641,8 +2641,10 @@ def quota_plan(
     stalls on rate limits, which spoils its time, so a batch waits for the window to reset or stops."""
     if not latest:
         return "go", 0.0, ""
-    for key, name in t3_runs.QUOTA_WINDOWS:
-        window, previous = latest.get(key), last_use.get(name)
+    for key, _ in t3_runs.QUOTA_WINDOWS:
+        window = latest.get(key)
+        name = t3_runs.quota_window_name(key, window)
+        previous = last_use.get(name)
         if not window or previous is None:
             continue
         need = previous * QUOTA_GROWTH
@@ -2736,10 +2738,11 @@ def quota_report(latest: dict[str, Any] | None, now: float) -> list[str]:
     if not latest:
         return ["No Codex session has recorded rate limits yet."]
     lines = [f"Codex plan `{latest.get('plan_type') or 'unknown'}`, last reading at {latest['at'][:19]}Z:"]
-    for key, name in t3_runs.QUOTA_WINDOWS:
+    for key, _ in t3_runs.QUOTA_WINDOWS:
         window = latest.get(key)
         if not window:
             continue
+        name = t3_runs.quota_window_name(key, window)
         resets = dt.datetime.fromtimestamp(window["resets_at"]).astimezone()
         if window["resets_at"] <= now:
             lines.append(f"  {name}: 0% used (it reset at {resets:%a %H:%M} after the reading of {window['used_percent']:g}%)")

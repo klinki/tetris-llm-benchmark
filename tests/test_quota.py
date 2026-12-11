@@ -63,6 +63,22 @@ class CodexQuotaTests(unittest.TestCase):
         )
         self.assertIn("5-hour window reset during the run", t3_runs.codex_quota(self.home, SESSION)["note"])
 
+    def test_windows_are_named_by_length_not_by_slot(self) -> None:
+        # Some plans report only a weekly window, in the `primary` slot.
+        weekly_only = lambda used: {  # noqa: E731
+            "primary": {"used_percent": used, "window_minutes": 10080, "resets_at": 2_000_000},
+            "plan_type": "prolite",
+        }
+        self.rollout(
+            ("2026-12-11T23:13:33.000Z", {"type": "task_started"}),
+            ("2026-12-11T23:13:40.000Z", {"type": "token_count", "rate_limits": weekly_only(3)}),
+            ("2026-12-11T23:39:05.000Z", {"type": "token_count", "rate_limits": weekly_only(4)}),
+        )
+        quota = t3_runs.codex_quota(self.home, SESSION)
+        self.assertEqual([(window["name"], window["window_minutes"]) for window in quota["windows"]], [("Weekly", 10080)])
+        self.assertEqual(benchmark.quota_report({"at": "2026-12-11T23:39:05Z", **weekly_only(4)}, now=1_000_000)[1][:8],
+                         "  Weekly")
+
     def test_a_session_without_snapshots_has_no_quota(self) -> None:
         self.rollout(("2026-11-19T10:50:22.000Z", {"type": "task_started"}))
         self.assertIsNone(t3_runs.codex_quota(self.home, SESSION))

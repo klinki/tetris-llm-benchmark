@@ -641,6 +641,18 @@ def codex_home() -> Path:
 QUOTA_WINDOWS = (("primary", "5-hour"), ("secondary", "Weekly"))
 
 
+def quota_window_name(key: str, window: dict[str, Any] | None) -> str:
+    """Name a window by its length: plans differ in which windows they have, so `primary` is not always 5-hour."""
+    minutes = (window or {}).get("window_minutes")
+    if minutes == 300:
+        return "5-hour"
+    if minutes == 10080:
+        return "Weekly"
+    if minutes:
+        return f"{minutes / 60:g}-hour" if minutes < 1440 else f"{minutes / 1440:g}-day"
+    return dict(QUOTA_WINDOWS)[key]
+
+
 def codex_rollout(home: Path, session_id: str) -> Path:
     paths = sorted((home / "sessions").glob(f"**/rollout-*-{glob.escape(session_id)}.jsonl"))
     if len(paths) != 1:
@@ -669,9 +681,10 @@ def codex_quota(home: Path, session_id: str, whole_session: bool = False) -> dic
         return None
     (start_time, _, start), (end_time, _, end) = first[0], first[-1]
     windows, notes = [], []
-    for key, name in QUOTA_WINDOWS:
+    for key, _ in QUOTA_WINDOWS:
         if not (start.get(key) and end.get(key)):
             continue
+        name = quota_window_name(key, end[key])
         windows.append({
             "name": name, "window_minutes": end[key]["window_minutes"],
             "used_percent_start": start[key]["used_percent"], "used_percent_end": end[key]["used_percent"],
@@ -682,7 +695,8 @@ def codex_quota(home: Path, session_id: str, whole_session: bool = False) -> dic
     later = [] if whole_session else [snapshot for snapshot in snapshots if snapshot[1] > 1]
     if later:
         last_time, last_turn, last = later[-1]
-        used = ", ".join(f"{name} {last[key]['used_percent']:g}%" for key, name in QUOTA_WINDOWS if last.get(key))
+        used = ", ".join(f"{quota_window_name(key, last[key])} {last[key]['used_percent']:g}%"
+                         for key, _ in QUOTA_WINDOWS if last.get(key))
         notes.append(
             f"Later notification turns (through turn {last_turn}) are not part of this figure; "
             f"after them the windows read {used} at {last_time[11:19]}Z."

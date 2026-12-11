@@ -13,7 +13,7 @@ file was read. Generation effort, time, tokens, cost and quota have no quality
 score effect. Reviewer quota recording and run-project archival remain the
 orchestrator's steps; this audit does not claim either was performed.
 
-Orchestrator check: the reviewer's own native Codex `turn_context` reads model=gpt-6.1-sol, effort=xhigh (session `01a2673c-486c-7ef1-9fd8-3b53f4016ec6`). Codex quota used by this review of 2 runs together (prolite plan): 5-hour 0→1% (1 points).
+Orchestrator check: the reviewer's own native Codex `turn_context` reads model=gpt-6.1-sol, effort=xhigh (session `01a2673c-486c-7ef1-9fd8-3b53f4016ec6`). Codex quota used by this review of 2 runs together (prolite plan): Weekly 0→1% (1 points).
 
 ## Scores
 
