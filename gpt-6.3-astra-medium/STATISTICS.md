@@ -48,7 +48,7 @@ Codex plan `plus`, read from the `rate_limits` snapshots in the tested agent's n
 | 5-hour | 14% | 16% | 2 pp |
 | Weekly | 94% | 95% | 1 pp |
 
-Later notification turns (through turn 2) are not part of this figure; after them the windows read 5-hour 17%, Weekly 95% at 21:34:56Z.
+Later notification turns (through turn 2) are not part of this figure; after them the windows read 5-hour 17%, Weekly 95% at 21:34:56Z. The independent gpt-6.1-sol xhigh review (native session `01a26708-3d87-7133-8765-4672ba86484b`) used 5-hour 17→2% (-15 points), Weekly 95→96% (1 points); that is not part of the tested agent's figure.
 
 ## Harness overhead
 

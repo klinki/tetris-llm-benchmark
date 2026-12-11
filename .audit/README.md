@@ -2,6 +2,40 @@
 
 This directory contains the reproducible, repository-safe parts of the audit behind [`RANKING.md`](../RANKING.md). Generated builds, copied `node_modules` trees, temporary web servers, browser profiles, and timestamped Playwright artifacts are intentionally excluded.
 
+## GPT-6.3 Astra medium — December 11, 2026
+
+The [independent GPT-6.1 Sol xhigh review](gpt63-astra-medium-review.md)
+scores `gpt-6.3-astra-medium` **6.25** (4/5/9/9.5/9), three majors and
+three minors. All seven unchanged own cases and both Chromium views pass.
+It delivers Prism Fall: custom three/five-cell pieces, generic kicks,
+12×20 field, replacement prism scoring and a different gravity curve.
+Lower-floor exhausted lock state and a two-row immediate Down-entry burst
+are reproduced. Ten-line progression, combos, hold/ghost/drop points,
+full reset15, repeated-piece automatic redraw and fresh restart bags work.
+The responsive phone layout keeps all support and seven working touch
+controls visible. All121 previous ranking entries retain identical data.
+
+[Evidence](gpt63-astra-medium-evidence.json) records actual reviewer
+model/effort/native session,11 unchanged delivered hashes (STATISTICS excluded),
+locked disposable build/tests, identical Node and served1280×800/390×844
+engine outcomes,100 bags,28 state/48 kick diagnostics,672 legal native
+rotations, real keys/pointer/RAF, four inspected PNG hashes and cleanup.
+Canonical spins/mini/B2B/HD-SPIN-1 and legal hidden locks are unavailable
+with these definitions; no such pass or synthetic canonical-piece probe.
+
+```sh
+python3 .audit/run-gpt63-astra-medium-audit.py --offline
+python3 .audit/run-gpt63-astra-medium-audit.py --offline --review
+```
+
+[Runner](run-gpt63-astra-medium-audit.py),
+[engine](gpt63-astra-medium-audit.mjs),
+[browser](gpt63-astra-medium-browser.cjs). `--engine-only` skips Chromium;
+`--record` intentionally refreshes pinned outcomes. Installed Chromium only,
+free41000–49999 ports, restored copied binding and complete owned-artifact
+cleanup. Reviewer quota recording and run-project archival remain with the
+orchestrator.
+
 
 ## GPT-6.3 Astra low — December 11, 2026
 

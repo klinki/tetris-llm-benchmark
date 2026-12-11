@@ -4279,6 +4279,50 @@
         }
       ],
       "summary": "Playable custom polyomino game; non-Tetris shapes, scoring and progression, plus field, lower-lock and repeated-piece redraw defects"
+    },
+    {
+      "run_id": "gpt-6.3-astra-medium",
+      "audited": "2026-12-11",
+      "scores": {
+        "correctness": 4.0,
+        "tests": 5.0,
+        "code": 9.0,
+        "simplicity": 9.5,
+        "browser_ux": 9.0
+      },
+      "bugs": [
+        {
+          "severity": "major",
+          "title": "Custom polyominoes and generic kicks replace tetrominoes and SRS",
+          "detail": "Native cell counts are 5,3,3,5,5,5,5; all 28 orientation cardinalities differ from tetrominoes. rotate() uses one ten-offset list for every transition instead of I/JLSTZ SRS. Native id2 hard-drop welds three cells. This is one geometry/kicks group, matching Astra6.3 low."
+        },
+        {
+          "severity": "major",
+          "title": "Replacement line and prism scoring omits Guideline scoring",
+          "detail": "Native zero-travel non-PC 1/2/3 clears score 100/400/900 instead of 100/300/500; PC 1/2/3 remain 100/400/900 instead of 900/1500/2300. Three prism IDs in a row add 500. Full/mini spin recognition, B2B and PC bonuses are absent; no canonical T or four-row piece exists. Combo and old-level scoring controls pass. One broad scoring group."
+        },
+        {
+          "severity": "major",
+          "title": "Gravity uses a different curve",
+          "detail": "The 900*.82^(level-1) curve yields first descent at 900/738/151 ms for levels 1/2/10 instead of 1000/793/65 ms. Ten-line progression passes. This is the same gravity group as Astra6.3 low, without its progression error; no separate high-level-floor deduction."
+        },
+        {
+          "severity": "minor",
+          "title": "The visible field is twelve columns wide",
+          "detail": "Exported width 12/height 20 govern storage, collision, row clearing and the rendered grid. Expected visible field 10x20. Same field-fidelity severity as Astra6.3 low and Sol6.2 custom fields."
+        },
+        {
+          "severity": "minor",
+          "title": "Spent lock time and reset usage survive lower descent",
+          "detail": "Native bar id2(1,12), supports(0,13),(1,13),15 alternating Right/Left,490ms,Right twice: lower landing 6300 ms, lock 6310 instead of 6800 ms. Without 490 ms wait, lower landing,400ms,Right,100ms also welds with resets 15. Both Chromium views reproduce the reset-allowance path. Full reset 15 and ordinary contact controls pass. One related clock/budget minor."
+        },
+        {
+          "severity": "minor",
+          "title": "Down entry can consume two immediate soft-drop rows",
+          "detail": "Native id2(5,4),800ms normal gravity then real Down immediately gives y6/score2 before any RAF time, expected at most one entry row y5/score1. Fresh-clock control gives one row; release stops the boost. main.ts tick(35,true) consumes an old-clock row then an extra synthetic35ms row. Reproduced desktop and 390x844 Chromium."
+        }
+      ],
+      "summary": "Playable custom Prism Fall; non-tetromino pieces/generic kicks, replacement scoring/gravity, 12-column field, retained lower-lock state and a two-row Down-entry burst; seven own tests and responsive full touch controls"
     }
   ]
 }

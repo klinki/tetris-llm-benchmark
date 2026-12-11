@@ -5845,7 +5845,7 @@
             "used_percent_end": 95.0
           }
         ],
-        "note": "Later notification turns (through turn 2) are not part of this figure; after them the windows read 5-hour 17%, Weekly 95% at 21:34:56Z."
+        "note": "Later notification turns (through turn 2) are not part of this figure; after them the windows read 5-hour 17%, Weekly 95% at 21:34:56Z. The independent gpt-6.1-sol xhigh review (native session `01a26708-3d87-7133-8765-4672ba86484b`) used 5-hour 17→2% (-15 points), Weekly 95→96% (1 points); that is not part of the tested agent's figure."
       }
     }
   ]
