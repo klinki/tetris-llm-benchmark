@@ -36,6 +36,8 @@ Codex plan `plus`, read from the `rate_limits` snapshots in the tested agent's n
 | 5-hour | 0% | 2% | 2 pp |
 | Weekly | 92% | 93% | 1 pp |
 
+The independent gpt-6.1-sol xhigh review (native session `01a266ef-8a0a-75c0-b58d-879f546884ac`) used 5-hour 3→13% (10 points), Weekly 93→94% (1 points); that is not part of the tested agent's figure.
+
 ## Harness overhead
 
 Harness overhead has not been verified. Unknown usage is not treated as zero.

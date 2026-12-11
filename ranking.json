@@ -4235,6 +4235,50 @@
         }
       ],
       "summary": "Playable canonical Tetris; landing/retained/Down timing, mini/B2B-PC arithmetic, hidden-cell bookkeeping and next-preview gaps"
+    },
+    {
+      "run_id": "gpt-6.3-astra-low",
+      "audited": "2026-12-11",
+      "scores": {
+        "correctness": 4.0,
+        "tests": 4.5,
+        "code": 9.0,
+        "simplicity": 9.5,
+        "browser_ux": 8.0
+      },
+      "bugs": [
+        {
+          "severity": "major",
+          "title": "Custom polyominoes and generic kicks replace tetrominoes and SRS",
+          "detail": "Native pieces contain3,3,5,5,5,5,5 cells; none is a tetromino. All28 diagnostic orientations and48 ordered kick lists differ. Rotations use bounding-box transforms and seven generic kicks. Geometry and SRS substitution form one major;672 real native rotations remain collision-free."
+        },
+        {
+          "severity": "major",
+          "title": "Sector clearing and replacement scoring omit Guideline scoring",
+          "detail": "Native ordinary1/2/3 clears score100/400/2700 instead of100/300/500; empty-board controls score100/400/2700 instead of900/1500/2300. A second single adds100 instead of150. A completed3x3 sector clears without a line for150. Full/mini spin recognition, B2B, combos and PC bonuses are absent; no native T tetromino or four-row piece can express their canonical fixtures. One grouped scoring major."
+        },
+        {
+          "severity": "major",
+          "title": "Gravity and level progression use different rules",
+          "detail": "First descent at levels1/2/10 is900/729/136ms instead of1000/793/65ms. Gravity is900*.81^(level-1), and level advances every eight lines plus sector clears, rather than ten lines. Eight lines or eight sectors already give level2. Curve and progression share one major; the35ms floor has no separate deduction."
+        },
+        {
+          "severity": "minor",
+          "title": "Visible field is12x21 rather than10x20",
+          "detail": "Exported dimensions drive collision, storage, row clearing and the grid in both screenshots. One nonblocking field-fidelity minor, calibrated to Sol6.2 custom-piece runs."
+        },
+        {
+          "severity": "minor",
+          "title": "Exhausted lock time and reset usage survive a new lowest row",
+          "detail": "Native horizontal id0(0,12),supports(0,13),(1,13),15 alternating shifts,490ms,Right twice: lower landing7200ms and lock7210ms after departure instead of7700ms. A separate lower-floor400ms,Right,100ms control also locks with resets15 rather than granting a fresh reset. One grouped timer/budget minor; ordinary499/500, full reset15 and same-height retention pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Repeated shape can leave replacement piece and next queue undrawn",
+          "detail": "LCG seed54, six real placements with cleared stack gives consecutive id0 across a bag boundary. Support(0,1),four real Lefts from spawn(4,0),500ms RAF: old bar locks, new bar spawns(4,0),next changes0,6,4,2,5 to6,4,2,5,1. Board/next PNGs remain byte-identical for another899ms; replacement piece/ghost are absent until input or descent redraws. Both viewports reproduce. main frame compares only y and cells reference, missing this lock/spawn transition."
+        }
+      ],
+      "summary": "Playable custom polyomino game; non-Tetris shapes, scoring and progression, plus field, lower-lock and repeated-piece redraw defects"
     }
   ]
 }

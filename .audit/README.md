@@ -3,6 +3,39 @@
 This directory contains the reproducible, repository-safe parts of the audit behind [`RANKING.md`](../RANKING.md). Generated builds, copied `node_modules` trees, temporary web servers, browser profiles, and timestamped Playwright artifacts are intentionally excluded.
 
 
+## GPT-6.3 Astra low — December 11, 2026
+
+The [independent GPT-6.1 Sol xhigh review](gpt63-astra-low-review.md) scores
+`gpt-6.3-astra-low` **6.05** (4/4.5/9/9.5/8), three majors and three minors.
+All six unchanged own cases pass and both Chromium views start. It delivers
+Prism Fall: custom three/five-cell polyominoes with generic kicks,12×21
+field, sector clearing/replacement scoring and different gravity/progression.
+Related canonical geometry/scoring gaps are grouped into major findings.
+Lower-floor exhausted clocks and a repeated-piece automatic-spawn redraw
+omission are separately reproduced. Hold/ghost/drop points, full reset15,
+pause/restart and fresh bags work; phone panels fit with very small text.
+
+[Evidence](gpt63-astra-low-evidence.json) records actual reviewer model/effort
+and native session,11 unchanged delivered hashes (STATISTICS excluded),
+locked fresh-copy build/tests, identical Node and served1280×800/390×844
+engine outcomes,100 bags,28 state/48 kick diagnostics,672 legal native
+rotations, real keys/RAF, inspected normal/stale-lock PNG hashes and cleanup.
+No synthetic canonical T/I/O or invalid hidden pose is injected: unavailable
+spin/mini/B2B/HD-SPIN-1/hidden fixtures are explicit coverage limits.
+
+```sh
+python3 .audit/run-gpt63-astra-low-audit.py --offline
+python3 .audit/run-gpt63-astra-low-audit.py --offline --review
+```
+
+[Runner](run-gpt63-astra-low-audit.py), [engine](gpt63-astra-low-audit.mjs),
+[browser](gpt63-astra-low-browser.cjs). `--engine-only` skips Chromium;
+`--record` refreshes pinned outcomes. Normal replay asserts actual results,
+including known defects. Installed Playwright/Chromium only; free41000–49999
+ports; copied server binding restored before hashes; every owned temporary
+copy/server/browser/log/PNG removed. Reviewer quota recording and isolated
+run-project archival remain the orchestrator's responsibilities.
+
 ## Step 5 default — December 8, 2026
 
 The [independent GPT-6.1 Sol xhigh review](step-5-default-review.md) scores
