@@ -55,7 +55,7 @@ Codex plan `prolite`, read from the `rate_limits` snapshots in the tested agent'
 |---|---:|---:|---:|
 | Weekly | 3% | 4% | 1 pp |
 
-Later notification turns (through turn 2) are not part of this figure; after them the windows read Weekly 4% at 23:39:55Z.
+Later notification turns (through turn 2) are not part of this figure; after them the windows read Weekly 4% at 23:39:55Z. The independent gpt-6.1-sol xhigh review (native session `01a2677b-be80-7b73-9654-80e4abe3f6e1`) used Weekly 4→7% (3 points); that is not part of the tested agent's figure.
 
 ## Harness overhead
 

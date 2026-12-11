@@ -4396,6 +4396,35 @@
         }
       ],
       "summary": "Canonical tetrominoes/SRS and Guideline scoring/gravity; mandatory star-wave rules,18-row field, retained lower-lock state and partial hidden lock-out"
+    },
+    {
+      "run_id": "gpt-6.3-astra-max",
+      "audited": "2026-12-12",
+      "scores": {
+        "correctness": 7.5,
+        "tests": 7.0,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 9.0
+      },
+      "bugs": [
+        {
+          "severity": "major",
+          "title": "Mandatory excavation skies replace regular stack progression",
+          "detail": "The only mode starts with32 occupied cells/3 buried stars. Three actual starred non-PC I singles add100/150/1200 instead of100/150/200; the third deletes the surviving marker and replaces the whole board with newSky(2),28 occupied cells instead of1. Initial terrain, recurring stack replacement and extra1000xlevel bonus are one mandatory core-rule substitution, matching xhigh star-wave severity. Base normal/full/mini/B2B/combo/PC scoring passes."
+        },
+        {
+          "severity": "minor",
+          "title": "Spent lock time and reset allowance survive lower descent",
+          "detail": "O0(-1,12),supports(0,14),(1,14),15 alternating shifts,490ms,Right twice: lands6000ms after departure and locks6010ms instead of6500ms. Without490ms wait, land,400ms,Right,100ms also welds with resets15, expected a renewed lower-floor allowance. Both actual-key browser views reproduce the budget failure. Ordinary500ms contact, full15 cap and same-height retention pass. One clock/budget group."
+        },
+        {
+          "severity": "minor",
+          "title": "Blocked Down entry can consume old normal-gravity time",
+          "detail": "Airborne O0(1,12),supports(0,14),(1,14),normal800ms,Left onto ledge retains fallTime800. Hold Down (blocked),Right off ledge,1ms frame: actual O(1,13),score1; expected O(1,12),score0 until fresh soft interval. Real keys reproduce in both sizes. Unblocked Down entry passes. Same soft-transition severity as Astra6 high, separate from lower-lock renewal."
+        }
+      ],
+      "summary": "Playable canonical10x20 Tetris engine with20 hidden rows, complete tested SRS/base scoring/gravity and polished responsive controls, but mandatory excavation skies replace ordinary stack progression. One major and two timing minors;13 unchanged own tests pass. Independent native-verified Sol6.1 xhigh audit, identical Node/served Chromium probes, preserved delivery and clean temporary workflows."
     }
   ]
 }

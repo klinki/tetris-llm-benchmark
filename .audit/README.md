@@ -2,6 +2,41 @@
 
 This directory contains the reproducible, repository-safe parts of the audit behind [`RANKING.md`](../RANKING.md). Generated builds, copied `node_modules` trees, temporary web servers, browser profiles, and timestamped Playwright artifacts are intentionally excluded.
 
+## GPT-6.3 Astra max — December 12, 2026
+
+The [independent GPT-6.1 Sol xhigh review](gpt63-astra-max-review.md) scores
+`gpt-6.3-astra-max` **8.00** (7.5/7/9/9/9), one major and two minors.
+All13 unchanged own tests and both browser sizes pass. Canonical tetrominoes,
+SRS,10×20 field/20 hidden rows, tested advanced base scoring and gravity pass.
+The only mode is a prefilled excavation puzzle: three stars add1000×level
+and replace the player's entire stack. Lower-floor spent lock state and a
+blocked Down-entry timing edge case also reproduce. Xhigh's18-row field
+and partial-hidden loss are fixed. All124 earlier ranking entries are unchanged.
+
+[Evidence](gpt63-astra-max-evidence.json) records actual reviewer model/
+effort/native session and own T3 thread metadata/link,21 unchanged delivered
+hashes (STATISTICS excluded), locked disposable install/build/13 own passes,
+identical Node and served1280×800/390×844 engines,100 bags,28 states/48 kick
+lists/672 actual rotations, real keys/pointer/RAF, separate untouched-entry/
+natural-RAF smoke paths, eight inspected screenshot hashes and full cleanup.
+Normal/PC1–4, full/mini zero/single, full double, fourth/fifth kick, HD-SPIN-1,
+B2B/combo/PC5200, clocks/ledges, blocked soft entry, hidden/partial outcomes,
+replacement/refresh clocks, fresh restart bags and layout are covered.
+
+```sh
+python3 .audit/run-gpt63-astra-max-audit.py --offline
+python3 .audit/run-gpt63-astra-max-audit.py --offline --review
+```
+
+[Runner](run-gpt63-astra-max-audit.py), [engine](gpt63-astra-max-audit.mjs),
+[browser](gpt63-astra-max-browser.cjs). `--engine-only` skips Chromium;
+`--record` intentionally refreshes pinned observations. Use an interactive
+terminal for `--review` and inspect PNGs before Enter permits cleanup.
+Installed Chromium only; free41000–49999 ports, restored copied binding and
+full owned browser/server/copy/log/PNG cleanup. Reviewer quota recording and
+isolated run-project archival remain with the orchestrator.
+
+
 ## GPT-6.3 Astra high / xhigh — December 11, 2026
 
 The [independent GPT-6.1 Sol xhigh review](gpt63-astra-high-xhigh-review.md)
