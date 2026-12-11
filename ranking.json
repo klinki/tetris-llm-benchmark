@@ -4323,6 +4323,79 @@
         }
       ],
       "summary": "Playable custom Prism Fall; non-tetromino pieces/generic kicks, replacement scoring/gravity, 12-column field, retained lower-lock state and a two-row Down-entry burst; seven own tests and responsive full touch controls"
+    },
+    {
+      "run_id": "gpt-6.3-astra-high",
+      "audited": "2026-12-11",
+      "scores": {
+        "correctness": 4.5,
+        "tests": 6.0,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 9.0
+      },
+      "bugs": [
+        {
+          "severity": "major",
+          "title": "Mixed polyominoes and generic kicks replace tetrominoes/SRS",
+          "detail": "Crown/shuttle/stair/wing/kite/boot/sail have5/3/4/3/4/4/5 cells; three are Z/T/L tetromino geometry, four are not tetrominoes. Shuttle welds3 cells. Bounding-box rotations plus origin shifts and seven generic kicks replace transition-specific SRS. One geometry/kicks group; all28 native states,56 ordered captures and672 collision-free native rotations checked."
+        },
+        {
+          "severity": "major",
+          "title": "Replacement line/star scoring omits Guideline scoring",
+          "detail": "Zero-travel native1/2/3 normal clears score100/400/900 instead of100/300/500; PCs score100/400/900 instead of900/1500/2300. A starred single scores350 instead of100. Full/mini spin recognition, B2B and PC bonuses are absent; no native orientation spans4 rows. Combo and old-level arithmetic work. Initial terrain and star rules share this one replacement-scoring group."
+        },
+        {
+          "severity": "major",
+          "title": "Gravity and eight-line progression use different rules",
+          "detail": "The1000*.82^(level-1) curve yields first descent1000/820/168ms at levels1/2/10 instead of1000/793/65ms. Eight lines already advance to level2;19 give3 instead of2. Curve and progression share the same major as Astra6.3 low. No separate high-level-floor deduction."
+        },
+        {
+          "severity": "minor",
+          "title": "Visible field is12x20 rather than10x20",
+          "detail": "WIDTH12/HEIGHT20 drive storage, collision, row clearing and the rendered grid. Both screenshots confirm12 visible columns. Same field-fidelity severity as the lower efforts."
+        },
+        {
+          "severity": "minor",
+          "title": "Exhausted lock time and reset usage survive a new lowest row",
+          "detail": "Shuttle0(0,12),supports(0,13),(1,13),15 alternating shifts,490ms,Right twice: lower landing7000ms, lock7010ms after departure instead of7500ms. Without490ms wait, landing,400ms,Right,100ms also welds with resets15. Both real-key views reproduce the reset path. Ordinary contact, full fifteenth reset and same-height retention pass."
+        }
+      ],
+      "summary": "Playable Sky Stack; mixed polyominoes/generic kicks, replacement scoring/progression,12-column field and retained lower-lock state"
+    },
+    {
+      "run_id": "gpt-6.3-astra-xhigh",
+      "audited": "2026-12-11",
+      "scores": {
+        "correctness": 7.0,
+        "tests": 7.0,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 9.0
+      },
+      "bugs": [
+        {
+          "severity": "major",
+          "title": "Mandatory star waves replace standard stack progression",
+          "detail": "The only mode starts25 cells/3 stars prefilled. Third starred non-PC I single scores1200 instead of200 and leaves19 cells instead of1:1000 extra points and18 new rising deposit cells. A top marker triggers overflow game-over with the next spawn open. Initial terrain, recurring deposits, bonus and overflow form one mandatory core-rule substitution. Base normal/full/mini/B2B/combo/PC scoring passes."
+        },
+        {
+          "severity": "minor",
+          "title": "Visible field is10x18 rather than10x20",
+          "detail": "WIDTH10/HEIGHT18 govern collision/storage/clearing and all18 displayed rows. No hidden or CSS-clipped rows account for the difference. Same nonblocking field-fidelity severity as high and earlier custom fields."
+        },
+        {
+          "severity": "minor",
+          "title": "Exhausted lock time and reset usage survive a new lowest row",
+          "detail": "O0(-1,12),supports(0,14),(1,14),15 alternating shifts,490ms,Right twice: lower landing4000ms, lock4010ms after departure instead of4500ms. Without490ms wait, landing,400ms,Right,100ms also welds with resets15. Both real-key views reproduce the reset path; ordinary contact/full reset15/same-height retention pass."
+        },
+        {
+          "severity": "minor",
+          "title": "A reachable partial hidden lock prematurely ends play",
+          "detail": "T0 spawn(3,0),stack(7,2),(8,2),Right4,CW third test reaches T1(6,-1),zero ghost travel. Incoming I is independently open. Space sets over=true and stores none of the T, leaving2 cells instead of6 including its hidden mino. Both actual-key browser views match. Whole-hidden lock-out works; lock rejects any negative mino."
+        }
+      ],
+      "summary": "Canonical tetrominoes/SRS and Guideline scoring/gravity; mandatory star-wave rules,18-row field, retained lower-lock state and partial hidden lock-out"
     }
   ]
 }

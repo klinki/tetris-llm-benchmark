@@ -36,7 +36,7 @@ Codex plan `plus`, read from the `rate_limits` snapshots in the tested agent's n
 | 5-hour | 11% | 29% | 18 pp |
 | Weekly | 98% | 1% | -97 pp |
 
-The Weekly window reset during the run, so its change understates the use.
+The Codex plan was upgraded from plus during the run (at 22:29:31Z the Weekly window went from 100% to 0%); that was not a scheduled reset, and the snapshots still label the plan `plus`. Up to then the run used 15 points of the plus 5-hour window (11→26%, last plus reading at 22:28:56Z) and at least 2 Weekly points (98→100%, where the plus window was exhausted at 22:27:27Z). Readings after 22:29:31Z, including the 29% / 1% end values, are on the upgraded plan's scale and are not comparable to other runs. Token usage is unaffected and is the reliable usage measure for this run. The independent gpt-6.1-sol xhigh review (native session `01a2673c-486c-7ef1-9fd8-3b53f4016ec6`) covered gpt-6.3-astra-high, gpt-6.3-astra-xhigh together and used 5-hour 0→1% (1 points); that is not part of the tested agent's figure.
 
 ## Harness overhead
 

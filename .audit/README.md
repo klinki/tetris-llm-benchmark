@@ -2,6 +2,41 @@
 
 This directory contains the reproducible, repository-safe parts of the audit behind [`RANKING.md`](../RANKING.md). Generated builds, copied `node_modules` trees, temporary web servers, browser profiles, and timestamped Playwright artifacts are intentionally excluded.
 
+## GPT-6.3 Astra high / xhigh — December 11, 2026
+
+The [independent GPT-6.1 Sol xhigh review](gpt63-astra-high-xhigh-review.md)
+scores high **6.60** (4.5/6/9/9/9;3 major,2 minor), then xhigh **7.80**
+(7/7/9/9/9;1 major,3 minor). Both locked builds and unchanged own11/14
+cases pass. High delivers mixed polyominoes with generic kicks, replacement
+line/star scoring and gravity/eight-line progression. Xhigh implements
+canonical tetrominoes/SRS and base Guideline scoring/gravity but replaces
+regular play with mandatory rising star waves. Both retain spent lower-row
+lock state and use nonstandard fields; xhigh also ends a reachable partial
+hidden lock. Neither inherits low's redraw or medium's Down-entry bug.
+
+[Evidence](gpt63-astra-high-xhigh-evidence.json) records the reviewer's actual
+native model/effort/session and own T3 thread link,36 unchanged delivered
+hashes (STATISTICS excluded), disposable locked install/build/tests, identical
+Node and served1280×800/390×844 engines,100 bags per run,28 states and
+56 native/48 canonical kick captures,672 actual rotations per run, real
+keyboard/pointer/RAF,12 inspected final PNG hashes, and complete cleanup.
+Xhigh passes full/mini, fourth/fifth-kick, HD-SPIN-1, ordinary/PC1–4,
+B2B/combo/PC5200, level crossings, blocked/held spawn and whole-hidden controls.
+All122 prior ranking entries retain identical data.
+
+```sh
+python3 .audit/run-gpt63-astra-high-xhigh-audit.py --offline
+python3 .audit/run-gpt63-astra-high-xhigh-audit.py --offline --review
+```
+
+[Runner](run-gpt63-astra-high-xhigh-audit.py),
+[engine](gpt63-astra-high-xhigh-audit.mjs),
+[browser](gpt63-astra-high-xhigh-browser.cjs). `--engine-only`/`--effort`
+allow focused replays; `--record` intentionally refreshes observed evidence.
+Only installed Chromium is used; ports41000–49999, restored copied binding,
+and full owned-process/copy/log/screenshot cleanup. Reviewer quota recording
+and dedicated run-project archival remain with the orchestrator.
+
 ## GPT-6.3 Astra medium — December 11, 2026
 
 The [independent GPT-6.1 Sol xhigh review](gpt63-astra-medium-review.md)

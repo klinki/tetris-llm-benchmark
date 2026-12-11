@@ -1488,7 +1488,7 @@
       "t3_notification_turns": [
         {
           "ordinal": 2,
-          "message": "Background command completed (exit 143): /bin/zsh -lc 'npm start'\n\nOutput tail:\n\n> tetrisjs@1.0.0 start\n> npm run build && node server.mjs\n\n\n> tetrisjs@1.0.0 build\n> tsc\n\nTetrisJS \u2192 http://localhost:8321"
+          "message": "Background command completed (exit 143): /bin/zsh -lc 'npm start'\n\nOutput tail:\n\n> tetrisjs@1.0.0 start\n> npm run build && node server.mjs\n\n\n> tetrisjs@1.0.0 build\n> tsc\n\nTetrisJS → http://localhost:8321"
         }
       ]
     },
@@ -4246,7 +4246,7 @@
         "modified": false
       },
       "isolation": {
-      "review": "Reviewed 2026-11-18 by the orchestrator (Claude Opus 5.5) from the T3 activity log: all eight findings are Codex's own Playwright skill (~/.codex/skills/playwright: SKILL.md read once, then playwright_cli.sh) driving a browser against the agent's own game on localhost:8321. No benchmark, T3-data, other-run or external-app access. Turn 2 was a harness notification after cleanup stopped the agent's `npm start`; it only restarted the server detached and checked HTTP 200, with no file changes (empty checkpoint), and is excluded from time and usage.",
+        "review": "Reviewed 2026-11-18 by the orchestrator (Claude Opus 5.5) from the T3 activity log: all eight findings are Codex's own Playwright skill (~/.codex/skills/playwright: SKILL.md read once, then playwright_cli.sh) driving a browser against the agent's own game on localhost:8321. No benchmark, T3-data, other-run or external-app access. Turn 2 was a harness notification after cleanup stopped the agent's `npm start`; it only restarted the server detached and checked HTTP 200, with no file changes (empty checkpoint), and is excluded from time and usage.",
         "outside_access": [
           {
             "time": "2026-11-18T19:44:22.265Z",
@@ -4354,7 +4354,7 @@
         "modified": false
       },
       "isolation": {
-      "review": "Reviewed 2026-11-18 by the orchestrator (Claude Opus 5.5) from the native Codex session's tool calls: `cat` of Codex's own Sites skill docs (~/.codex/plugins/cache/openai-curated-remote/sites/1.1.7: SKILL.md and references/preview/local.md) for local preview guidance, with no Sites tool called and nothing deployed (the only tools used were exec_command, view_image and web__run); Codex's Playwright skill (~/.codex/skills/playwright SKILL.md and playwright_cli.sh) driving a browser against its own game on localhost:8321, with screenshots and a config in /tmp/tetris851-* that cleanup removed. One web search, for Tetris Guideline SRS/scoring/gravity. No benchmark, T3-data, other-run or external-app access. Turn 2 was a harness notification after cleanup stopped `npm start`; it only restarted the server detached (log folder in the user temp dir, removed by the orchestrator) with no file changes, and is excluded from time and usage.",
+        "review": "Reviewed 2026-11-18 by the orchestrator (Claude Opus 5.5) from the native Codex session's tool calls: `cat` of Codex's own Sites skill docs (~/.codex/plugins/cache/openai-curated-remote/sites/1.1.7: SKILL.md and references/preview/local.md) for local preview guidance, with no Sites tool called and nothing deployed (the only tools used were exec_command, view_image and web__run); Codex's Playwright skill (~/.codex/skills/playwright SKILL.md and playwright_cli.sh) driving a browser against its own game on localhost:8321, with screenshots and a config in /tmp/tetris851-* that cleanup removed. One web search, for Tetris Guideline SRS/scoring/gravity. No benchmark, T3-data, other-run or external-app access. Turn 2 was a harness notification after cleanup stopped `npm start`; it only restarted the server detached (log folder in the user temp dir, removed by the orchestrator) with no file changes, and is excluded from time and usage.",
         "outside_access": [
           {
             "time": "2026-11-18T19:48:45.914Z",
@@ -4499,7 +4499,7 @@
         "modified": false
       },
       "isolation": {
-      "review": "Reviewed 2026-11-18 by the orchestrator (Claude Opus 5.5) from the native Codex session's tool calls (exec_command, apply_patch, write_stdin, view_image, web__run): `cat` of Codex's Sites skill docs (~/.codex/plugins/cache/openai-curated-remote/sites/1.1.7 SKILL.md and references/preview/local.md) with no Sites tool called and nothing deployed; Codex's Playwright skill (~/.codex/skills/playwright) with the cached Chromium (~/Library/Caches/ms-playwright) and npx cache, driving its own game; its own scratch folder /tmp/tetris-art-1db2 (Python venv, artwork and font work, screenshots, Playwright config), removed by cleanup. Two web searches, for Tetris Guideline rules and SRS kick data. No benchmark, T3-data, other-run or external-app access; one turn, full-access mode.",
+        "review": "Reviewed 2026-11-18 by the orchestrator (Claude Opus 5.5) from the native Codex session's tool calls (exec_command, apply_patch, write_stdin, view_image, web__run): `cat` of Codex's Sites skill docs (~/.codex/plugins/cache/openai-curated-remote/sites/1.1.7 SKILL.md and references/preview/local.md) with no Sites tool called and nothing deployed; Codex's Playwright skill (~/.codex/skills/playwright) with the cached Chromium (~/Library/Caches/ms-playwright) and npx cache, driving its own game; its own scratch folder /tmp/tetris-art-1db2 (Python venv, artwork and font work, screenshots, Playwright config), removed by cleanup. Two web searches, for Tetris Guideline rules and SRS kick data. No benchmark, T3-data, other-run or external-app access; one turn, full-access mode.",
         "outside_access": [
           {
             "time": "2026-11-18T20:00:05.685Z",
@@ -5850,6 +5850,9 @@
     },
     {
       "id": "gpt-6.3-astra-high",
+      "static_aliases": {
+        "index.html": "public/index.html"
+      },
       "label": "GPT-6.3 Astra (high)",
       "order": 1230,
       "project_dir": "gpt-6.3-astra-high",
@@ -5894,11 +5897,20 @@
             "used_percent_end": 98.0
           }
         ],
-        "note": ""
+        "note": "The independent gpt-6.1-sol xhigh review (native session `01a2673c-486c-7ef1-9fd8-3b53f4016ec6`) covered gpt-6.3-astra-high, gpt-6.3-astra-xhigh together and used 5-hour 0→1% (1 points); that is not part of the tested agent's figure."
       }
     },
     {
       "id": "gpt-6.3-astra-xhigh",
+      "static_aliases": {
+        "index.html": "public/index.html",
+        "style.css": "public/style.css",
+        "star.svg": "public/star.svg",
+        "jersey-10.woff2": "public/jersey-10.woff2",
+        "title.svg": "public/title.svg",
+        "dusk.png": "public/dusk.png",
+        "planet.png": "public/planet.png"
+      },
       "label": "GPT-6.3 Astra (xhigh)",
       "order": 1240,
       "project_dir": "gpt-6.3-astra-xhigh",
@@ -5943,7 +5955,7 @@
             "used_percent_end": 1.0
           }
         ],
-        "note": "The Weekly window reset during the run, so its change understates the use."
+        "note": "The Codex plan was upgraded from plus during the run (at 22:29:31Z the Weekly window went from 100% to 0%); that was not a scheduled reset, and the snapshots still label the plan `plus`. Up to then the run used 15 points of the plus 5-hour window (11→26%, last plus reading at 22:28:56Z) and at least 2 Weekly points (98→100%, where the plus window was exhausted at 22:27:27Z). Readings after 22:29:31Z, including the 29% / 1% end values, are on the upgraded plan's scale and are not comparable to other runs. Token usage is unaffected and is the reliable usage measure for this run. The independent gpt-6.1-sol xhigh review (native session `01a2673c-486c-7ef1-9fd8-3b53f4016ec6`) covered gpt-6.3-astra-high, gpt-6.3-astra-xhigh together and used 5-hour 0→1% (1 points); that is not part of the tested agent's figure."
       }
     }
   ]
