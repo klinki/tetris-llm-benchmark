@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1036">
+  <title>Starfall · Falling Block Puzzle</title>
+  <link rel="icon" href="star.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="dist/main.js"></script>
+</head>
+<body>
+  <canvas id="landscape" aria-hidden="true"></canvas>
+  <main>
+    <header>
+      <h1><canvas id="logo" width="166" height="24" aria-label="Starfall">Starfall</canvas></h1>
+      <nav aria-label="Game options">
+        <button id="help" class="icon" title="How to play (?)" aria-label="How to play">?</button>
+        <button id="sound" class="icon" title="Mute (M)" aria-label="Mute" aria-pressed="true">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M1 5h3V4h1V3h1V2h2v12H6v-1H5v-1H4v-1H1Z"/>
+            <path class="audio-on" d="M9 5h2v1h1v4h-1v1H9V9h1V7H9Zm3-3h1v1h1v2h1v6h-1v2h-1v1h-1v-3h1V5h-1Z"/>
+            <path class="audio-off" d="M10 5h2v2h1V5h2v2h-1v2h1v2h-2V9h-1v2h-2V9h1V7h-1Z"/>
+          </svg>
+        </button>
+        <button id="pause" class="icon" title="Pause (P)" aria-label="Pause">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path class="pause-icon" d="M3 2h4v12H3zm6 0h4v12H9z"/>
+            <path class="play-icon" d="M4 2h2v1h2v1h2v1h2v1h2v4h-2v1h-2v1H8v1H6v1H4z"/>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <div id="game">
+      <aside class="left" aria-label="Player">
+        <button class="panel hold" data-action="hold" aria-label="Hold piece (C)">
+          <span class="heading">Hold</span>
+          <canvas id="held" width="128" height="76" aria-label="Empty"></canvas>
+        </button>
+        <dl class="panel stats">
+          <div>
+            <dt>Score</dt>
+            <dd id="score">000000</dd>
+          </div>
+          <div>
+            <dt><svg class="crown" viewBox="0 0 13 10" aria-hidden="true">
+              <path fill="#ffce55" d="M0 2h2v1h1v1h1V3h1V1h1V0h1v1h1v2h1v1h1V3h1V2h2v3h-1v3H1V5H0Z M1 9h11v1H1Z"/>
+              <path fill="#fffabd" d="M1 2h1v1H1Zm5-1h1v2H6Zm5 1h1v1h-1Z"/>
+            </svg>Best</dt>
+            <dd id="best">000000</dd>
+          </div>
+          <div><dt>Level</dt><dd id="level">01</dd></div>
+          <div><dt>Lines</dt><dd id="lines">000</dd></div>
+        </dl>
+      </aside>
+
+      <section id="well" aria-label="Playfield">
+        <canvas id="board" aria-label="Falling blocks" role="img"></canvas>
+        <div class="studs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div id="reward" aria-live="polite"></div>
+        <div id="overlay" hidden>
+          <div class="panel message">
+            <h2 id="message"></h2>
+            <p id="subtitle"></p>
+            <button id="continue" class="primary"></button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="right" aria-label="Queue and progress">
+        <section class="panel next">
+          <h2 class="heading">Next</h2>
+          <div id="previews"></div>
+        </section>
+        <button class="panel stars" id="objective" aria-label="Stars collected. How to play">
+          <span class="heading">Stars</span>
+          <canvas id="stars" width="120" height="36"></canvas>
+        </button>
+      </aside>
+    </div>
+
+    <footer aria-label="Controls">
+      <div class="control">
+        <button data-action="left" aria-label="Move left"><kbd>←</kbd></button>
+        <button data-action="right" aria-label="Move right"><kbd>→</kbd></button>
+        <span>Move</span>
+      </div>
+      <div class="control">
+        <button data-action="ccw" aria-label="Rotate counterclockwise">
+          <kbd>Z</kbd><b><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#turn"/></svg></b>
+        </button>
+        <button data-action="cw" aria-label="Rotate clockwise">
+          <kbd>↑</kbd><b><svg viewBox="0 0 16 16" aria-hidden="true">
+            <path id="turn" d="M2 9V6h1V4h2V3h5v1h2v1h1V3h2v6H9V7h3V6h-2V5H5v1H4v4h1v1h2v1h3v2H6v-1H4v-1H3v-2H2Z"/>
+          </svg></b>
+        </button>
+        <span>Rotate</span>
+      </div>
+      <div class="control">
+        <button data-action="soft" aria-label="Soft drop"><kbd>↓</kbd></button>
+        <span>Soft drop</span>
+      </div>
+      <div class="control">
+        <button data-action="hard" aria-label="Hard drop"><kbd>Space</kbd><b>⤓</b></button>
+        <span>Hard drop</span>
+      </div>
+      <div class="control">
+        <button data-action="hold" aria-label="Hold"><kbd>C</kbd><b>⇄</b></button>
+        <span>Hold</span>
+      </div>
+    </footer>
+  </main>
+
+  <dialog id="guide" class="panel" aria-labelledby="guide-title">
+    <h2 id="guide-title">How to play</h2>
+    <p>Fill a row to clear it and free any <img alt="star" src="star.svg"> inside. Rescue all three stars to reach the next sky.</p>
+    <p>Each new sky adds <strong>1,000 × your level</strong> to your score. Keep the top clear for incoming pieces.</p>
+    <dl>
+      <div><dt>Move</dt><dd>← &nbsp; →</dd></div>
+      <div><dt>Rotate clockwise</dt><dd>↑ &nbsp;or&nbsp; X</dd></div>
+      <div><dt>Rotate counterclockwise</dt><dd>Z &nbsp;or&nbsp; Left Ctrl</dd></div>
+      <div><dt>Soft drop</dt><dd>↓</dd></div>
+      <div><dt>Hard drop</dt><dd>Space</dd></div>
+      <div><dt>Hold once per piece</dt><dd>C</dd></div>
+      <div><dt>Pause or resume</dt><dd>P &nbsp;or&nbsp; Esc</dd></div>
+      <div><dt>Restart after game over</dt><dd>R</dd></div>
+    </dl>
+    <button id="close" class="primary" autofocus>Got it</button>
+  </dialog>
+  <noscript>Enable JavaScript to play Starfall.</noscript>
+</body>
+</html>

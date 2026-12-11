@@ -5897,7 +5897,7 @@
             "used_percent_end": 98.0
           }
         ],
-        "note": "The independent gpt-6.1-sol xhigh review (native session `01a2673c-486c-7ef1-9fd8-3b53f4016ec6`) covered gpt-6.3-astra-high, gpt-6.3-astra-xhigh together and used 5-hour 0→1% (1 points); that is not part of the tested agent's figure."
+        "note": "The independent gpt-6.1-sol xhigh review (native session `01a2673c-486c-7ef1-9fd8-3b53f4016ec6`) covered gpt-6.3-astra-high, gpt-6.3-astra-xhigh together and used Weekly 0→1% (1 points, prolite plan); that is not part of the tested agent's figure."
       }
     },
     {
@@ -5955,7 +5955,56 @@
             "used_percent_end": 1.0
           }
         ],
-        "note": "The Codex plan was upgraded from plus during the run (at 22:29:31Z the Weekly window went from 100% to 0%); that was not a scheduled reset, and the snapshots still label the plan `plus`. Up to then the run used 15 points of the plus 5-hour window (11→26%, last plus reading at 22:28:56Z) and at least 2 Weekly points (98→100%, where the plus window was exhausted at 22:27:27Z). Readings after 22:29:31Z, including the 29% / 1% end values, are on the upgraded plan's scale and are not comparable to other runs. Token usage is unaffected and is the reliable usage measure for this run. The independent gpt-6.1-sol xhigh review (native session `01a2673c-486c-7ef1-9fd8-3b53f4016ec6`) covered gpt-6.3-astra-high, gpt-6.3-astra-xhigh together and used 5-hour 0→1% (1 points); that is not part of the tested agent's figure."
+        "note": "The Codex plan was upgraded from plus during the run (at 22:29:31Z the Weekly window went from 100% to 0%); that was not a scheduled reset, and the snapshots still label the plan `plus`. Up to then the run used 15 points of the plus 5-hour window (11→26%, last plus reading at 22:28:56Z) and at least 2 Weekly points (98→100%, where the plus window was exhausted at 22:27:27Z). Readings after 22:29:31Z, including the 29% / 1% end values, are on the upgraded plan's scale and are not comparable to other runs. Token usage is unaffected and is the reliable usage measure for this run. The independent gpt-6.1-sol xhigh review (native session `01a2673c-486c-7ef1-9fd8-3b53f4016ec6`) covered gpt-6.3-astra-high, gpt-6.3-astra-xhigh together and used Weekly 0→1% (1 points, prolite plan); that is not part of the tested agent's figure."
+      }
+    },
+    {
+      "id": "gpt-6.3-astra-max",
+      "label": "GPT-6.3 Astra (max)",
+      "order": 1250,
+      "project_dir": "gpt-6.3-astra-max",
+      "harness": "t3_codex",
+      "harness_label": "T3 Code / Codex",
+      "provider": "codex",
+      "provider_label": "Codex",
+      "model": "gpt-6.3-astra",
+      "session_id": "01a26762-0660-70e1-a44b-b4230ac9ee6c",
+      "t3_thread_id": "mcp:launch:2d3696d1779a0ddec0a8807518161e0033dd8f7dd0de2f6198b620304820e62d",
+      "expected_cwd": "/Users/david/tetris-bench/runs/cc3525bf9e50/tetris",
+      "expected_cwd_basename": "tetris",
+      "reasoning_variant": "max",
+      "web": "open",
+      "cutoff": {
+        "through_user_message": 1,
+        "exclude_inter_message_wait": true
+      },
+      "overhead": {
+        "kind": "unknown"
+      },
+      "spec": {
+        "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "commit": "27125178cefd0a04b4f4f28e1cdb12af621f59e6",
+        "modified": false
+      },
+      "t3_notification_turns": [
+        {
+          "ordinal": 2,
+          "message": "Background command completed (exit 143): /bin/zsh -lc \"cat > src/main.ts <<'EOF'\nimport { Game } from './game.js';\nimport { paintLandscape } from './landscape.js';\nimport { paintLogo } from './logo.js';\nimport { celebrate, drawBoard, drawPan...\n\nOutput tail:\n\n> starfall@1.0.0 prestart\n> npm run build\n\n\n> starfall@1.0.0 build\n> tsc\n\n\n> starfall@1.0.0 start\n> node server.mjs\n\nStarfall is running at http://localhost:8321"
+        }
+      ],
+      "subscription_quota": {
+        "provider": "Codex",
+        "plan": "prolite",
+        "source": "the `rate_limits` snapshots in the tested agent's native Codex session log (92 snapshots in turn 1, 23:13:33Z to 23:39:05Z)",
+        "windows": [
+          {
+            "name": "Weekly",
+            "window_minutes": 10080,
+            "used_percent_start": 3.0,
+            "used_percent_end": 4.0
+          }
+        ],
+        "note": "Later notification turns (through turn 2) are not part of this figure; after them the windows read Weekly 4% at 23:39:55Z."
       }
     }
   ]
