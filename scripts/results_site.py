@@ -31,6 +31,11 @@ SEVERITY_ICONS = {"critical": "✕", "major": "!", "minor": "–"}
 # Root-relative asset URLs in a game's index.html break under the Pages project path.
 ROOT_RELATIVE_ATTRIBUTE = re.compile(r"""(\s(?:src|href)=)(["'])/(?!/)([^"']*)\2""")
 ROOT_RELATIVE_IMPORT = re.compile(r"""(?:\bfrom\s*|\bimport\s*\(?\s*)["']/(?!/)""")
+# The same in stylesheets and as asset strings in scripts; rewritten only when the file is published.
+ROOT_RELATIVE_CSS_URL = re.compile(r"""url\(\s*(["']?)/(?!/)([^"')\s]+)\1\s*\)""")
+ROOT_RELATIVE_ASSET_STRING = re.compile(
+    r"""(["'`])/(?!/)([\w./-]+\.(?:png|svg|jpe?g|gif|webp|woff2?|ttf|otf|mp3|ogg|wav))\1"""
+)
 SECTIONS = [
     ("quality-cost", "Quality vs cost"),
     ("quality-tokens", "Quality vs tokens"),
@@ -344,6 +349,12 @@ def run_page(run: dict[str, Any], results: dict[str, Any], repo: str | None, gam
                 f'<p class="muted small">Deployment change: {urls} in <code>index.html</code> {verb} made relative '
                 "so the game loads under this site's path. The game code is unchanged.</p>"
             )
+        if game.get("asset_rewrites"):
+            files = ", ".join(f"<code>{esc(entry)}</code>" for entry in game["asset_rewrites"])
+            rewrite += (
+                f'<p class="muted small">Deployment change: root-relative asset paths in {files} were made relative '
+                "in the published copy so they load under this site's path. Nothing else in those files changed.</p>"
+            )
         if game.get("web_root"):
             rewrite += (
                 f'<p class="muted small">Deployment change: the run\'s own server publishes only '
@@ -486,6 +497,35 @@ def relativize_urls(index_html: str) -> tuple[str, list[str]]:
     return ROOT_RELATIVE_ATTRIBUTE.sub(relative, index_html), rewritten
 
 
+def relativize_assets(destination: Path) -> list[str]:
+    """Make root-relative asset URLs in published CSS and JS relative, for files the game publishes."""
+    changed: list[str] = []
+    for path in sorted([*destination.rglob("*.css"), *destination.rglob("*.js")]):
+        text = path.read_text(errors="replace")
+        hits: list[str] = []
+
+        def css(match: re.Match[str]) -> str:
+            if not (destination / match.group(2)).is_file():
+                return match.group(0)
+            hits.append("/" + match.group(2))
+            target = os.path.relpath(destination / match.group(2), path.parent)
+            return f"url({match.group(1)}{target}{match.group(1)})"
+
+        def string(match: re.Match[str]) -> str:
+            if not (destination / match.group(2)).is_file():
+                return match.group(0)
+            hits.append("/" + match.group(2))
+            # Scripts resolve asset URLs against the page, which is the published root.
+            return f"{match.group(1)}./{match.group(2)}{match.group(1)}"
+
+        pattern, replace = (ROOT_RELATIVE_CSS_URL, css) if path.suffix == ".css" else (ROOT_RELATIVE_ASSET_STRING, string)
+        updated = pattern.sub(replace, text)
+        if hits:
+            path.write_text(updated)
+            changed.append(f"{path.relative_to(destination)} ({', '.join(sorted(set(hits)))})")
+    return changed
+
+
 # Browser-automation output an agent left behind; it is git-ignored, so only a local build would copy it.
 AGENT_CLUTTER = ("output", ".playwright-cli")
 
@@ -523,10 +563,11 @@ def build_game(root: Path, run: dict[str, Any], destination: Path) -> dict[str, 
         raise SiteError(f"{run['id']} has no index.html to play")
     text, rewritten = relativize_urls(index.read_text())
     index.write_text(text)
+    asset_rewrites = relativize_assets(destination)
     for script in destination.rglob("*.js"):
         if ROOT_RELATIVE_IMPORT.search(script.read_text(errors="replace")):
             raise SiteError(f"{run['id']} imports a root-relative module in {script.relative_to(destination)}")
-    return {"rewritten": rewritten, "aliases": aliases, "web_root": web_root,
+    return {"rewritten": rewritten, "asset_rewrites": asset_rewrites, "aliases": aliases, "web_root": web_root,
             "generated": (run.get("server_generated") or {}).get("paths", [])}
 
 
