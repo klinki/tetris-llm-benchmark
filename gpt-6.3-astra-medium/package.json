@@ -1,0 +1,11 @@
+{
+  "name": "prism-fall",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && node server.mjs",
+    "test": "npm run build && node --test test/*.mjs"
+  },
+  "devDependencies": { "typescript": "^5.8.3" }
+}

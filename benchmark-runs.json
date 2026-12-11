@@ -5792,6 +5792,61 @@
         ],
         "note": "The independent gpt-6.1-sol xhigh review (native session `01a266ef-8a0a-75c0-b58d-879f546884ac`) used 5-hour 3→13% (10 points), Weekly 93→94% (1 points); that is not part of the tested agent's figure."
       }
+    },
+    {
+      "id": "gpt-6.3-astra-medium",
+      "label": "GPT-6.3 Astra (medium)",
+      "order": 1220,
+      "project_dir": "gpt-6.3-astra-medium",
+      "harness": "t3_codex",
+      "harness_label": "T3 Code / Codex",
+      "provider": "codex",
+      "provider_label": "Codex",
+      "model": "gpt-6.3-astra",
+      "session_id": "01a26704-23b2-7ee0-8361-f56c28f6aaec",
+      "t3_thread_id": "mcp:launch:b698de72cc8058724952a5dcd3e73b1a7cddd6b83805799549ed9909fefb49e5",
+      "expected_cwd": "/Users/david/tetris-bench/runs/7fadc182a6fc/tetris",
+      "expected_cwd_basename": "tetris",
+      "reasoning_variant": "medium",
+      "web": "open",
+      "cutoff": {
+        "through_user_message": 1,
+        "exclude_inter_message_wait": true
+      },
+      "overhead": {
+        "kind": "unknown"
+      },
+      "spec": {
+        "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "commit": "686a0e098e850ba3009c2505cb684370664482af",
+        "modified": false
+      },
+      "t3_notification_turns": [
+        {
+          "ordinal": 2,
+          "message": "Background command completed (exit 1): /bin/zsh -lc 'npm start'\n\nOutput tail:\n\r\n> start\r\n> npm run build && node server.mjs\r\n\r\n\r\n> build\r\n> tsc\r\n\r\nhttp://localhost:8321"
+        }
+      ],
+      "subscription_quota": {
+        "provider": "Codex",
+        "plan": "plus",
+        "source": "the `rate_limits` snapshots in the tested agent's native Codex session log (13 snapshots in turn 1, 21:31:00Z to 21:34:12Z)",
+        "windows": [
+          {
+            "name": "5-hour",
+            "window_minutes": 300,
+            "used_percent_start": 14.0,
+            "used_percent_end": 16.0
+          },
+          {
+            "name": "Weekly",
+            "window_minutes": 10080,
+            "used_percent_start": 94.0,
+            "used_percent_end": 95.0
+          }
+        ],
+        "note": "Later notification turns (through turn 2) are not part of this figure; after them the windows read 5-hour 17%, Weekly 95% at 21:34:56Z."
+      }
     }
   ]
 }
