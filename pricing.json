@@ -96,6 +96,14 @@
       "source": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
       "note": "Standard tier, checked 2026-11-17. Requests with more than 272K input tokens are billed at 2x input and cache rates and 1.5x output; T3 records only whole-turn totals, so the estimate is a lower bound."
     },
+    "gpt-6.3-astra": {
+      "label": "GPT-6.3 Astra",
+      "family": "OpenAI", "tier": "Astra", "version": "6.3",
+      "prices": {"input": 8.00, "cache_read": 0.40, "cache_write": 10.00, "output": 40.00},
+      "evidence": "official",
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "note": "Standard tier, checked 2026-12-11. Cache writes are the 30-minute rate. Requests with more than 272K input tokens are billed at 2x input and cache rates and 1.5x output; T3 records only whole-turn totals, so the estimate is a lower bound."
+    },
     "gpt-6.2-astra": {
       "label": "GPT-6.2 Astra",
       "family": "OpenAI", "tier": "Astra", "version": "6.2",

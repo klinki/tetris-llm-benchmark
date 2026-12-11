@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism Fall</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header><h1><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path fill="#59efd1" d="M1 30 19 1v19z"/><path fill="#a38aff" d="M22 1v19l17 10z"/><path fill="#67baff" d="m20 23 17 10-17 6-17-6z"/></svg>PRISM <em>FALL</em></h1><button id="pause">Ⅱ &nbsp; Pause</button></header>
+<section>
+<aside>
+<article>Score<strong id="score"></strong><hr>Level<b id="level"></b>Rows<b id="lines"></b>Prisms<b id="prisms"></b></article>
+<article>Hold <kbd>C</kbd><canvas id="hold" width="240" height="176"></canvas></article>
+</aside>
+<div class="field"><canvas id="board" width="720" height="1260" aria-label="Prism Fall playfield"></canvas><div id="overlay" hidden><h2></h2><button id="resume"></button></div></div>
+<aside><article>Next<canvas id="next" width="240" height="600"></canvas></article>
+<article class="keys">Controls
+<p>Move <span>← →</span></p><p>Rotate ↻ <span>↑ X</span></p><p>Rotate ↺ <span>Z Ctrl</span></p><p>Soft drop <span>↓</span></p><p>Drop <span>Space</span></p><p>Hold <span>C</span></p>
+</article></aside>
+</section>
+<footer>Fill a row or a highlighted <strong>3 × 3</strong> sector to clear it. Complete both for a bonus.</footer>
+</main>
+<script type="module" src="dist/main.js"></script>
+</html>

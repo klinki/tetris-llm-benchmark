@@ -5743,6 +5743,55 @@
           }
         ]
       }
+    },
+    {
+      "id": "gpt-6.3-astra-low",
+      "label": "GPT-6.3 Astra (low)",
+      "order": 1210,
+      "project_dir": "gpt-6.3-astra-low",
+      "harness": "t3_codex",
+      "harness_label": "T3 Code / Codex",
+      "provider": "codex",
+      "provider_label": "Codex",
+      "model": "gpt-6.3-astra",
+      "session_id": "01a266ec-80c8-7ce3-a87a-738f31d49326",
+      "t3_thread_id": "mcp:launch:f7334e415c0a81fa9671c44657a38873a2bbe0ec7076164ff498f7230b33f344",
+      "expected_cwd": "/Users/david/tetris-bench/runs/98adf4c2bfff/tetris",
+      "expected_cwd_basename": "tetris",
+      "reasoning_variant": "low",
+      "web": "open",
+      "cutoff": {
+        "through_user_message": 1,
+        "exclude_inter_message_wait": true
+      },
+      "overhead": {
+        "kind": "unknown"
+      },
+      "spec": {
+        "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "commit": "b8e79c00ecbbcc55e6e6eb2e3dd5636c9cccb401",
+        "modified": false
+      },
+      "subscription_quota": {
+        "provider": "Codex",
+        "plan": "plus",
+        "source": "the `rate_limits` snapshots in the tested agent's native Codex session log (9 snapshots in turn 1, 21:05:10Z to 21:07:18Z)",
+        "windows": [
+          {
+            "name": "5-hour",
+            "window_minutes": 300,
+            "used_percent_start": 0.0,
+            "used_percent_end": 2.0
+          },
+          {
+            "name": "Weekly",
+            "window_minutes": 10080,
+            "used_percent_start": 92.0,
+            "used_percent_end": 93.0
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }
