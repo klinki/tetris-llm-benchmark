@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#488bf4">
+  <title>Sky Stack</title>
+  <link rel="icon" href="/public/star.svg">
+  <link rel="stylesheet" href="/public/style.css">
+  <script type="module" src="/dist/main.js"></script>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <main>
+    <h1 aria-label="Sky Stack"><canvas id="logo" aria-hidden="true"></canvas></h1>
+    <div class="game">
+      <aside class="left">
+        <section class="frame hold">
+          <h2>Hold <kbd>C</kbd></h2>
+          <canvas id="held" width="160" height="120" aria-label="Held piece"></canvas>
+          <span id="empty">– – –</span>
+        </section>
+        <section class="frame stats" aria-label="Scoreboard">
+          <h2><img src="/public/star.svg" alt="">Score</h2>
+          <div id="score">000000</div>
+          <hr>
+          <h2><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#f69736" d="M4 3H1v5h2v2h3V8H4V7H3V5h1m8-2h3v5h-2v2h-3V8h2V7h1V5h-1M7 9h2v4h3v2H4v-2h3z"/><path fill="#ffda50" d="M4 2h8v6h-1v2H9v1H7v-1H5V8H4zM5 13h6v1H5z"/><path fill="#fff5a6" d="M5 3h6v1H6v3H5z"/></svg>Best</h2>
+          <div id="best">000000</div>
+        </section>
+        <section class="frame progress">
+          <h2>Level <span id="level">01</span></h2>
+          <div id="meter" aria-hidden="true"></div>
+          <h2>Lines <span id="lines">00</span></h2>
+        </section>
+      </aside>
+
+      <div class="frame board">
+        <canvas id="field" width="576" height="960" role="img" aria-label="Sky Stack playfield"></canvas>
+        <div id="overlay" hidden>
+          <h2 id="status"></h2>
+          <div id="result"></div>
+          <button id="resume" class="frame"></button>
+        </div>
+      </div>
+
+      <aside class="right">
+        <section class="frame next">
+          <h2>Next</h2>
+          <canvas width="160" height="120"></canvas>
+          <canvas width="160" height="120"></canvas>
+          <canvas width="160" height="120"></canvas>
+        </section>
+        <div class="buttons">
+          <button class="frame" id="pause" aria-label="Pause" title="Pause (P)">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path id="pause-icon" d="M3 2h4v12H3zm6 0h4v12H9z"/>
+              <path id="play-icon" d="M3 1h2v1h2v2h3v2h3v1h2v2h-2v1h-3v2H7v2H5v1H3z"/>
+            </svg>
+          </button>
+          <button class="frame" id="sound" aria-label="Mute" title="Mute (M)">
+            <svg viewBox="0 0 18 16" aria-hidden="true">
+              <path d="M1 5h3V4h1V3h2V1h2v14H7v-2H5v-1H4v-1H1z"/>
+              <path id="waves" d="M11 5h1v1h1v4h-1v1h-1zm2-3h2v2h1v2h1v4h-1v2h-1v2h-2v-2h1v-2h1V6h-1V4h-1z"/>
+              <path id="mute-icon" d="M11 5h2v2h2V5h2v2h-2v2h2v2h-2V9h-2v2h-2V9h2V7h-2z"/>
+            </svg>
+          </button>
+        </div>
+        <button class="frame" id="help">
+          <svg viewBox="0 0 20 14" aria-hidden="true">
+            <path fill-rule="evenodd" d="M0 1h20v12H0zM2 3v8h16V3z"/>
+            <path d="M3 4h2v2H3zm4 0h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zM3 8h2v2H3zm4 0h6v2H7zm8 0h2v2h-2z"/>
+          </svg>
+          Controls
+        </button>
+      </aside>
+    </div>
+
+    <nav aria-label="Touch controls">
+      <button class="frame" data-action="hold">Hold</button>
+      <button class="frame" data-action="ccw" aria-label="Rotate left">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#turn"/></svg>
+      </button>
+      <button class="frame" data-action="cw" aria-label="Rotate right">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path id="turn" d="M1 6h2V4h2V2h7V0h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1V5H6v1H5v1H4v4h1v1h1v1h5v2H5v-1H3v-2H1z"/>
+        </svg>
+      </button>
+      <button class="frame" data-action="drop">Drop</button>
+      <button class="frame" data-action="left" aria-label="Move left">←</button>
+      <button class="frame" data-action="soft" aria-label="Soft drop">↓</button>
+      <button class="frame" data-action="right" aria-label="Move right">→</button>
+    </nav>
+    <div role="status" id="announcement"></div>
+  </main>
+
+  <dialog aria-labelledby="controls-title" class="frame">
+    <h2 id="controls-title">Controls</h2>
+    <p>Fill rows to clear them. Each star in a cleared row is worth 250 extra points per level.</p>
+    <dl>
+      <dt>Move</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd>
+      <dt>Rotate right</dt><dd><kbd>↑</kbd> <kbd>X</kbd></dd>
+      <dt>Rotate left</dt><dd><kbd>Z</kbd> <kbd>Left Ctrl</kbd></dd>
+      <dt>Soft drop</dt><dd><kbd>↓</kbd></dd>
+      <dt>Hard drop</dt><dd><kbd>Space</kbd></dd>
+      <dt>Hold</dt><dd><kbd>C</kbd></dd>
+      <dt>Pause</dt><dd><kbd>P</kbd> <kbd>Esc</kbd></dd>
+      <dt>Sound</dt><dd><kbd>M</kbd></dd>
+      <dt>Restart after game over</dt><dd><kbd>R</kbd></dd>
+    </dl>
+    <form method="dialog"><button class="frame">Back to game</button></form>
+  </dialog>
+</body>
+</html>

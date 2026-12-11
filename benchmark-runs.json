@@ -5847,6 +5847,55 @@
         ],
         "note": "Later notification turns (through turn 2) are not part of this figure; after them the windows read 5-hour 17%, Weekly 95% at 21:34:56Z. The independent gpt-6.1-sol xhigh review (native session `01a26708-3d87-7133-8765-4672ba86484b`) used 5-hour 17→2% (-15 points), Weekly 95→96% (1 points); that is not part of the tested agent's figure."
       }
+    },
+    {
+      "id": "gpt-6.3-astra-high",
+      "label": "GPT-6.3 Astra (high)",
+      "order": 1230,
+      "project_dir": "gpt-6.3-astra-high",
+      "harness": "t3_codex",
+      "harness_label": "T3 Code / Codex",
+      "provider": "codex",
+      "provider_label": "Codex",
+      "model": "gpt-6.3-astra",
+      "session_id": "01a26720-86bd-7213-81ca-9027e3f4ef98",
+      "t3_thread_id": "mcp:launch:3a511b3bd7e20a089c5d0c223a94897136afd4d5ac58d57a4d594d7bec4e7119",
+      "expected_cwd": "/Users/david/tetris-bench/runs/b4d7a08211ce/tetris",
+      "expected_cwd_basename": "tetris",
+      "reasoning_variant": "high",
+      "web": "open",
+      "cutoff": {
+        "through_user_message": 1,
+        "exclude_inter_message_wait": true
+      },
+      "overhead": {
+        "kind": "unknown"
+      },
+      "spec": {
+        "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "commit": "71b448b596e1597bf24c77ad3f2ff4c75a577e28",
+        "modified": false
+      },
+      "subscription_quota": {
+        "provider": "Codex",
+        "plan": "plus",
+        "source": "the `rate_limits` snapshots in the tested agent's native Codex session log (30 snapshots in turn 1, 22:02:00Z to 22:11:03Z)",
+        "windows": [
+          {
+            "name": "5-hour",
+            "window_minutes": 300,
+            "used_percent_start": 3.0,
+            "used_percent_end": 11.0
+          },
+          {
+            "name": "Weekly",
+            "window_minutes": 10080,
+            "used_percent_start": 96.0,
+            "used_percent_end": 98.0
+          }
+        ],
+        "note": ""
+      }
     }
   ]
 }
