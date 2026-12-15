@@ -32,3 +32,24 @@ findings and unsampled implementations still need the broader census.
 - [ ] **Optional: checklists for the judgement criteria** (tests, code,
       simplicity, UX), which cause most of the 0.78 mean gap between
       auditors.
+
+## Restore dropped spaces in earlier Sol review text
+
+Sol reviewers dropped the space before numbers ("scores128 rather than28",
+"canonical10x20 Tetris engine with20 hidden rows"). The DeepSeek V4.1 Flash
+1214 entries were fixed on December 15, 2026, and
+[AGENTS.md](AGENTS.md#required-independent-reviewer) now requires a proofread
+before committing. On that date about 51 earlier `ranking.json` entries (GPT-6.x
+Terra, Sol and Astra, MiniMax, GLM, SubQ, Gemini 4 Neon and others) and about
+30 `.audit/*-review.md` files still had the pattern.
+
+- [ ] Fix `ranking.json` summaries and bug text, the matching `RANKING.md`
+      sections and `.audit/README.md` with the same rules: a space between a
+      word and a number, after a comma before a word, and before a coordinate
+      such as `at (6,-1)`. Leave links, code spans, coordinates and sizes
+      such as `10x20` alone. Review the diff by hand, and do not change scores
+      or findings.
+- [ ] Fix the review files, then update each review file's `sha256` in its
+      evidence JSON.
+- [ ] Trim audit-process notes from any `summary` that has them (the GPT-6.3
+      Astra max summary, for example).

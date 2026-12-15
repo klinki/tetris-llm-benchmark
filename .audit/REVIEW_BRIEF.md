@@ -48,4 +48,6 @@ DELIVERABLES (repo, existing naming/layout; <slug> is the model and its efforts,
 5. ranking.json `entries` for each run in exactly the existing schema: {"run_id":..,"audited":"YYYY-MM-DD","scores":{"correctness":..,"tests":..,"code":..,"simplicity":..,"browser_ux":..},"bugs":[{"severity":..,"title":..,"detail":..}],"summary":".."}. Then run `python3 scripts/benchmark.py render` and `python3 scripts/benchmark.py verify`; both must pass.
 Do NOT change benchmark-runs.json, pricing.json, STATISTICS.md, commit, push, open PRs, archive projects, or generate/rerun any model.
 
+WRITING: Put a space between a word and a number ("scores 128 rather than 28", "Revision 1214", "UX 8.5", "all 26 tests"; not "scores128"). Each ranking.json `summary` describes the implementation only, in one line like the existing ones; reviewer, method and evidence notes belong in the review file.
+
 FINAL ANSWER: scores and weighted totals per run, findings lists, your verified model/effort and native session ID, files written, verification results.

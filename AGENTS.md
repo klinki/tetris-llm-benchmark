@@ -47,6 +47,13 @@ Before publishing final scores or archiving a completed run project:
    performs step 2 and records the reviewer's check and quota.
 4. Verify the reports and scores, then archive the dedicated run project and
    read back `archivedAt` as required below.
+5. Before committing, proofread the reviewer's prose in `ranking.json`, its
+   `RANKING.md` sections, its `.audit/README.md` section and the review file.
+   Sol reviewers drop the space before numbers ("scores128 rather than28",
+   "Revision1214", "UX8.5") and have appended audit-process notes to a run's
+   `summary`, which must describe only the implementation. Fix the prose
+   without changing scores or findings. Editing the review file changes its
+   recorded `sha256` in the evidence JSON, so update that too.
 
 If the required reviewer cannot run, leave the quality audit pending and report
 the blocker. Do not describe the benchmark as fully reviewed or complete.
