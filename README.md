@@ -152,6 +152,7 @@ remain recorded completion steps.
 | 125 | [Beam (low)](beam-free-low/STATISTICS.md) | `beam-free` | `low` | T3 Code / OpenCode | **2.95** | 82,729 | — | 16.402s | Basic falling blocks; missing hold/ghost/next/SRS, incomplete scoring, wrong gravity and broken restart |
 | — | [DeepSeek V4.1 Flash 1214 (low)](deepseek-v4.1.1214-flash-low/STATISTICS.md) | `deepseek-v4.1-flash` | `low` | T3 Code / OpenCode | Pending | 645,171 | $0.03 | 6m 56.921s | Not ranked yet |
 | — | [DeepSeek V4.1 Flash 1214 (high)](deepseek-v4.1.1214-flash-high/STATISTICS.md) | `deepseek-v4.1-flash` | `high` | T3 Code / OpenCode | Pending | 977,217 | $0.04 | 8m 21.294s | Not ranked yet |
+| — | [DeepSeek V4.1 Flash 1214 (max)](deepseek-v4.1.1214-flash-max/STATISTICS.md) | `deepseek-v4.1-flash` | `max` | T3 Code / OpenCode | Pending | 2,777,504 | $0.08 | 20m 23.291s | Not ranked yet |
 
 **† Claude Opus 5.5 (medium, original):** Kept as a reference. This original medium run worked inside the benchmark repository and read its README, including the results table with other runs' scores and main defects, before implementing; it may have realized it was being rated, so it is not an independent comparison. The isolated re-run, Claude Opus 5.5 (medium), is the comparable medium result.
 

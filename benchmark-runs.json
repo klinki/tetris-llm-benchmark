@@ -6064,6 +6064,35 @@
         "commit": "fe560dff2349d638d74c91517e1a375cce580f99",
         "modified": false
       }
+    },
+    {
+      "id": "deepseek-v4.1.1214-flash-max",
+      "label": "DeepSeek V4.1 Flash 1214 (max)",
+      "order": 1280,
+      "project_dir": "deepseek-v4.1.1214-flash-max",
+      "harness": "t3_opencode",
+      "harness_label": "T3 Code / OpenCode",
+      "provider": "opencode-go",
+      "provider_label": "opencode-go",
+      "model": "deepseek-v4.1-flash",
+      "session_id": "ses_d86555c02ffe5NgfKjIlYWcJkM",
+      "t3_thread_id": "thread:project:6eb8aec9-f345-4632-9844-0b19389ff7de:eb9b3c09-9d89-492c-8fc3-a5ef0dd3a023",
+      "expected_cwd": "/Users/david/tetris-bench/runs/648331558f8d/tetris",
+      "expected_cwd_basename": "tetris",
+      "reasoning_variant": "max",
+      "web": "open",
+      "cutoff": {
+        "through_user_message": 1,
+        "exclude_inter_message_wait": true
+      },
+      "overhead": {
+        "kind": "unknown"
+      },
+      "spec": {
+        "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "commit": "69eeebd910ac3271d0024c61f74aae3dd9bab3e9",
+        "modified": false
+      }
     }
   ]
 }
