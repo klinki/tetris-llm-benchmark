@@ -15,7 +15,8 @@ After the review finishes, record it with:
 python3 scripts/benchmark.py audit-record .audit/<slug>-review.md <run ids…> --session <reviewer native session>
 ```
 
-Then run `verify`, `site` and `npm run -s check:site`, commit, and settle the
+Then run `verify`, `node .audit/verify-ranking.mjs` (CI runs both), `site`
+and `npm run -s check:site`, commit, and settle the
 review thread.
 
 ---
@@ -45,7 +46,7 @@ DELIVERABLES (repo, existing naming/layout; <slug> is the model and its efforts,
 2. .audit/run-<slug>-audit.py plus its .mjs/.cjs probes, and .audit/<slug>-evidence.json with recorded outcomes and file hashes.
 3. In evidence JSON and review header, record your ACTUAL model and effort read from your own native Codex session `turn_context` (your own rollout in ~/.codex/sessions only) and your native session ID.
 4. A section for these runs in .audit/README.md in the style of existing sections.
-5. ranking.json `entries` for each run in exactly the existing schema: {"run_id":..,"audited":"YYYY-MM-DD","scores":{"correctness":..,"tests":..,"code":..,"simplicity":..,"browser_ux":..},"bugs":[{"severity":..,"title":..,"detail":..}],"summary":".."}. Then run `python3 scripts/benchmark.py render` and `python3 scripts/benchmark.py verify`; both must pass.
+5. ranking.json `entries` for each run in exactly the existing schema: {"run_id":..,"audited":"YYYY-MM-DD","scores":{"correctness":..,"tests":..,"code":..,"simplicity":..,"browser_ux":..},"bugs":[{"severity":..,"title":..,"detail":..}],"summary":".."}. Update the implementation count in RANKING.md's introduction ("This ranking evaluates N implementations") to the new number of ranked rows. Then run `python3 scripts/benchmark.py render`, `python3 scripts/benchmark.py verify` and `node .audit/verify-ranking.mjs`; all must pass.
 Do NOT change benchmark-runs.json, pricing.json, STATISTICS.md, commit, push, open PRs, archive projects, or generate/rerun any model.
 
 WRITING: Put a space between a word and a number ("scores 128 rather than 28", "Revision 1214", "UX 8.5", "all 26 tests"; not "scores128"). Each ranking.json `summary` describes the implementation only, in one line like the existing ones; reviewer, method and evidence notes belong in the review file.
