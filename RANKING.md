@@ -5134,16 +5134,16 @@ No generation/accounting metric affects the score.
 
 ## December 15, 2026 — DeepSeek V4.1 Flash 1214 low / high
 
-Independently reviewed by GPT-6.1 Sol xhigh, in low → high order. Revision1214
-comes from the December15 T3 model-catalog label; provider/model ID remains
+Independently reviewed by GPT-6.1 Sol xhigh, in low → high order. Revision 1214
+comes from the December 15 T3 model-catalog label; provider/model ID remains
 `opencode-go/deepseek-v4.1-flash`. The [paired review](.audit/deepseek-v41-1214-low-high-review.md)
-records all delivered files, disposable locked builds, unchanged13/16 own
+records all delivered files, disposable locked builds, unchanged 13/16 own
 passes, identical Node/desktop/phone probes and verified native reviewer settings.
-All125 previous entries retain identical scores and findings.
+All 125 previous entries retain identical scores and findings.
 
 ### 41. DeepSeek V4.1 Flash 1214 (low) — 8.25
 
-Correctness8.0, tests7.5, code9.0, simplicity9.0, browser UX8.5. Four minors:
+Correctness 8.0, tests 7.5, code 9.0, simplicity 9.0, browser UX 8.5. Four minors:
 stale hard-drop T-spin credit; missing perfect-clear bonuses; fresh lock budget
 after a real upward kick returns above the old lowest row; disappearing hidden
 cells/missed whole-hidden lock-out. Canonical states, all kick tables and ordinary
@@ -5152,7 +5152,7 @@ is unscored under the existing Sol calibration.
 
 ### 70. DeepSeek V4.1 Flash 1214 (high) — 7.65
 
-Correctness7.0, tests6.5, code9.0, simplicity9.0, browser UX8.5. One grouped
+Correctness 7.0, tests 6.5, code 9.0, simplicity 9.0, browser UX 8.5. One grouped
 scoring major: missing zero-line spins, stale travelled-spin credit and wrong
 B2B Tetris-PC bonus. Three minors: lifted/contact lock clocks; disappearing
 hidden cells/missed visible-boundary lock-out; Game Over overlay remains after
@@ -5163,7 +5163,7 @@ R resets the engine. Full/mini clears, ordinary PCs and every SRS table pass.
 | Requirement | low | high |
 |---|:---:|:---:|
 | Browser starts; TypeScript; no runtime dependencies | ✅ | ✅ |
-| Seven shapes/colors; all28 SRS states/48 kick lists/672 actual rotations | ✅ | ✅ |
+| Seven shapes/colors; all 28 SRS states/48 kick lists/672 actual rotations | ✅ | ✅ |
 | Left/right; Up/X CW; Z/Left Ctrl CCW; drops; C hold | ✅ | ✅ |
 | Seven-bag; ghost; hold/next queue | ✅ | ✅ |
 | Lock delay and retained/reset budgets | ◐ | ◐ |
@@ -5182,17 +5182,17 @@ actual outcomes, calibrated scores, unchanged delivery hashes and coverage limit
 ## December 15, 2026 — DeepSeek V4.1 Flash 1214 max
 
 The [independent GPT-6.1 Sol xhigh review](.audit/deepseek-v41-1214-max-review.md)
-records revision1214 from the supplied December15 T3 catalog label,
+records revision 1214 from the supplied December 15 T3 catalog label,
 unchanged provider/model `opencode-go/deepseek-v4.1-flash`. Fresh locked
-build and all26 unchanged own tests pass. Node and both Chromium sizes
-produce identical engine outcomes. All127 earlier entries retain
+build and all 26 unchanged own tests pass. Node and both Chromium sizes
+produce identical engine outcomes. All 127 earlier entries retain
 identical scores and findings; numerical headings follow the new ranking.
 
 ### 45. DeepSeek V4.1 Flash 1214 (max) — 8.15
 
-Correctness7.5, own tests8.0, code9.0, simplicity9.0, browser UX8.5.
+Correctness 7.5, own tests 8.0, code 9.0, simplicity 9.0, browser UX 8.5.
 One grouped scoring major: zero-distance Space loses valid full/mini spin
-credit and a chained Tetris-PC uses8000 instead of3200 bonus. Two minors:
+credit and a chained Tetris-PC uses 8000 instead of 3200 bonus. Two minors:
 spent lock clocks/reset allowances renew after leaving support/lifted descent;
 above-top minos disappear and wholly hidden lock-out is absent. Ordinary
 scoring/PCs, timed spins, canonical SRS, gravity, soft entry, stationary
@@ -5204,7 +5204,7 @@ calibration, own-suite/category rationale and coverage limits.
 | Requirement | max |
 |---|:---:|
 | Browser starts; TypeScript; no runtime dependencies | ✅ |
-| Seven shapes/colors; all28 SRS states/48 kick lists/672 actual rotations | ✅ |
+| Seven shapes/colors; all 28 SRS states/48 kick lists/672 actual rotations | ✅ |
 | Left/right; Up/X CW; Z/Left Ctrl CCW; drops; C hold | ✅ |
 | Seven-bag; ghost; hold/next queue | ✅ |
 | Lock delay and retained/reset budgets | ◐ |
@@ -5216,8 +5216,8 @@ calibration, own-suite/category rationale and coverage limits.
 | Phone width/layout usable with physical keys and scrolling | ✅ |
 
 [Evidence](.audit/deepseek-v41-1214-max-evidence.json) pins native reviewer
-model/effort/session and own thread metadata/link,15 unchanged delivery
-hashes (STATISTICS excluded), fresh workflows,100 live bags, all kick indices,
+model/effort/session and own thread metadata/link, 15 unchanged delivery
+hashes (STATISTICS excluded), fresh workflows, 100 live bags, all kick indices,
 advanced scoring/clocks/hidden controls, eight inspected screenshots and
 complete owned-process/copy/log/PNG cleanup. Reviewer quota recording and
 isolated run-project archival remain with the orchestrator.

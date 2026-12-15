@@ -4440,22 +4440,22 @@
         {
           "severity": "minor",
           "title": "Travelling hard drop retains stale T-spin credit",
-          "detail": "A real CW then fourteen-row hard drop scores128 rather than28; the mini-single variant scores228 rather than128. Zero-travel and manual-soft controls distinguish stale history."
+          "detail": "A real CW then fourteen-row hard drop scores 128 rather than 28; the mini-single variant scores 228 rather than 128. Zero-travel and manual-soft controls distinguish stale history."
         },
         {
           "severity": "minor",
           "title": "Perfect clears receive no bonus",
-          "detail": "Empty-board1/2/3/4-line clears score100/300/500/800 instead of900/1500/2300/2800. Tetris/no-clear/Tetris-PC totals2000 instead of5200, excluding drop points."
+          "detail": "Empty-board 1/2/3/4-line clears score 100/300/500/800 instead of 900/1500/2300/2800. Tetris/no-clear/Tetris-PC totals 2000 instead of 5200, excluding drop points."
         },
         {
           "severity": "minor",
           "title": "Lifted descent erases exhausted lock state above the previous lowest row",
-          "detail": "After15 shifts and490ms, a real L fourth kick lifts from origin15 to13. Descent to14 clears lock490/resets15 to0/0 and grants500ms rather than the retained10ms."
+          "detail": "After 15 shifts and 490ms, a real L fourth kick lifts from origin 15 to 13. Descent to 14 clears lock 490/resets 15 to 0/0 and grants 500ms rather than the retained 10ms."
         },
         {
           "severity": "minor",
           "title": "Hidden lock cells disappear and whole-hidden lock-out is absent",
-          "detail": "A reachable T third kick at(6,-1) locks only3 of4 minos, leaving5 stored cells instead of6. Wholly hidden O(7,-2), open next I, silently disappears and continues instead of lock-out."
+          "detail": "A reachable T third kick at (6,-1) locks only 3 of 4 minos, leaving 5 stored cells instead of 6. Wholly hidden O(7,-2), open next I, silently disappears and continues instead of lock-out."
         }
       ],
       "summary": "Canonical SRS and broad own tests; stale hard-drop spin credit, missing PC bonuses, lifted-clock renewal and hidden-lock loss"
@@ -4474,17 +4474,17 @@
         {
           "severity": "major",
           "title": "Spin history, zero-line spins and chained perfect-clear scoring are incomplete",
-          "detail": "Zero-travel/timed mini/full zero-line spins score0/0 rather than100/400. A fifteen-row rotated mini-single scores230 rather than130. B2B Tetris-PC chain totals4000 rather than5200; ordinary PCs and full/mini clears otherwise work. One grouped scoring major."
+          "detail": "Zero-travel/timed mini/full zero-line spins score 0/0 rather than 100/400. A fifteen-row rotated mini-single scores 230 rather than 130. B2B Tetris-PC chain totals 4000 rather than 5200; ordinary PCs and full/mini clears otherwise work. One grouped scoring major."
         },
         {
           "severity": "minor",
           "title": "Lifted descent renews spent lock state and contact counts airborne time",
-          "detail": "Real L fourth kick with lock490/resets15 descends above the previous low and resets to lock1/resets0, granting499ms instead of10.100ms contact partitions lock1400ms instead of1500ms. One clock-policy group."
+          "detail": "Real L fourth kick with lock 490/resets 15 descends above the previous low and resets to lock 1/resets 0, granting 499ms instead of 10ms. 100ms contact partitions lock 1400ms instead of 1500ms. One clock-policy group."
         },
         {
           "severity": "minor",
           "title": "Partial hidden cells disappear and whole-hidden lock-out uses the wrong boundary",
-          "detail": "Reachable T(6,-1) loses one mino, leaving5 rather than6 cells. O(6,-1) is entirely above visible native row1 but continues; the loss test checks y<0 instead of the visible boundary."
+          "detail": "Reachable T(6,-1) loses one mino, leaving 5 rather than 6 cells. O(6,-1) is entirely above visible native row 1 but continues; the loss test checks y<0 instead of the visible boundary."
         },
         {
           "severity": "minor",
@@ -4508,20 +4508,20 @@
         {
           "severity": "major",
           "title": "Zero-distance hard drop loses spins and chained perfect clears are overpaid",
-          "detail": "Real rotated zero-travel mini/full Space locks score0/0 (single100/100), expected100/400 (single200/800); timed controls pass, including fourth/fifth kicks and full double/triple. Hard-drop loss also breaks spin B2B. Tetris/no-clear/Tetris-PC totals10000 instead of5200 excluding drop points: PC bonus8000 instead of3200. One grouped scoring major; positive-travel history and ordinary PCs pass."
+          "detail": "Real rotated zero-travel mini/full Space locks score 0/0 (single 100/100), expected 100/400 (single 200/800); timed controls pass, including fourth/fifth kicks and full double/triple. Hard-drop loss also breaks spin B2B. Tetris/no-clear/Tetris-PC totals 10000 instead of 5200 excluding drop points: PC bonus 8000 instead of 3200. One grouped scoring major; positive-travel history and ordinary PCs pass."
         },
         {
           "severity": "minor",
           "title": "Leaving support erases exhausted lock time and lifted descent renews the allowance too early",
-          "detail": "O0(0,12),supports(0,14),(1,14),15 shifts,400ms,Right,50ms,Left: actual500ms after same-height return, expected100ms. Real fourth L kick with clock490/resets15 immediately clears the clock, then descent from13 to14 above old lowest15 renews resets0; remaining500ms instead of10. Both actual-key browser views agree. One retained-clock/budget group; ordinary15-reset cap and genuine lower-floor renewal pass."
+          "detail": "O0 (0,12), supports (0,14), (1,14), 15 shifts, 400ms, Right, 50ms, Left: actual 500ms after same-height return, expected 100ms. Real fourth L kick with clock 490/resets 15 immediately clears the clock, then descent from 13 to 14 above old lowest 15 renews resets 0; remaining 500ms instead of 10. Both actual-key browser views agree. One retained-clock/budget group; ordinary 15-reset cap and genuine lower-floor renewal pass."
         },
         {
           "severity": "minor",
           "title": "Above-top lock cells disappear and wholly hidden lock-out is absent",
-          "detail": "Reachable real T third kick at(6,-1) locks only3 minos, leaving5 stored cells instead of6. Wholly hidden O(7,-2),support(7,0),open next I disappears and continues instead of lock-out. Both real-key views agree; ordinary blocked spawn and R restart pass."
+          "detail": "Reachable real T third kick at (6,-1) locks only 3 minos, leaving 5 stored cells instead of 6. Wholly hidden O(7,-2), support (7,0), open next I disappears and continues instead of lock-out. Both real-key views agree; ordinary blocked spawn and R restart pass."
         }
       ],
-      "summary": "Playable canonical10x20 Tetris with complete SRS, tested timed-spin/base scoring and26 own passes; grouped zero-travel Space-spin/B2B-PC errors, retained lock clocks and hidden-cell loss. Independent native-verified Sol6.1 xhigh audit; preserved delivery, identical Node/served Chromium evidence and cleaned temporary workflows."
+      "summary": "Playable canonical 10x20 Tetris with complete SRS, tested timed-spin/base scoring and 26 passing own tests; grouped zero-travel Space-spin/B2B-PC errors, retained lock clocks and hidden-cell loss"
     }
   ]
 }

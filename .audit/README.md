@@ -5,21 +5,21 @@ This directory contains the reproducible, repository-safe parts of the audit beh
 ## DeepSeek V4.1 Flash 1214 low / high — December 15, 2026
 
 The [independent GPT-6.1 Sol xhigh review](deepseek-v41-1214-low-high-review.md)
-scores low **8.25** (8/7.5/9/9/8.5;4 minor), then high **7.65**
-(7/6.5/9/9/8.5;1 grouped scoring major,3 minor). Both fresh locked builds
-and unchanged13/16 own cases pass. Both have canonical SRS. Low retains
+scores low **8.25** (8/7.5/9/9/8.5; 4 minor), then high **7.65**
+(7/6.5/9/9/8.5; 1 grouped scoring major, 3 minor). Both fresh locked builds
+and unchanged 13/16 own cases pass. Both have canonical SRS. Low retains
 stale hard-drop spin credit, omits PC bonuses and loses hidden cells/lock-out;
 high has grouped zero-spin/history/B2B-PC errors, hidden-boundary loss and
 a stale restart overlay. Both renew exhausted clocks after a real upward
 kick/descent above the previous low; high also counts airborne contact time.
-Revision1214 is identified from the supplied December15 T3 catalog label.
-All125 earlier ranking entries keep identical scores and findings.
+Revision 1214 is identified from the supplied December 15 T3 catalog label.
+All 125 earlier ranking entries keep identical scores and findings.
 
 [Evidence](deepseek-v41-1214-low-high-evidence.json) records actual reviewer
-model/effort/native session and own T3 thread metadata/link,24 unchanged
-file hashes (STATISTICS excluded), fresh workflows,100 live bags per run,
+model/effort/native session and own T3 thread metadata/link, 24 unchanged
+file hashes (STATISTICS excluded), fresh workflows, 100 live bags per run,
 28 states/48 ordered kick lists/672 actual rotations per run, all kick
-indices0..4, scoring incl. fifth-kick triple/HD-SPIN-1/PC1–4, full clocks/
+indices 0..4, scoring incl. fifth-kick triple/HD-SPIN-1/PC1–4, full clocks/
 hidden/restart controls and identical Node/served Chromium engine outcomes.
 Sixteen final full-page desktop/390×844 PNGs were inspected and deleted.
 
@@ -32,7 +32,7 @@ python3 .audit/run-deepseek-v41-1214-low-high-audit.py --offline --review
 [engine](deepseek-v41-1214-low-high-audit.mjs),
 [browser](deepseek-v41-1214-low-high-browser.cjs). `--engine-only`/`--effort`
 allow focused replays; `--record` refreshes observations. Installed Chromium
-only; delivered PORT environment setting on free41000–49999 ports, no
+only; delivered PORT environment setting on free 41000–49999 ports, no
 implementation changes, full owned-process/copy/log/PNG cleanup. Reviewer
 quota recording and dedicated run-project archival remain with the orchestrator.
 
@@ -41,17 +41,17 @@ quota recording and dedicated run-project archival remain with the orchestrator.
 
 The [independent GPT-6.1 Sol xhigh review](deepseek-v41-1214-max-review.md)
 scores max **8.15** (7.5/8/9/9/8.5; one grouped scoring major, two minors).
-Fresh locked build and unchanged26/26 own tests pass. Space drops zero
-rows but loses valid full/mini spin credit; B2B Tetris-PC bonus is8000
-instead of3200. Exhausted lock clocks renew after leaving support/lifted
+Fresh locked build and unchanged 26/26 own tests pass. Space drops zero
+rows but loses valid full/mini spin credit; B2B Tetris-PC bonus is 8000
+instead of 3200. Exhausted lock clocks renew after leaving support/lifted
 descent, and above-top minos disappear with no wholly hidden lock-out.
 Canonical SRS, timed spins, ordinary scoring/PCs, gravity, soft entry and
-visible restart pass. Revision1214 follows the supplied December15 T3
-catalog label. All127 earlier entries retain identical data.
+visible restart pass. Revision 1214 follows the supplied December 15 T3
+catalog label. All 127 earlier entries retain identical data.
 
 [Evidence](deepseek-v41-1214-max-evidence.json) records actual reviewer
-model/effort/native session and own thread metadata/link,15 unchanged
-file hashes (STATISTICS excluded), fresh workflows,100 live bags,
+model/effort/native session and own thread metadata/link, 15 unchanged
+file hashes (STATISTICS excluded), fresh workflows, 100 live bags,
 28 states/48 ordered kick lists/672 actual rotations selecting every kick,
 scoring incl. timed fourth/fifth-kick/full-triple controls and HD-SPIN-1,
 complete lock/hidden/restart controls, identical Node/served Chromium
@@ -66,7 +66,7 @@ python3 .audit/run-deepseek-v41-1214-max-audit.py --offline --review
 [engine](deepseek-v41-1214-max-audit.mjs),
 [browser](deepseek-v41-1214-max-browser.cjs). `--engine-only` skips Chromium;
 `--record` refreshes observations. Installed Chromium only; delivered PORT
-setting on free41000–49999 ports, no implementation changes, full owned
+setting on free 41000–49999 ports, no implementation changes, full owned
 browser/server/copy/log/PNG cleanup. Reviewer quota recording and dedicated
 run-project archival remain with the orchestrator.
 
