@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tetris</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./dist/main.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <h1>TETRIS</h1>
+        <div class="stats" aria-live="polite">
+          <div class="stat">
+            <span class="stat-label">Score</span>
+            <span id="score" class="stat-value">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Level</span>
+            <span id="level" class="stat-value">1</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Lines</span>
+            <span id="lines" class="stat-value">0</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="game">
+        <aside class="panel left">
+          <section class="box">
+            <h2>Hold</h2>
+            <canvas id="hold" aria-label="Held piece"></canvas>
+          </section>
+          <section class="box controls">
+            <h2>Controls</h2>
+            <ul>
+              <li><kbd>←</kbd><kbd>→</kbd><span>Move</span></li>
+              <li><kbd>↑</kbd><kbd>X</kbd><span>Rotate CW</span></li>
+              <li><kbd>Z</kbd><kbd>Ctrl</kbd><span>Rotate CCW</span></li>
+              <li><kbd>↓</kbd><span>Soft drop</span></li>
+              <li><kbd>Space</kbd><span>Hard drop</span></li>
+              <li><kbd>C</kbd><span>Hold</span></li>
+              <li><kbd>P</kbd><span>Pause</span></li>
+              <li><kbd>R</kbd><span>Restart</span></li>
+            </ul>
+          </section>
+        </aside>
+
+        <section class="board-wrap">
+          <canvas id="board" aria-label="Tetris board"></canvas>
+          <div id="overlay" class="overlay hidden" role="status">
+            <div class="overlay-card">
+              <h2 id="overlay-title">Paused</h2>
+              <p id="overlay-text">Press P to resume</p>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel right">
+          <section class="box">
+            <h2>Next</h2>
+            <canvas id="next" aria-label="Next pieces"></canvas>
+          </section>
+        </aside>
+      </main>
+    </div>
+  </body>
+</html>

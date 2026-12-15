@@ -1,0 +1,15 @@
+{
+  "name": "tetris",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Guideline-compliant browser Tetris implemented in TypeScript",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node server.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
