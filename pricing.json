@@ -142,7 +142,7 @@
       "prices": {"input": 0.15, "cache_read": 0.003, "cache_write": null, "output": 0.60},
       "evidence": "official",
       "source": "https://api-docs.deepseek.com/quick_start/pricing/",
-      "note": "Off-peak rate. Weekday peak hours (01:00-04:00 and 06:00-10:00 UTC) cost double; the October 24, 2026 runs ran on a Saturday, which is off-peak all day."
+      "note": "Off-peak rate. Weekday peak hours (01:00-04:00 and 06:00-10:00 UTC) cost double; the October 24, 2026 runs ran on a Saturday, which is off-peak all day. Revision 1214 (December 14, 2026) kept these rates, checked on the pricing page on December 15, 2026; its runs ran 12:09-12:46 UTC on Tuesday, December 15, which is off-peak."
     },
     "claude-opus-5-5": {
       "label": "Claude Opus 5.5",
