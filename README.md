@@ -196,7 +196,8 @@ the [Muse contributor audit](.audit/muse-review.md) for the five independent
 from reference-assisted `muse-spark-1.3-medium`), the
 [GLM audit](.audit/glm-review.md) for GLM-5.3-Flash (low, high and max), the
 [DeepSeek V4.1 audit](.audit/deepseek-v41-review.md) for DeepSeek V4.1 Flash
-(low, high and max), the [GPT-6 Luna audit](.audit/gpt6-luna-review.md)
+1017 (low, high and max), the [DeepSeek V4.1 Flash 1214 audits](.audit/deepseek-v41-1214-low-high-review.md)
+for low and high and the [max audit](.audit/deepseek-v41-1214-max-review.md), the [GPT-6 Luna audit](.audit/gpt6-luna-review.md)
 for all five `gpt-6-luna-*` efforts (including medium's non-building delivery
 and xhigh's broken bag-test fixture), the
 [GPT-5.6 Luna audit](.audit/gpt56-luna-review.md) for all five
@@ -288,6 +289,11 @@ then version (newest first). [`pricing.json`](pricing.json) gives the order: its
 alphabetically and unattributed stealth models last, each family with its
 tiers strongest first; every model entry names its `family`, `tier`, and
 `version`, and `verify` rejects one whose family or tier is not listed.
+When a provider serves a new snapshot under the same model ID, the entry lists
+dated `revisions`, each with its own `label` and `version`. A run belongs to the
+revision in effect when it started, so the filter and charts treat each snapshot
+as its own model and `import` labels new runs with it: `opencode-go/deepseek-v4.1-flash`
+is DeepSeek V4.1 Flash 1017 from October 17, 2026 and 1214 from December 14, 2026.
 
 The page generator is [`scripts/results_site.py`](scripts/results_site.py); the
 charts and styles are in [`site/assets`](site/assets).

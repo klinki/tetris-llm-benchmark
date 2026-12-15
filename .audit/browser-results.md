@@ -797,7 +797,7 @@ Observed result:
 
 The audit exercised the required keyboard inputs: horizontal movement, clockwise rotation through both Up and X, counter-clockwise rotation through Z and Left Control, soft drop, hard drop, and hold. Earlier cohorts additionally confirmed the game-over restart binding by source review because reaching top-out through UI play would make the comparison timing-dependent. The Sonnet, Gemini high and Muse contributor passes use deterministic blocked-spawn fixtures to exercise real R restart.
 
-## DeepSeek V4.1 Flash (low, high, max)
+## DeepSeek V4.1 Flash 1017 (low, high, max)
 
 Audited **2026-10-24**, Playwright skill/CLI with installed
 **Chromium 156.0.8078.4**, **1280×800** and **390×844**. All builds, own

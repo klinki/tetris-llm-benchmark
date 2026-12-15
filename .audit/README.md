@@ -1327,7 +1327,7 @@ Only temporary hard-coded port literals change; routes/MIME/app logic stay
 unchanged. Servers use free 41000–49999 ports; processes, browsers and
 copies are cleaned on exit. Physical touch and other browsers remain unverified.
 
-## DeepSeek V4.1 Flash (low, high, max)
+## DeepSeek V4.1 Flash 1017 (low, high, max)
 
 [`deepseek-v41-review.md`](deepseek-v41-review.md) records the independent
 2026-10-24 audits of `deepseek-v4.1-flash-{low,high,max}`: exact findings,

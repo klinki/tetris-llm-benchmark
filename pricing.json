@@ -139,6 +139,10 @@
     "deepseek-v4.1-flash": {
       "label": "DeepSeek V4.1 Flash",
       "family": "DeepSeek", "tier": "Flash", "version": "4.1",
+      "revisions": [
+        {"from": "2026-10-17", "label": "DeepSeek V4.1 Flash 1017", "version": "4.1.1017"},
+        {"from": "2026-12-14", "label": "DeepSeek V4.1 Flash 1214", "version": "4.1.1214"}
+      ],
       "prices": {"input": 0.15, "cache_read": 0.003, "cache_write": null, "output": 0.60},
       "evidence": "official",
       "source": "https://api-docs.deepseek.com/quick_start/pricing/",

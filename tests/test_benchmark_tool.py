@@ -775,6 +775,26 @@ class PricingTests(unittest.TestCase):
         with self.assertRaisesRegex(benchmark.BenchmarkError, "malformed period"):
             self.load({"m": {**entry, "periods": [{"from": "August", "prices": promo, "note": "x"}]}}, [{"id": "a", "model": "m"}])
 
+    def test_a_dated_revision_names_the_snapshot_a_run_used(self) -> None:
+        revisions = [
+            {"from": "2026-10-17", "label": "Flash 1017", "version": "4.1.1017"},
+            {"from": "2026-12-14", "label": "Flash 1214", "version": "4.1.1214"},
+        ]
+        entry = {**self.PRICED, "revisions": revisions}
+        for started, label in [
+            ("2026-10-16T23:59:59Z", self.PRICED["label"]),
+            ("2026-10-24T15:36:19Z", "Flash 1017"),
+            ("2026-12-15T12:09:01Z", "Flash 1214"),
+            (None, self.PRICED["label"]),
+        ]:
+            with self.subTest(started=started):
+                self.assertEqual(benchmark.price_on(entry, started)["label"], label)
+                self.assertEqual(benchmark.price_on(entry, started)["prices"], self.PRICED["prices"])
+        self.assertEqual(benchmark.price_on(entry, "2026-12-15")["version"], "4.1.1214")
+        self.load({"m": entry}, [{"id": "a", "model": "m"}])
+        with self.assertRaisesRegex(benchmark.BenchmarkError, "malformed revision"):
+            self.load({"m": {**entry, "revisions": [{"from": "2026-12-14", "label": "Flash 1214"}]}}, [{"id": "a", "model": "m"}])
+
     def test_every_model_needs_a_listed_family_tier_and_numeric_version(self) -> None:
         run = [{"id": "a", "model": "m"}]
         self.load({"m": self.PRICED}, run)

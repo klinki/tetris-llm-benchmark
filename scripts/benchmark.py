@@ -348,6 +348,12 @@ def load_pricing(root: Path, runs: list[dict[str, Any]]) -> dict[str, Any]:
             raise BenchmarkError(f"pricing.json entry {model} needs a family and tier listed under families")
         if not re.fullmatch(r"(\d+(\.\d+)*)?", str(entry.get("version", "-"))):
             raise BenchmarkError(f"pricing.json entry {model} needs a numeric version, e.g. 5.6 (empty if unknown)")
+        for revision in entry.get("revisions", []):
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(revision.get("from", ""))) or not revision.get("label") \
+                    or not re.fullmatch(r"\d+(\.\d+)*", str(revision.get("version", ""))):
+                raise BenchmarkError(
+                    f"pricing.json entry {model} has a malformed revision: from date, label, and numeric version"
+                )
         if "unpriced" in entry:
             if not entry["unpriced"] or "prices" in entry:
                 raise BenchmarkError(f"pricing.json entry {model} must either give prices or say why it is unpriced")
@@ -377,13 +383,23 @@ def load_pricing(root: Path, runs: list[dict[str, Any]]) -> dict[str, Any]:
     return pricing
 
 
+def in_effect(dated: list[dict[str, Any]], started: str | None) -> dict[str, Any] | None:
+    """The latest dated item that had begun when a run started."""
+    begun = [item for item in dated if started and item["from"] <= started[:10]]
+    return max(begun, key=lambda item: item["from"]) if begun else None
+
+
 def price_on(entry: dict[str, Any], started: str | None) -> dict[str, Any]:
-    """The price entry in effect when a run started: a dated period's prices replace the base prices."""
-    periods = [period for period in entry.get("periods", []) if started and period["from"] <= started[:10]]
-    if not periods:
-        return entry
-    period = max(periods, key=lambda period: period["from"])
-    return {**entry, "prices": period["prices"], "note": f"{entry.get('note', '')} {period['note']}".strip()}
+    """The price entry in effect when a run started.
+
+    A dated period's prices replace the base prices. A dated revision (a provider serving a new
+    snapshot under the same model ID) replaces the label and version, so each snapshot is its own model.
+    """
+    if revision := in_effect(entry.get("revisions", []), started):
+        entry = {**entry, "label": revision["label"], "version": revision["version"]}
+    if period := in_effect(entry.get("periods", []), started):
+        entry = {**entry, "prices": period["prices"], "note": f"{entry.get('note', '')} {period['note']}".strip()}
+    return entry
 
 
 def estimate_cost(tokens: dict[str, int], entry: dict[str, Any]) -> dict[str, Any] | None:
@@ -2310,6 +2326,8 @@ def import_t3_run(
         raise BenchmarkError(
             f"pricing.json has no entry for {identity['model']}. Add its price (or an `unpriced` reason) and import again."
         )
+    # The label of the revision the provider serves today, the day the run was made.
+    price = price_on(price, dt.datetime.now(dt.timezone.utc).isoformat())
     taken = {run["id"] for run in runs} | {path.name for path in root.iterdir()}
     run_id, label, copy = record["slug"], f"{price['label']} ({identity['effort']})", 1
     while run_id in taken:
@@ -2432,6 +2450,7 @@ def import_junie_run(
     price = pricing.get("models", {}).get(model)
     if price is None:
         raise BenchmarkError(f"pricing.json has no entry for {model}. Add its price and import again.")
+    price = price_on(price, dt.datetime.now(dt.timezone.utc).isoformat())
     taken = {run["id"] for run in runs} | {path.name for path in root.iterdir()}
     base = f"{record['slug']}-junie"
     run_id, label, copy = base, f"{price['label']} ({effort}, Junie)", 1
