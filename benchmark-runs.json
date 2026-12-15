@@ -6006,6 +6006,35 @@
         ],
         "note": "Later notification turns (through turn 2) are not part of this figure; after them the windows read Weekly 4% at 23:39:55Z. The independent gpt-6.1-sol xhigh review (native session `01a2677b-be80-7b73-9654-80e4abe3f6e1`) used Weekly 4→7% (3 points); that is not part of the tested agent's figure."
       }
+    },
+    {
+      "id": "deepseek-v4.1.1214-flash-low",
+      "label": "DeepSeek V4.1 Flash 1214 (low)",
+      "order": 1260,
+      "project_dir": "deepseek-v4.1.1214-flash-low",
+      "harness": "t3_opencode",
+      "harness_label": "T3 Code / OpenCode",
+      "provider": "opencode-go",
+      "provider_label": "opencode-go",
+      "model": "deepseek-v4.1-flash",
+      "session_id": "ses_d8664d3eaffek70zC63rddIfSf",
+      "t3_thread_id": "thread:project:6783fe98-8a46-4cb2-b0e8-f5f7c5c247ef:fc6743f2-29bc-49d7-8fec-d1a16d366426",
+      "expected_cwd": "/Users/david/tetris-bench/runs/bf50379cbcb7/tetris",
+      "expected_cwd_basename": "tetris",
+      "reasoning_variant": "low",
+      "web": "open",
+      "cutoff": {
+        "through_user_message": 1,
+        "exclude_inter_message_wait": true
+      },
+      "overhead": {
+        "kind": "unknown"
+      },
+      "spec": {
+        "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "commit": "eae330787157712907af1bc0db6f3c1742a7c5ad",
+        "modified": false
+      }
     }
   ]
 }

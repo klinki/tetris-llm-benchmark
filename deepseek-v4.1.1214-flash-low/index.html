@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tetris</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="playfield" aria-label="Tetris board">
+        <canvas id="board" width="320" height="640"></canvas>
+        <div id="overlay" class="overlay" aria-hidden="true">
+          <p class="overlay-title">Game Over</p>
+          <p class="overlay-hint">Press <kbd>R</kbd> to restart</p>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <header class="brand">
+          <h1>Tetris</h1>
+        </header>
+
+        <section class="panel stats" aria-label="Score">
+          <div class="stat">
+            <span class="label">Score</span>
+            <span id="score" class="value">0</span>
+          </div>
+          <div class="stat">
+            <span class="label">Level</span>
+            <span id="level" class="value">1</span>
+          </div>
+          <div class="stat">
+            <span class="label">Lines</span>
+            <span id="lines" class="value">0</span>
+          </div>
+        </section>
+
+        <div class="preview-row">
+          <section class="panel preview">
+            <h2 class="label">Hold</h2>
+            <canvas id="hold" width="120" height="88"></canvas>
+          </section>
+          <section class="panel preview">
+            <h2 class="label">Next</h2>
+            <canvas id="next" width="120" height="340"></canvas>
+          </section>
+        </div>
+
+        <section class="panel controls" aria-label="Controls">
+          <h2 class="label">Controls</h2>
+          <dl>
+            <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Move</dd></div>
+            <div><dt><kbd>↑</kbd> / <kbd>X</kbd></dt><dd>Rotate CW</dd></div>
+            <div><dt><kbd>Z</kbd> / <kbd>Ctrl</kbd></dt><dd>Rotate CCW</dd></div>
+            <div><dt><kbd>↓</kbd></dt><dd>Soft drop</dd></div>
+            <div><dt><kbd>Space</kbd></dt><dd>Hard drop</dd></div>
+            <div><dt><kbd>C</kbd></dt><dd>Hold</dd></div>
+            <div><dt><kbd>R</kbd></dt><dd>Restart</dd></div>
+          </dl>
+        </section>
+      </aside>
+    </main>
+
+    <script type="module" src="dist/main.js"></script>
+  </body>
+</html>
