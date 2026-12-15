@@ -2,6 +2,41 @@
 
 This directory contains the reproducible, repository-safe parts of the audit behind [`RANKING.md`](../RANKING.md). Generated builds, copied `node_modules` trees, temporary web servers, browser profiles, and timestamped Playwright artifacts are intentionally excluded.
 
+## DeepSeek V4.1 Flash 1214 low / high — December 15, 2026
+
+The [independent GPT-6.1 Sol xhigh review](deepseek-v41-1214-low-high-review.md)
+scores low **8.25** (8/7.5/9/9/8.5;4 minor), then high **7.65**
+(7/6.5/9/9/8.5;1 grouped scoring major,3 minor). Both fresh locked builds
+and unchanged13/16 own cases pass. Both have canonical SRS. Low retains
+stale hard-drop spin credit, omits PC bonuses and loses hidden cells/lock-out;
+high has grouped zero-spin/history/B2B-PC errors, hidden-boundary loss and
+a stale restart overlay. Both renew exhausted clocks after a real upward
+kick/descent above the previous low; high also counts airborne contact time.
+Revision1214 is identified from the supplied December15 T3 catalog label.
+All125 earlier ranking entries keep identical scores and findings.
+
+[Evidence](deepseek-v41-1214-low-high-evidence.json) records actual reviewer
+model/effort/native session and own T3 thread metadata/link,24 unchanged
+file hashes (STATISTICS excluded), fresh workflows,100 live bags per run,
+28 states/48 ordered kick lists/672 actual rotations per run, all kick
+indices0..4, scoring incl. fifth-kick triple/HD-SPIN-1/PC1–4, full clocks/
+hidden/restart controls and identical Node/served Chromium engine outcomes.
+Sixteen final full-page desktop/390×844 PNGs were inspected and deleted.
+
+```sh
+python3 .audit/run-deepseek-v41-1214-low-high-audit.py --offline
+python3 .audit/run-deepseek-v41-1214-low-high-audit.py --offline --review
+```
+
+[Runner](run-deepseek-v41-1214-low-high-audit.py),
+[engine](deepseek-v41-1214-low-high-audit.mjs),
+[browser](deepseek-v41-1214-low-high-browser.cjs). `--engine-only`/`--effort`
+allow focused replays; `--record` refreshes observations. Installed Chromium
+only; delivered PORT environment setting on free41000–49999 ports, no
+implementation changes, full owned-process/copy/log/PNG cleanup. Reviewer
+quota recording and dedicated run-project archival remain with the orchestrator.
+
+
 ## GPT-6.3 Astra max — December 12, 2026
 
 The [independent GPT-6.1 Sol xhigh review](gpt63-astra-max-review.md) scores

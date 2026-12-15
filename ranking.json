@@ -4425,6 +4425,74 @@
         }
       ],
       "summary": "Playable canonical10x20 Tetris engine with20 hidden rows, complete tested SRS/base scoring/gravity and polished responsive controls, but mandatory excavation skies replace ordinary stack progression. One major and two timing minors;13 unchanged own tests pass. Independent native-verified Sol6.1 xhigh audit, identical Node/served Chromium probes, preserved delivery and clean temporary workflows."
+    },
+    {
+      "run_id": "deepseek-v4.1.1214-flash-low",
+      "audited": "2026-12-15",
+      "scores": {
+        "correctness": 8.0,
+        "tests": 7.5,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "Travelling hard drop retains stale T-spin credit",
+          "detail": "A real CW then fourteen-row hard drop scores128 rather than28; the mini-single variant scores228 rather than128. Zero-travel and manual-soft controls distinguish stale history."
+        },
+        {
+          "severity": "minor",
+          "title": "Perfect clears receive no bonus",
+          "detail": "Empty-board1/2/3/4-line clears score100/300/500/800 instead of900/1500/2300/2800. Tetris/no-clear/Tetris-PC totals2000 instead of5200, excluding drop points."
+        },
+        {
+          "severity": "minor",
+          "title": "Lifted descent erases exhausted lock state above the previous lowest row",
+          "detail": "After15 shifts and490ms, a real L fourth kick lifts from origin15 to13. Descent to14 clears lock490/resets15 to0/0 and grants500ms rather than the retained10ms."
+        },
+        {
+          "severity": "minor",
+          "title": "Hidden lock cells disappear and whole-hidden lock-out is absent",
+          "detail": "A reachable T third kick at(6,-1) locks only3 of4 minos, leaving5 stored cells instead of6. Wholly hidden O(7,-2), open next I, silently disappears and continues instead of lock-out."
+        }
+      ],
+      "summary": "Canonical SRS and broad own tests; stale hard-drop spin credit, missing PC bonuses, lifted-clock renewal and hidden-lock loss"
+    },
+    {
+      "run_id": "deepseek-v4.1.1214-flash-high",
+      "audited": "2026-12-15",
+      "scores": {
+        "correctness": 7.0,
+        "tests": 6.5,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "major",
+          "title": "Spin history, zero-line spins and chained perfect-clear scoring are incomplete",
+          "detail": "Zero-travel/timed mini/full zero-line spins score0/0 rather than100/400. A fifteen-row rotated mini-single scores230 rather than130. B2B Tetris-PC chain totals4000 rather than5200; ordinary PCs and full/mini clears otherwise work. One grouped scoring major."
+        },
+        {
+          "severity": "minor",
+          "title": "Lifted descent renews spent lock state and contact counts airborne time",
+          "detail": "Real L fourth kick with lock490/resets15 descends above the previous low and resets to lock1/resets0, granting499ms instead of10.100ms contact partitions lock1400ms instead of1500ms. One clock-policy group."
+        },
+        {
+          "severity": "minor",
+          "title": "Partial hidden cells disappear and whole-hidden lock-out uses the wrong boundary",
+          "detail": "Reachable T(6,-1) loses one mino, leaving5 rather than6 cells. O(6,-1) is entirely above visible native row1 but continues; the loss test checks y<0 instead of the visible boundary."
+        },
+        {
+          "severity": "minor",
+          "title": "Restart leaves the Game Over overlay over the new game",
+          "detail": "After a real blocked spawn, R resets engine state but sets lastOverlayKey to the playing-state empty key. renderHud returns without hiding the overlay; desktop/phone remain display:flex with GAME OVER over the live board."
+        }
+      ],
+      "summary": "Canonical SRS; grouped spin/PC scoring gaps, lifted/contact clocks, hidden-lock loss and stale restart overlay"
     }
   ]
 }
