@@ -37,6 +37,40 @@ implementation changes, full owned-process/copy/log/PNG cleanup. Reviewer
 quota recording and dedicated run-project archival remain with the orchestrator.
 
 
+## DeepSeek V4.1 Flash 1214 max — December 15, 2026
+
+The [independent GPT-6.1 Sol xhigh review](deepseek-v41-1214-max-review.md)
+scores max **8.15** (7.5/8/9/9/8.5; one grouped scoring major, two minors).
+Fresh locked build and unchanged26/26 own tests pass. Space drops zero
+rows but loses valid full/mini spin credit; B2B Tetris-PC bonus is8000
+instead of3200. Exhausted lock clocks renew after leaving support/lifted
+descent, and above-top minos disappear with no wholly hidden lock-out.
+Canonical SRS, timed spins, ordinary scoring/PCs, gravity, soft entry and
+visible restart pass. Revision1214 follows the supplied December15 T3
+catalog label. All127 earlier entries retain identical data.
+
+[Evidence](deepseek-v41-1214-max-evidence.json) records actual reviewer
+model/effort/native session and own thread metadata/link,15 unchanged
+file hashes (STATISTICS excluded), fresh workflows,100 live bags,
+28 states/48 ordered kick lists/672 actual rotations selecting every kick,
+scoring incl. timed fourth/fifth-kick/full-triple controls and HD-SPIN-1,
+complete lock/hidden/restart controls, identical Node/served Chromium
+engines and eight inspected desktop/390×844 full-page PNGs.
+
+```sh
+python3 .audit/run-deepseek-v41-1214-max-audit.py --offline
+python3 .audit/run-deepseek-v41-1214-max-audit.py --offline --review
+```
+
+[Runner](run-deepseek-v41-1214-max-audit.py),
+[engine](deepseek-v41-1214-max-audit.mjs),
+[browser](deepseek-v41-1214-max-browser.cjs). `--engine-only` skips Chromium;
+`--record` refreshes observations. Installed Chromium only; delivered PORT
+setting on free41000–49999 ports, no implementation changes, full owned
+browser/server/copy/log/PNG cleanup. Reviewer quota recording and dedicated
+run-project archival remain with the orchestrator.
+
+
 ## GPT-6.3 Astra max — December 12, 2026
 
 The [independent GPT-6.1 Sol xhigh review](gpt63-astra-max-review.md) scores

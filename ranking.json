@@ -4493,6 +4493,35 @@
         }
       ],
       "summary": "Canonical SRS; grouped spin/PC scoring gaps, lifted/contact clocks, hidden-lock loss and stale restart overlay"
+    },
+    {
+      "run_id": "deepseek-v4.1.1214-flash-max",
+      "audited": "2026-12-15",
+      "scores": {
+        "correctness": 7.5,
+        "tests": 8.0,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "major",
+          "title": "Zero-distance hard drop loses spins and chained perfect clears are overpaid",
+          "detail": "Real rotated zero-travel mini/full Space locks score0/0 (single100/100), expected100/400 (single200/800); timed controls pass, including fourth/fifth kicks and full double/triple. Hard-drop loss also breaks spin B2B. Tetris/no-clear/Tetris-PC totals10000 instead of5200 excluding drop points: PC bonus8000 instead of3200. One grouped scoring major; positive-travel history and ordinary PCs pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Leaving support erases exhausted lock time and lifted descent renews the allowance too early",
+          "detail": "O0(0,12),supports(0,14),(1,14),15 shifts,400ms,Right,50ms,Left: actual500ms after same-height return, expected100ms. Real fourth L kick with clock490/resets15 immediately clears the clock, then descent from13 to14 above old lowest15 renews resets0; remaining500ms instead of10. Both actual-key browser views agree. One retained-clock/budget group; ordinary15-reset cap and genuine lower-floor renewal pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Above-top lock cells disappear and wholly hidden lock-out is absent",
+          "detail": "Reachable real T third kick at(6,-1) locks only3 minos, leaving5 stored cells instead of6. Wholly hidden O(7,-2),support(7,0),open next I disappears and continues instead of lock-out. Both real-key views agree; ordinary blocked spawn and R restart pass."
+        }
+      ],
+      "summary": "Playable canonical10x20 Tetris with complete SRS, tested timed-spin/base scoring and26 own passes; grouped zero-travel Space-spin/B2B-PC errors, retained lock clocks and hidden-cell loss. Independent native-verified Sol6.1 xhigh audit; preserved delivery, identical Node/served Chromium evidence and cleaned temporary workflows."
     }
   ]
 }
