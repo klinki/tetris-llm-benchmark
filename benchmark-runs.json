@@ -6070,6 +6070,7 @@
       "label": "DeepSeek V4.1 Flash 1214 (max)",
       "order": 1280,
       "project_dir": "deepseek-v4.1.1214-flash-max",
+      "web_root": "dist",
       "harness": "t3_opencode",
       "harness_label": "T3 Code / OpenCode",
       "provider": "opencode-go",
