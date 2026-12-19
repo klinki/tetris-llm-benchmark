@@ -37,6 +37,7 @@ README_START = "<!-- benchmark-results:start -->"
 README_END = "<!-- benchmark-results:end -->"
 RANKING_START = "<!-- ranking-table:start -->"
 RANKING_END = "<!-- ranking-table:end -->"
+RANKING_COUNT = re.compile(r"This ranking evaluates \d+ implementations")
 CRITERIA = [
     ("correctness", "Correctness"),
     ("tests", "Tests"),
@@ -2019,6 +2020,16 @@ def replace_marked_block(text: str, start: str, end: str, block: str, name: str)
     return pattern.sub(lambda _: block, text)
 
 
+def set_ranking_count(text: str, count: int) -> str:
+    """Write the number of ranked runs into RANKING.md's introduction."""
+    text, replaced = RANKING_COUNT.subn(f"This ranking evaluates {count} implementations", text)
+    if replaced != 1:
+        raise BenchmarkError(
+            "RANKING.md needs exactly one introduction reading 'This ranking evaluates N implementations'"
+        )
+    return text
+
+
 def render_documents(
     root: Path, runs: list[dict[str, Any]], reports: dict[str, str], ranking: dict[str, Any],
     pricing: dict[str, Any],
@@ -2031,6 +2042,7 @@ def render_documents(
     ranking_md = replace_marked_block(
         ranking_path.read_text(), RANKING_START, RANKING_END, render_ranking_table(runs, ranking), "RANKING.md",
     )
+    ranking_md = set_ranking_count(ranking_md, len(ranked_entries(ranking)))
     return {readme_path: readme, ranking_path: ranking_md}
 
 
@@ -2838,6 +2850,19 @@ def verify_documents(
             raise BenchmarkError(f"RANKING.md is missing the audit heading: {heading}")
 
 
+def verify_ranking(root: Path) -> None:
+    """Run the score, deduction, ordering, table, and link checks in .audit/verify-ranking.mjs."""
+    script = root / ".audit" / "verify-ranking.mjs"
+    try:
+        result = subprocess.run(["node", str(script)], cwd=root, text=True, capture_output=True)
+    except FileNotFoundError as error:
+        raise BenchmarkError("verify needs Node.js to run .audit/verify-ranking.mjs") from error
+    if result.returncode:
+        output = result.stderr.strip() or result.stdout.strip()
+        reason = re.search(r"^AssertionError.*?: (.+)$", output, re.M)
+        raise BenchmarkError(f".audit/verify-ranking.mjs failed: {reason.group(1) if reason else output}")
+
+
 def verify_source(
     root: Path,
     run: dict[str, Any],
@@ -3285,6 +3310,7 @@ def main(argv: list[str] | None = None) -> int:
         return overlap_report(root, by_id, t3_home, args.keys)
     else:
         verify_documents(root, runs, ranking, pricing)
+        verify_ranking(root)
         if args.run_id:
             if args.run_id not in by_id:
                 raise BenchmarkError(f"Unknown run ID: {args.run_id}")

@@ -1046,10 +1046,14 @@ python3 -m unittest discover -s tests -v
 ```
 
 Generated Markdown is the committed result record. `render` regenerates the
-README leaderboard and RANKING table from committed statistics and
-`ranking.json`, without session files. `verify` without a run ID checks report
-arithmetic, that both generated tables are current, that every scored run
+README leaderboard, the RANKING table and the implementation count in RANKING.md's
+introduction from committed statistics and `ranking.json`, without session files. `verify` without a run ID checks report
+arithmetic, that the generated tables and count are current, that every scored run
 has a matching RANKING.md audit heading, and that cost estimates reproduce
-every harness-recorded cost. `verify RUN_ID` additionally
+every harness-recorded cost. It then runs
+[`.audit/verify-ranking.mjs`](.audit/verify-ranking.mjs) (needs Node.js), which
+checks score arithmetic, bug deductions, ranking order, Markdown tables and local
+links. CI runs the unit tests and this same command, so a local pass of both covers
+everything the Verify workflow checks. `verify RUN_ID` additionally
 recollects that exact source and requires its generated statistics to match
 byte-for-byte. Quality scoring itself remains a separate audited workflow.

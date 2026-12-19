@@ -18,7 +18,5 @@ jobs:
           node-version: "22"
       - name: Benchmark tool tests
         run: python3 -m unittest discover -s tests -v
-      - name: Generated report consistency
+      - name: Generated reports, ranking scores, tables, and links
         run: python3 scripts/benchmark.py verify
-      - name: Ranking scores, tables, and links
-        run: node .audit/verify-ranking.mjs

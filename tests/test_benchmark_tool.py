@@ -748,6 +748,26 @@ class RankingTests(unittest.TestCase):
         with self.assertRaisesRegex(benchmark.BenchmarkError, "markers are missing"):
             benchmark.replace_marked_block("No markers", benchmark.RANKING_START, benchmark.RANKING_END, block, "RANKING.md")
 
+    def test_ranking_count_is_written_into_the_introduction(self) -> None:
+        text = "This ranking evaluates 127 implementations against TETRIS.md."
+        self.assertEqual(
+            benchmark.set_ranking_count(text, 128), "This ranking evaluates 128 implementations against TETRIS.md."
+        )
+        for broken in ("No introduction", f"{text} {text}"):
+            with self.subTest(text=broken), self.assertRaisesRegex(benchmark.BenchmarkError, "exactly one introduction"):
+                benchmark.set_ranking_count(broken, 128)
+
+    def test_verify_reports_why_the_ranking_check_failed(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / ".audit").mkdir()
+            script = root / ".audit" / "verify-ranking.mjs"
+            script.write_text("console.log('ok');\n")
+            benchmark.verify_ranking(root)
+            script.write_text("import assert from 'node:assert/strict';\nassert.equal(1, 2, 'Ragged table');\n")
+            with self.assertRaisesRegex(benchmark.BenchmarkError, "failed: Ragged table"):
+                benchmark.verify_ranking(root)
+
 
 class PricingTests(unittest.TestCase):
     FAMILIES = [{"name": "OpenAI", "tiers": ["Sol", "Luna"]}]
