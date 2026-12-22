@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tetris</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="dist/main.js"></script>
+  </head>
+  <body>
+    <main>
+      <aside class="left">
+        <section>
+          <h2>Hold</h2>
+          <canvas id="hold"></canvas>
+        </section>
+        <dl>
+          <dt>Score</dt>
+          <dd id="score">0</dd>
+          <dt>Level</dt>
+          <dd id="level">1</dd>
+          <dt>Lines</dt>
+          <dd id="lines">0</dd>
+        </dl>
+        <p id="clear" role="status"></p>
+      </aside>
+
+      <div class="field">
+        <canvas id="matrix" aria-label="Tetris playing field"></canvas>
+        <div id="overlay" role="status" hidden>
+          <strong id="overlay-title"></strong>
+          <span id="overlay-hint"></span>
+        </div>
+      </div>
+
+      <aside>
+        <section>
+          <h2>Next</h2>
+          <canvas id="next"></canvas>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      <span><kbd>←</kbd> <kbd>→</kbd> move</span>
+      <span><kbd>↑</kbd> <kbd>X</kbd> rotate right</span>
+      <span><kbd>Z</kbd> <kbd>Left Ctrl</kbd> rotate left</span>
+      <span><kbd>↓</kbd> soft drop</span>
+      <span><kbd>Space</kbd> hard drop</span>
+      <span><kbd>C</kbd> hold</span>
+      <span><kbd>P</kbd> pause</span>
+    </footer>
+  </body>
+</html>
