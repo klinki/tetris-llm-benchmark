@@ -1863,3 +1863,35 @@ PORT literal changes only in disposable server copies to free 41000–49999
 ports and is restored before comparison. Every owned browser/server and
 temporary copy/log/PNG was cleaned. `--engine-only`, `--effort`, `--record`
 and interactive `--review` are supported.
+
+## Claude Opus 5.6 high / xhigh — December 22, 2026
+
+[`opus56-high-xhigh-review.md`](opus56-high-xhigh-review.md) records the
+independent **GPT-6.1 Sol xhigh** audit of `claude-opus-5-6-high` then
+`claude-opus-5-6-xhigh`. Actual model/effort and native session
+`01a29f84-eb34-7da2-a69a-6d7be6098be6` were read from the reviewer's own Codex
+`turn_context`. Scores are **8.50 / 8.80**. Both build, pass all **24 / 31**
+unchanged own tests and start in desktop/phone Chromium. Both lock early
+after reset 15 and mishandle allowance renewal on a downward kick: high
+immediately spends one renewed reset; xhigh retains the old spent budget.
+High also clips phone supporting panels. Complete scoring, canonical SRS,
+natural browser gravity and hidden lock-out pass.
+
+```sh
+python3 .audit/run-opus56-high-xhigh-audit.py --offline
+```
+
+The [runner](run-opus56-high-xhigh-audit.py),
+[engine probes](opus56-high-xhigh-audit.mjs),
+[browser probes](opus56-high-xhigh-browser.cjs) and
+[evidence](opus56-high-xhigh-evidence.json) record 28 states, 48 kick lists,
+672 actual rotations, seven spawn types, 100 live bags per run, advanced
+scoring/PC/HD-SPIN-1, cap/retained/lower-row clocks, hidden locks and actual
+keys at 1280×800 / 390×844. Natural gravity and unchanged 60/144 Hz callbacks
+at levels 1/2/10/15 pass; Node and served-Chromium outcomes match. All 16
+final screenshots were inspected, hashed and deleted. The 17 high and 23
+xhigh delivery hashes exclude STATISTICS.md. Installed Playwright/Chromium
+only; the fixed PORT literal changes only in disposable server copies to
+free 41000–49999 ports and is restored before comparison. Every owned
+browser/server and temporary copy/log/PNG was cleaned. `--engine-only`,
+`--effort`, `--record` and interactive `--review` are supported.

@@ -4651,6 +4651,59 @@
         }
       ],
       "summary": "Readable strict modular Tetris with fractional-row gravity, complete scoring, responsive panels and useful scoring/hidden-lock tests; the fifteenth lock reset ends its delay early."
+    },
+    {
+      "run_id": "claude-opus-5-6-high",
+      "audited": "2026-12-22",
+      "scores": {
+        "correctness": 8.5,
+        "tests": 8.0,
+        "code": 9.0,
+        "simplicity": 8.5,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "The fifteenth lock reset forces an immediate lock",
+          "detail": "A landed floor O receives 15 successful alternating shifts after 10 ms each. At 150 ms its timer is 0 and reset count 15; update(1) welds four cells at 151 ms rather than allowing the final reset interval through 650 ms. Actual keys and unchanged browser callbacks reproduce this at both sizes. Exhausted upward-kick manifestations are grouped with this capped-reset policy."
+        },
+        {
+          "severity": "minor",
+          "title": "A downward kick spends one freshly renewed reset",
+          "detail": "Legal T r0 (4,35), 27-cell pocket and 12 earlier shifts: the fifth CW kick reaches new-lowest T r1 (3,37), but tryPlace renews resets to 0 and steer immediately increments to 1. After 14 further alternating CCW/CW turns with 1 ms updates, it locks at 134 ms, clears three rows and scores 1600; expected the original T active with 14 spent resets, no points/lines and all 27 stack cells. This loses one manipulation independently of the final reset timer."
+        },
+        {
+          "severity": "minor",
+          "title": "Fixed phone layout clips hold, stats and next",
+          "detail": "At 390\u00d7844 the document is 499 px wide. The 300\u00d7600 board fits at x=45, but hold starts at x=\u221296, stats at x=\u2212109 and next at x=376. Negative scrolling remains 0, so left-side supporting state is unreachable by ordinary scrolling. Desktop fits. One grouped layout defect."
+        }
+      ],
+      "summary": "Readable modular canonical SRS engine with complete scoring and useful integrated tests; premature final lock reset, one lost lower-kick reset and clipped phone supporting panels."
+    },
+    {
+      "run_id": "claude-opus-5-6-xhigh",
+      "audited": "2026-12-22",
+      "scores": {
+        "correctness": 9.0,
+        "tests": 8.5,
+        "code": 9.0,
+        "simplicity": 8.5,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "The fifteenth lock reset forces an immediate lock",
+          "detail": "A landed floor O receives 15 successful alternating shifts after 10 ms each. At 150 ms its timer is 0 and reset count 15; update(1) welds four cells at 151 ms rather than allowing the final reset interval through 650 ms. Actual keys and unchanged browser callbacks reproduce this at both sizes. Exhausted upward-kick manifestations are grouped with this capped-reset policy."
+        },
+        {
+          "severity": "minor",
+          "title": "Downward SRS kicks retain the spent lock-reset budget",
+          "detail": "In audit y-down coordinates, T r0 (4,35) with a 27-cell pocket and 12 shifts rotates by the fifth CW kick to new-lowest T r1 (3,37), native (3,0). Resets remain 13 instead of renewing to 0. CCW/update(1), CW/update(1) then lock at 122 ms, score 1600 and clear three rows, expected no lock/score/clear and all 27 stack cells retained. Only gravity descent renews the allowance; actual keys reproduce the defect at both browser sizes."
+        }
+      ],
+      "summary": "Readable modular y-up SRS engine with complete scoring, exact scorer/kick tables, AutoShift tests and responsive supporting panels; premature final lock reset and missing lower-row renewal after player kicks."
     }
   ]
 }
