@@ -1,0 +1,17 @@
+{
+  "name": "tetris-js",
+  "version": "1.0.0",
+  "description": "Browser based Tetris following the Tetris Guideline",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "prestart": "npm run build",
+    "start": "node scripts/serve.mjs",
+    "pretest": "npm run build",
+    "test": "node --test test/logic.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}
