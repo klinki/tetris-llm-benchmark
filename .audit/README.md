@@ -1797,3 +1797,37 @@ hashes per run exclude STATISTICS.md. Installed Playwright/Chromium only;
 PORT on free 41000–49999 ports; no server patches or browser downloads.
 All owned browsers, servers, temporary copies, logs and PNGs were cleaned.
 `--engine-only`, `--effort`, `--record` and interactive `--review` are supported.
+
+## Claude Sonnet 5.6 high / xhigh — December 22, 2026
+
+[`sonnet56-high-xhigh-review.md`](sonnet56-high-xhigh-review.md) records the
+independent **GPT-6.1 Sol xhigh** audit of `claude-sonnet-5-6-high` then
+`claude-sonnet-5-6-xhigh`. Actual model/effort and native session
+`01a29ef2-b2e6-7bf2-9c70-4736411eb42e` were read from the reviewer's own Codex
+`turn_context`. Scores are **8.65 / 9.00**. Both build, pass all **14 / 29**
+unchanged own tests and start in desktop/phone Chromium. Both lock early
+after reset 15. High additionally retains its spent allowance after a
+downward SRS kick reaches a new lowest row; xhigh renews it correctly.
+Natural gravity, complete scoring and hidden lock-out pass. Both layouts
+fit horizontally; xhigh's phone support requires vertical scrolling.
+Custom titles and seven distinct palettes receive no deduction under the
+existing benchmark presentation interpretation.
+
+```sh
+python3 .audit/run-sonnet56-high-xhigh-audit.py --offline
+```
+
+The [runner](run-sonnet56-high-xhigh-audit.py),
+[engine probes](sonnet56-high-xhigh-audit.mjs),
+[browser probes](sonnet56-high-xhigh-browser.cjs) and
+[evidence](sonnet56-high-xhigh-evidence.json) preserve fresh-copy workflows,
+all 28 states/48 kick lists/672 actual rotations, 100 live bags per run,
+advanced scoring/PC/HD-SPIN-1, cap/retained/lower-kick clocks, hidden locks,
+natural gravity and unchanged callbacks at 60/144 Hz, and actual keys at
+1280×800 / 390×844. Node and served-Chromium engine outcomes match.
+All 16 final screenshots were inspected, hashed and deleted. The 18 high
+and 19 xhigh delivery hashes exclude STATISTICS.md. Installed
+Playwright/Chromium only; PORT on free 41000–49999 ports; no server patches
+or browser downloads. All owned browsers, servers, temporary copies, logs
+and PNGs were cleaned. `--engine-only`, `--effort`, `--record` and interactive
+`--review` are supported.

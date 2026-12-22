@@ -4570,6 +4570,49 @@
         }
       ],
       "summary": "Full scoring, hidden lock-out and fitting phone panels; reset 15 locks early"
+    },
+    {
+      "run_id": "claude-sonnet-5-6-high",
+      "audited": "2026-12-22",
+      "scores": {
+        "correctness": 9.0,
+        "tests": 7.5,
+        "code": 9.0,
+        "simplicity": 8.5,
+        "browser_ux": 9.0
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "The fifteenth lock reset forces an immediate lock",
+          "detail": "Floor O at (3,38), fifteen alternating successful shifts each after 10 ms: at 150 ms lockTimer=0 and lockResets=15; the next 1 ms welds four cells, expected the final allowed reset to receive its 500 ms interval until 650 ms. Actual keys and unchanged served callbacks reproduce it at desktop and phone sizes."
+        },
+        {
+          "severity": "minor",
+          "title": "A downward SRS kick retains the spent lower-row reset allowance",
+          "detail": "T r0 at (4,35), rows 37..39 filled except (4,37),(4,38),(5,38),(4,39), blocker (4,35): twelve alternating Right/Left moves after 10 ms each leave 12 resets at 120 ms. Real CW uses kick 5 to T r1 (3,37), a new lowest row, but retains 13 resets instead of renewing to zero. CCW/update(1)/CW/update(1) then prematurely clears three rows at 122 ms for 1600 points, leaving one marker, expected the original active T and 27 stack cells. Actual keys and unchanged desktop/phone callbacks reproduce it. Gravity descent renews correctly; tryShift omits the lower-row tracking used by descend. This budget failure exists before cap exhaustion and is separate from the stationary reset-15 interval error."
+        }
+      ],
+      "summary": "Full scoring and a fitting responsive layout; reset 15 locks early and downward kicks retain spent reset allowance"
+    },
+    {
+      "run_id": "claude-sonnet-5-6-xhigh",
+      "audited": "2026-12-22",
+      "scores": {
+        "correctness": 9.5,
+        "tests": 8.5,
+        "code": 9.0,
+        "simplicity": 8.5,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "The fifteenth lock reset forces an immediate lock",
+          "detail": "Floor O at (3,38), fifteen alternating successful shifts each after 10 ms: at 150 ms lockTimer=0 and lockResets=15; the next 1 ms welds four cells, expected the final allowed reset to receive its 500 ms interval until 650 ms. Actual keys and unchanged served callbacks reproduce it at desktop and phone sizes."
+        }
+      ],
+      "summary": "Full scoring, broad engine and keyboard tests, and renewed lower-row clocks; reset 15 locks early"
     }
   ]
 }
