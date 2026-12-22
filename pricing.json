@@ -156,6 +156,14 @@
       "source": "https://platform.claude.com/docs/en/about-claude/pricing",
       "note": "Cache writes priced at the 5-minute rate; at the 1-hour rate ($8) this run would cost about $0.22 more."
     },
+    "claude-opus-5-6": {
+      "label": "Claude Opus 5.6",
+      "family": "Anthropic", "tier": "Opus", "version": "5.6",
+      "prices": {"input": 4.00, "cache_read": 0.20, "cache_write": 5.00, "output": 20.00},
+      "evidence": "official",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "note": "Cache writes priced at the 5-minute rate; the 1-hour rate is $8. Checked 2026-12-22."
+    },
     "claude-haiku-5-5": {
       "label": "Claude Haiku 5.5",
       "family": "Anthropic", "tier": "Haiku", "version": "5.5",
