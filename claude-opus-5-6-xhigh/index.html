@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tetris</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'><path fill='%23c545d6' d='M1 .5h1v1h1v1H0v-1h1z'/></svg>"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="dist/main.js"></script>
+  </head>
+  <body>
+    <main class="game">
+      <aside class="side">
+        <section class="panel">
+          <h2>Hold</h2>
+          <canvas id="hold" class="hold"></canvas>
+        </section>
+        <dl class="panel stats">
+          <dt>Score</dt>
+          <dd id="score">0</dd>
+          <dt>Level</dt>
+          <dd id="level">1</dd>
+          <dt>Lines</dt>
+          <dd id="lines">0</dd>
+        </dl>
+        <div id="award" class="award" aria-live="polite"></div>
+      </aside>
+
+      <div class="matrix-frame">
+        <canvas id="matrix" class="matrix"></canvas>
+        <div id="overlay" class="overlay" role="status" hidden>
+          <strong id="overlay-title"></strong>
+          <span id="overlay-hint"></span>
+        </div>
+      </div>
+
+      <aside class="side">
+        <section class="panel">
+          <h2>Next</h2>
+          <canvas id="next" class="next"></canvas>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="controls">
+      <span><kbd>←</kbd> <kbd>→</kbd> move</span>
+      <span><kbd>↑</kbd> <kbd>X</kbd> rotate</span>
+      <span><kbd>Z</kbd> <kbd>Left Ctrl</kbd> rotate back</span>
+      <span><kbd>↓</kbd> soft drop</span>
+      <span><kbd>Space</kbd> hard drop</span>
+      <span><kbd>C</kbd> hold</span>
+      <span><kbd>Esc</kbd> pause</span>
+    </footer>
+  </body>
+</html>

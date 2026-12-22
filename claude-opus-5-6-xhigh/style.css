@@ -1,0 +1,158 @@
+:root {
+  color-scheme: dark;
+  /* Size of one block: fits 20 rows and all three columns in the window. */
+  --cell: min(32px, calc((100vh - 7rem) / 20), calc((100vw - 7.5rem) / 18));
+  --background: #10121a;
+  --panel: #191c28;
+  --border: #2c3145;
+  --text: #e8eaf2;
+  --muted: #9298b0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  min-height: 100vh;
+  padding: 1rem;
+  background: var(--background);
+  color: var(--text);
+  font: 16px/1.4 system-ui, sans-serif;
+}
+
+canvas {
+  display: block;
+}
+
+.game {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  /* Preview slots are five cells wide, drawn slightly smaller than the matrix. */
+  width: calc(var(--cell) * 4 + 1.5rem);
+}
+
+.panel {
+  padding: 0.75rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.panel h2,
+.stats dt {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hold,
+.next {
+  width: 100%;
+}
+
+.hold {
+  aspect-ratio: 5 / 3;
+}
+
+.next {
+  aspect-ratio: 5 / 15;
+}
+
+.stats dd {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.stats dd:last-child {
+  margin-bottom: 0;
+}
+
+.award {
+  font-weight: 700;
+  text-align: center;
+  white-space: pre-line;
+}
+
+.award p {
+  animation: fade-out 2s ease-in forwards;
+}
+
+@keyframes fade-out {
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.matrix-frame {
+  position: relative;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  background: #0a0b11;
+}
+
+.matrix {
+  width: calc(var(--cell) * 10);
+  height: calc(var(--cell) * 20);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgb(10 11 17 / 85%);
+}
+
+.overlay[hidden] {
+  display: none;
+}
+
+.overlay strong {
+  font-size: 2rem;
+}
+
+.overlay span {
+  color: var(--muted);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+kbd {
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
