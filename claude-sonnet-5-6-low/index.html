@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quadfall</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="dist/main.js"></script>
+</head>
+<body>
+  <h1>Quadfall</h1>
+  <main>
+    <aside>
+      <h2>Hold</h2>
+      <canvas id="hold"></canvas>
+      <dl>
+        <dt>Score</dt><dd id="score">0</dd>
+        <dt>Level</dt><dd id="level">1</dd>
+        <dt>Lines</dt><dd id="lines">0</dd>
+      </dl>
+      <p id="message" aria-live="polite"></p>
+    </aside>
+    <div class="field">
+      <canvas id="board" aria-label="Playing field"></canvas>
+      <div id="overlay" role="status" hidden></div>
+    </div>
+    <aside>
+      <h2>Next</h2>
+      <canvas id="next"></canvas>
+    </aside>
+  </main>
+  <p class="help">←/→ move · ↑/X rotate · Z/Left Ctrl rotate back · ↓ soft drop · Space hard drop · C hold · P pause · R restart</p>
+</body>
+</html>
