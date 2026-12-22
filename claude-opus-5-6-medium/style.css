@@ -1,0 +1,113 @@
+:root {
+  color-scheme: dark;
+  /* One playfield cell; the whole layout scales with the window. */
+  --cell: min(30px, 4.1vh, 4.9vw);
+  --side: calc(var(--cell) * 4);
+  --panel: #12172a;
+  --line: #2b3354;
+  --muted: #929bbd;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #0a0d18;
+  color: #eef1ff;
+  font: 15px/1.4 system-ui, sans-serif;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+}
+
+.game {
+  display: grid;
+  grid-template-columns: var(--side) auto var(--side);
+  gap: calc(var(--cell) / 2);
+  align-items: start;
+}
+
+.side {
+  display: grid;
+  gap: calc(var(--cell) / 2);
+}
+
+.panel {
+  padding: calc(var(--cell) / 3);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+h2 {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.stat {
+  font-size: calc(var(--cell) * 0.7);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat:not(:last-child) {
+  margin-bottom: 8px;
+}
+
+.clear {
+  color: #facc15;
+  font-weight: 600;
+}
+
+.field {
+  position: relative;
+  box-sizing: content-box;
+  width: calc(var(--cell) * 10);
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 4px;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 4px;
+  text-align: center;
+  background: rgb(10 13 24 / 0.82);
+}
+
+.overlay[hidden] {
+  display: none;
+}
+
+.overlay strong {
+  font-size: 28px;
+}
+
+.controls {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+kbd {
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: #eef1ff;
+  font: inherit;
+}
