@@ -4704,6 +4704,119 @@
         }
       ],
       "summary": "Readable modular y-up SRS engine with complete scoring, exact scorer/kick tables, AutoShift tests and responsive supporting panels; premature final lock reset and missing lower-row renewal after player kicks."
+    },
+    {
+      "run_id": "kimi-k3.2-flash-low",
+      "audited": "2026-12-23",
+      "scores": {
+        "correctness": 5.5,
+        "tests": 4.0,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 8.0
+      },
+      "bugs": [
+        {
+          "severity": "major",
+          "title": "Mini classification, spin history and perfect clears are incomplete",
+          "detail": "Real zero-distance minis score 400/800 instead of 100/200; fourteen-row rotated hard drop scores 428 instead of 28; fresh PC1\u20134 omit all bonuses. These related scoring components form one major."
+        },
+        {
+          "severity": "minor",
+          "title": "O spawns one column left of center",
+          "detail": "The cropped 2\u00d72 O is spawned at x=3 and occupies columns 3,4; centered placement requires x=4 and columns 4,5. Rotation geometry is invariant."
+        },
+        {
+          "severity": "minor",
+          "title": "Landing frames shorten lock delay",
+          "detail": "At level 1, an O one row above the floor contacts at 1000 ms but 100 ms updates lock it at 1400 ms instead of 1500 ms. The whole airborne contact frame is charged."
+        },
+        {
+          "severity": "minor",
+          "title": "An exhausted lock clock is erased by an upward kick",
+          "detail": "After fifteen real shifts and 490 ms of grounded time, a real fourth L kick lifts the piece and clears the clock. Recontact needs 499 ms instead of roughly 10 ms without reaching a new lowest row."
+        },
+        {
+          "severity": "minor",
+          "title": "New lowest rows do not renew lock resets",
+          "detail": "A downward fifth T kick changes resets from 12 to 13 instead of renewing them to 0; a six-row ledge descent retains all 15 spent resets. One allowance finding covers both paths."
+        },
+        {
+          "severity": "minor",
+          "title": "Wholly hidden locks continue with an open next spawn",
+          "detail": "A real rotated T locks wholly above visible row zero, stores all four hidden cells and spawns an open I with gameOver=false instead of ending the game."
+        },
+        {
+          "severity": "minor",
+          "title": "Phone supporting information is clipped",
+          "detail": "At 390\u00d7844 the board fits at x=43, but the hold canvas starts at x=\u2212117 and stats at x=\u2212137. Negative scrolling cannot reveal them; next is also beyond the viewport."
+        }
+      ],
+      "summary": "Compact canonical SRS engine; incomplete mini/PC and hard-drop scoring, off-center O spawn, clock/hidden-lock errors and clipped phone support"
+    },
+    {
+      "run_id": "kimi-k3.2-flash-high",
+      "audited": "2026-12-23",
+      "scores": {
+        "correctness": 4.0,
+        "tests": 6.0,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "major",
+          "title": "Three O rotation states translate the square around a 3\u00d73 center",
+          "detail": "O r0 at (3,14) occupies columns 4,5 and rows 14,15; CW shifts it to rows 15,16 while keeping its origin fixed. The other non-spawn states drift left/up instead of preserving occupancy."
+        },
+        {
+          "severity": "minor",
+          "title": "Hard-drop travel retains stale spin eligibility",
+          "detail": "A real CW turn followed by fourteen hard-drop rows scores 128 instead of 28. Zero-travel mini/full controls and manual soft cancellation otherwise pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Mini line clears miss and break back-to-back",
+          "detail": "Repeated real mini singles score a second delta of 250 instead of 350 including combo; minis are never treated as difficult and clear the chain."
+        },
+        {
+          "severity": "minor",
+          "title": "Chained four-line perfect clears use the fresh PC bonus",
+          "detail": "Tetris, a no-clear placement and Tetris PC total 4000 instead of 5200. The PC bonus stays 2000 rather than the chained 3200; fresh PC tiers and pre-clear levels pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Landing frames shorten lock delay",
+          "detail": "An O contacts at 1000 ms but 100 ms updates lock it at 1400 ms instead of 1500 ms. The whole contact frame is charged; ordinary resting and fifteenth-reset timing pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Airborne updates erase the exhausted retained clock",
+          "detail": "A real upward L kick preserves 490 ms initially, then an airborne update zeroes it. Recontact at the old height grants 499 further ms instead of using only the remaining roughly 10 ms."
+        },
+        {
+          "severity": "minor",
+          "title": "New lowest rows retain the spent lock-reset budget",
+          "detail": "A downward fifth T kick retains 13 resets after 12 prior shifts, expected 0. Six-row O descent likewise keeps 15 spent resets; one lower-row allowance deduction covers both."
+        },
+        {
+          "severity": "minor",
+          "title": "Down entry spends old normal-gravity time as soft rows",
+          "detail": "After 800 ms of normal gravity without movement, real Down and a 1 ms frame produce 16 rows and 16 points. Fresh-phase Down produces zero; the old accumulator is reinterpreted at the soft interval."
+        },
+        {
+          "severity": "minor",
+          "title": "Partial locks discard cells above the field",
+          "detail": "Four Right moves and a real T CW kick reach r1 at (6,\u22121). Zero-drop stores only three T cells and continues; one hidden cell disappears, leaving five stored cells instead of six."
+        },
+        {
+          "severity": "minor",
+          "title": "Phone supporting panels are clipped",
+          "detail": "At 390\u00d7844 the full board fits at x=45, but hold begins at x=\u221250, stats at x=\u221259 and next at x=362. Left-side state cannot be recovered through negative scrolling."
+        }
+      ],
+      "summary": "Readable engine with helpful play feedback; O rotation drift, narrow scoring errors, soft-entry burst, lock-clock/hidden-storage defects and clipped phone support"
     }
   ]
 }

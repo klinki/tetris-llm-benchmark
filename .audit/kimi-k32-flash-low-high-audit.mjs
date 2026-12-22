@@ -1,0 +1,89 @@
+// Independent rules oracle and native-action probes; no implementation rule is replaced.
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {reference,normalKicks,iKicks} from './deepseek-v41-1214-low-high-audit.mjs';
+export {reference,normalKicks,iKicks};
+export function adapter(m,mode){
+ const high=mode==='high',H=high?20:24,V=high?0:4,types=['I','J','L','O','S','T','Z'];
+ const make=(seed=42)=>{const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32);return high?new m.TetrisGame(rng):new m.Game({random:rng});};
+ const local=(t,r=0)=>high?m.getCells(t,r,0,0).map(c=>[c.x,c.y]):m.cellsOf(t,r);
+ const pose=g=>({...g.active}),cells=(g,q=pose(g))=>local(q.type,q.rotation).map(([x,y])=>[x+q.x,y+q.y]);
+ const put=(g,x,y,t='J')=>{if(y>=0)g.board[y][x]=t;},clear=g=>g.board.forEach(r=>r.fill(null)),count=g=>g.board.flat().filter(Boolean).length;
+ const fits=(g,q=pose(g))=>cells(g,q).every(([x,y])=>x>=0&&x<10&&y<H&&(y<0||!g.board[y][x]));
+ const place=(g,type='T',rotation=0,x=3,y=V+4)=>{g.active={type,rotation,x,y};Object.assign(g,{gravityAcc:0,gravityTimer:0,lockTimer:0,lockResets:0,lastAction:'spawn',lastKickIndex:0,lastMoveRotate:false,grounded:false});if(high)g.setSoftDrop(false);if(!fits(g))throw Error('Illegal pose '+JSON.stringify(pose(g)));};
+ const fresh=(...args)=>{const g=make();clear(g);place(g,...args);return g;};
+ const advance=(g,ms,step=10)=>{while(ms>1e-8){const dt=Math.min(step,ms);g.update(dt);ms-=dt;}};
+ const hold=g=>high?g.hold():g.holdPiece(),held=g=>high?g.holdPiece:g.hold,queue=g=>high?g.nextQueue:g.queue,ghost=g=>high?g.getGhostY():g.ghostY();
+ const soft=(g,on)=>{if(high)g.setSoftDrop(on);},nextI=g=>{queue(g)[0]='I';};
+ const interval=g=>(high?m.gravityMsForLevel:m.gravityForLevel)(g.level);
+ const snap=g=>({pose:pose(g),score:g.score,lines:g.lines,level:g.level,held:held(g),canHold:g.canHold,over:g.gameOver,count:count(g),lockTimer:g.lockTimer,lockResets:g.lockResets});
+ return{high,H,V,types,make,local,pose,cells,put,clear,count,fits,place,fresh,advance,hold,held,queue,ghost,soft,nextI,interval,snap};
+}
+export function probes(m,mode,oracle,adapterFactory=adapter){
+ const a=adapterFactory(m,mode),{high,H,V,types,make,local,pose,cells,put,clear,count,fits,place,fresh,advance,hold,held,queue,ghost,soft,nextI,interval,snap}=a;
+ const checks=[],check=(name,actual,expected)=>{checks.push({name,actual,expected,pass:JSON.stringify(actual)===JSON.stringify(expected)});};
+ const key=cs=>cs.map(c=>c.join(',')).sort().join(';'),out={checks,srs:{states:0,kickLists:0,actualRotations:0}};
+ for(const t of types)for(let r=0;r<4;r++){check('state '+t+r,key(local(t,r).map(([x,y])=>[x+(!high&&t==='O'?1:0),y])),key(oracle.reference[t][r]));out.srs.states++;}
+ check('distinct colors',new Set(Object.values(m.COLORS)).size,7);
+ for(const t of types.filter(t=>t!=='O'))for(const tr of Object.keys(oracle.normalKicks)){
+  const [f,to]=tr.split('>').map(Number),actual=high?m.getKicks(t,f,to).map(c=>[c.x,c.y]):m.kicksFor(t,f,to).map(([x,y])=>[x,-y||0]);
+  check('kick '+t+tr,actual,(t==='I'?oracle.iKicks:oracle.normalKicks)[tr]);out.srs.kickLists++;
+ }
+ let seed=1234;const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32),selected=new Set();let mismatch=0;
+ for(const t of types)for(let r=0;r<4;r++)for(const turn of[-1,1])for(let n=0;n<12;n++){
+  const cs=local(t,r),xs=cs.map(c=>c[0]),ys=cs.map(c=>c[1]),x=[-Math.min(...xs),3,9-Math.max(...xs)][n%3],y=[V-Math.min(...ys),V+7,H-1-Math.max(...ys),H-6][Math.floor(n/3)];
+  const g=fresh(t,r,x,y),original=pose(g),occupied=new Set(cells(g).map(c=>c.join(',')));
+  for(let yy=Math.max(0,y-3);yy<=Math.min(H-1,y+4);yy++)for(let xx=0;xx<10;xx++)if(!occupied.has(`${xx},${yy}`)&&rng()<.23)put(g,xx,yy);
+  let expected=original,kick=null;const offsets=t==='O'?[[0,0]]:(t==='I'?oracle.iKicks:oracle.normalKicks)[`${r}>${(r+turn+4)%4}`].map(([x,y])=>[x,-y||0]);
+  for(const[i,[dx,dy]]of offsets.entries()){const q={type:t,rotation:(r+turn+4)%4,x:x+dx,y:y+dy};if(fits(g,q)){expected=q;kick=i;break;}}
+  g.rotate(turn);if(!fits(g)||JSON.stringify(pose(g))!==JSON.stringify(expected))mismatch++;if(kick!==null)selected.add(kick);out.srs.actualRotations++;
+ }
+ check('first fitting rotations using native geometry',mismatch,0);out.srs.selectedKickIndices=[...selected].sort();
+ {const g=fresh('O',0,3,H-6),before=cells(g);g.rotate(1);out.oRotation={before,after:cells(g),pose:pose(g)};check('O rotation in place',key(cells(g)),key(before));}
+ out.spawns=[];{const g=make();for(let i=0;i<7;i++){const cs=cells(g);out.spawns.push({pose:pose(g),cells:cs});check('spawn centered '+i,Math.min(...cs.map(c=>c[0])),Math.floor((10-(Math.max(...cs.map(c=>c[0]))-Math.min(...cs.map(c=>c[0]))+1))/2));clear(g);g.hardDrop();}}
+ let bags=0;for(let s=1;s<=10;s++){const g=make(s);for(let b=0;b<10;b++){const found=[];for(let i=0;i<7;i++){found.push(g.active.type);clear(g);g.hardDrop();}if(new Set(found).size===7&&!g.gameOver)bags++;}}check('100 live bags',bags,100);
+ {const g=make(),first=g.active.type,next=queue(g)[0];g.rotate(1);hold(g);check('first hold',[held(g),g.active.type,g.canHold],[first,next,false]);const before=snap(g);hold(g);check('hold restriction',snap(g),before);clear(g);g.hardDrop();const q=[...queue(g)];hold(g);check('retrieve',[g.active.type,g.active.rotation,g.canHold,queue(g)],[first,0,false,q]);}
+ out.drops=[];for(const t of types){const g=fresh(t);put(g,4,H-4);let y=g.active.y;while(fits(g,{...pose(g),y:y+1}))y++;check('ghost '+t,ghost(g),y);const distance=y-g.active.y,expected=cells(g,{...pose(g),y});g.hardDrop();check('hard points '+t,g.score,2*distance);check('hard weld '+t,expected.every(([x,y])=>g.board[y][x]===t),true);out.drops.push({t,distance,points:g.score});}
+ out.softEntry=[];for(const prior of[0,800]){const g=fresh('O',0,3,V);advance(g,prior);const y=g.active.y;if(high){soft(g,true);g.update(1);}else g.softDrop();out.softEntry.push({prior,rows:g.active.y-y,points:g.score});}
+ const grounded=()=>fresh('O',0,3,H-2),lockAfter=(g,initial=count(g),limit=3000)=>{let t=0;while(count(g)===initial&&!g.gameOver&&t<limit){g.update(1);t++;}return t;};
+ out.clocks={};
+ {const g=grounded();advance(g,499);check('499ms',count(g),0);g.update(1);check('500ms',count(g),4);}
+ {const g=grounded();advance(g,490);g.move(1);check('successful reset delay',lockAfter(g),500);}
+ {const g=fresh('I',1,-2,H-4);advance(g,490);check('failed wall',g.move(-1),false);check('failed wall retained delay',lockAfter(g),10);}
+ {const g=grounded();for(let i=0;i<15;i++){advance(g,10);g.move(i%2?-1:1);}out.clocks.cap={after15:snap(g),remaining:lockAfter(g)};check('final fifteenth interval',out.clocks.cap.remaining,500);}
+ out.clocks.contact=[];for(const dt of[1,10,100,1000/60,1000/144]){const g=fresh('O',0,3,H-3);let elapsed=0,contact;while(!count(g)&&elapsed<1900){g.update(dt);elapsed+=dt;if(contact===undefined&&g.active.y===H-2)contact=elapsed;}out.clocks.contact.push({dt,contact,lockAt:Math.round(elapsed*1e6)/1e6,expectedAtLeast:1500});}check('no early landing-frame lock',out.clocks.contact.every(c=>c.lockAt>=1499.999),true);
+ {const g=fresh('L',1,2,H-5);for(const[x,y]of[[5,H-4],[6,H-3],[4,H-2]])put(g,x,y);g.update(1);for(let i=0;i<15;i++)g.move(i%2?-1:1);advance(g,490);g.rotate(-1);const after=snap(g);advance(g,1);out.clocks.lift={after,afterAirborne:snap(g)};check('exhausted upward kick timer retained',g.lockTimer,490);check('exhausted budget retained',g.lockResets,15);let t=1;while(g.active.y<H-6&&t<1500){g.update(1);t++;}out.clocks.lift.recontact={elapsed:t,state:snap(g),remaining:lockAfter(g)};}
+ {const g=fresh('T',0,4,H-5);const holes=new Set(local('T',1).map(([x,y])=>`${x+3},${y+H-3}`));for(let y=H-3;y<H;y++)for(let x=0;x<10;x++)if(!holes.has(`${x},${y}`))put(g,x,y);put(g,4,H-5);for(let i=0;i<12;i++){advance(g,10);g.move(i%2?-1:1);}const before=snap(g);g.rotate(1);out.clocks.lowerKick={before,after:snap(g)};check('lower kick renews reset allowance',g.lockResets,0);check('lower kick pose',pose(g),{type:'T',rotation:1,x:3,y:H-3});}
+ {const g=fresh('O',0,0,H-8);put(g,high?2:1,H-6);g.update(1);for(let i=0;i<15;i++)g.move(i%2?-1:1);advance(g,490);g.move(1);let elapsed=0;while(g.active.y<H-2&&elapsed<7000&&!g.gameOver){g.update(1);elapsed++;}out.clocks.lowerDescent={after:snap(g),elapsed};check('new lowest descent restores budget',g.lockResets,0);}
+ {const g=fresh();advance(g,800);hold(g);const y=g.active.y;advance(g,999);check('hold fresh clock 999',g.active.y,y);g.update(1);check('hold fresh clock 1000',g.active.y,y+1);}
+ const clearWith=(g,n,perfect=false)=>{clear(g);const type=n===1||n===4?'I':n===2?'O':'T',r=n===1||n===2?0:1,x=3,y=n===1||n===2?H-2:H-n,q={type,rotation:r,x,y},holes=new Set(cells(g,q).map(c=>c.join(',')));for(let yy=H-n;yy<H;yy++)for(let xx=0;xx<10;xx++)if(!holes.has(`${xx},${yy}`))put(g,xx,yy);if(!perfect)put(g,0,H-11);place(g,type,r,x,y);g.hardDrop();};
+ out.scoring={normal:[],perfect:[],spins:[]};for(let n=1;n<=4;n++){const g=make();clearWith(g,n);check('normal '+n,[g.score,g.lines],[[0,100,300,500,800][n],n]);out.scoring.normal.push(g.score);const pc=make();clearWith(pc,n,true);check('PC '+n,pc.score,[0,900,1500,2300,2800][n]);out.scoring.perfect.push(pc.score);}
+ const pocket=(g,full,line)=>{clear(g);put(g,5,H-3);put(g,3,H-1);put(g,full?3:5,full?H-3:H-1);if(line)for(const x of[0,1,2,6,7,8,9])put(g,x,H-2);place(g,'T',3,3,H-3);g.rotate(1);};
+ for(const full of[false,true])for(const line of[false,true])for(const timed of[false,true]){const g=make();pocket(g,full,line);if(timed)advance(g,500);else g.hardDrop();const expected=full?(line?800:400):(line?200:100);check(`spin full=${full} line=${line} timed=${timed}`,g.score,expected);out.scoring.spins.push({full,line,timed,actual:g.score,expected});}
+ {const g=fresh('T',0,0,H-17);for(const[x,y]of[[0,H-3],[0,H-1],[2,H-1]])put(g,x,y);g.rotate(1);g.hardDrop();out.scoring.travel=g.score;check('HD-SPIN-1',g.score,28);}
+
+ {const g=fresh('T',0,0,H-17);for(const[x,y]of[[0,H-3],[0,H-1],[2,H-1]])put(g,x,y);g.rotate(1);for(let i=0;i<14;i++){if(high)g.dropOneRow(true);else g.softDrop();}g.hardDrop();check('manual soft cancels rotation',g.score,14);}
+ {const g=fresh('T',0,3,H-3);for(let x=0;x<10;x++){if(x!==4)put(g,x,H-1);if(x<3||x>5)put(g,x,H-2);}put(g,3,H-3);g.rotate(1);g.rotate(1);g.hardDrop();check('full spin double',[g.score,g.lines],[1200,2]);}
+ {const g=fresh('T',0,4,H-5),holes=new Set(local('T',1).map(([x,y])=>`${x+3},${y+H-3}`));for(let y=H-3;y<H;y++)for(let x=0;x<10;x++)if(!holes.has(`${x},${y}`))put(g,x,y);put(g,4,H-5);g.rotate(1);g.hardDrop();check('fifth kick full spin triple',[g.score,g.lines],[1600,3]);}
+ {const g=make();g.lines=10;g.level=2;clearWith(g,1);const before=g.score;clearWith(g,1);check('level two combo delta',g.score-before,300);}
+ {const g=make();clearWith(g,1);pocket(g,true,false);g.hardDrop();const before=g.score;clearWith(g,1);check('no clear spin breaks combo',g.score-before,100);}
+ {const g=fresh('T',0,3,H-3);for(const[x,y]of[[3,H-3],[5,H-3],[3,H-1]])put(g,x,y);g.hardDrop();check('no rotation no spin',g.score,0);}
+ {const g=fresh('T',0,3,H-2);for(let y=Math.max(0,V-1);y<=V+1;y++)for(let x=2;x<9;x++)put(g,x,y);hold(g);check('blocked hold spawn',g.gameOver,true);}
+ {const g=fresh('T',0,3,V+4);for(const y of[H-4,H-2])for(let x=0;x<10;x++)put(g,x,y);put(g,0,H-5);g.hardDrop();check('nonadjacent row compaction',[g.lines,g.board[H-3][0]],[2,'J']);}
+ {const g=fresh('T',1,3,H-3);for(const[x,y]of[[4,H-5],[6,H-5],[6,H-3],[3,H-2],[6,H-2],[3,H-4]])put(g,x,y);g.rotate(1);g.hardDrop();check('fifth kick promotion',g.score,400);}
+ {const g=make();clearWith(g,4);clearWith(g,4);check('B2B combo',g.score,2050);}
+ {const g=make();clearWith(g,4);clear(g);place(g,'T',0,0,H-2);g.hardDrop();clearWith(g,4,true);out.scoring.b2bPC=g.score;check('B2B PC',g.score,5200);}
+ {const g=make();clearWith(g,4);clearWith(g,1);clearWith(g,4);check('B2B break',g.score,1850);}
+ {const g=make();pocket(g,false,true);g.hardDrop();const first=g.score;pocket(g,false,true);g.hardDrop();out.scoring.miniB2B=g.score-first;check('mini B2B',g.score-first,350);}
+ {const g=make();pocket(g,true,false);g.move(-1);if(high){soft(g,true);g.update(1);}else g.softDrop();g.hardDrop();check('failed actions retain spin',g.score,400);}
+ for(let r=0;r<4;r++)for(const full of[false,true]){const g=fresh('T',(r+3)%4,3,H-5),fronts=[[0,1],[1,2],[2,3],[0,3]][r],corners=[[3,H-5],[5,H-5],[5,H-3],[3,H-3]],missing=full?[0,1,2,3].find(i=>!fronts.includes(i)):fronts[0];for(let i=0;i<4;i++)if(i!==missing)put(g,...corners[i]);g.rotate(1);advance(g,500);check(`facing ${r} full=${full}`,g.score,full?400:100);}
+ for(const start of[8,9,18,19]){const g=make();g.lines=start;g.level=1+Math.floor(start/10);clearWith(g,1);check('old level '+start,[g.score,g.level],[100*(1+Math.floor(start/10)),1+Math.floor((start+1)/10)]);}
+ out.gravity=[];for(let level=1;level<=20;level++){const g=fresh();g.lines=(level-1)*10;g.level=level;const y=g.active.y;let t=0;while(g.active.y===y&&t<2000){g.update(1);t++;}out.gravity.push({level,interval:interval(g),actualFirstRow:t,formula:1000*(.8-(level-1)*.007)**(level-1)});check('gravity boundary '+level,t,Math.ceil(interval(g)-1e-8));}
+ {const g=fresh('T',0,3,V);put(g,7,V+2);put(g,8,V+2);for(let i=0;i<4;i++)g.move(1);g.rotate(1);nextI(g);const before=snap(g);g.hardDrop();out.hiddenPartial={before,after:snap(g)};check('partial hidden lock retains cells',count(g),6);check('partial hidden lock continues',g.gameOver,false);}
+ {const g=fresh('T',0,0,V-2);put(g,2,V);put(g,3,V+1);put(g,4,V+1);g.rotate(1);g.rotate(-1);g.move(-1);g.move(-1);nextI(g);const before=snap(g);g.hardDrop();out.hiddenWhole={before,after:snap(g)};check('whole hidden lock-out',g.gameOver,true);}
+ {const g=fresh('T',0,3,H-2);for(let y=Math.max(0,V-1);y<=V+1;y++)for(let x=2;x<9;x++)put(g,x,y);g.hardDrop();check('blocked spawn',g.gameOver,true);const before=snap(g);g.move(1);g.rotate(1);hold(g);g.hardDrop();g.update(1000);check('terminal guards',snap(g),before);g.reset();check('restart',[g.score,g.lines,g.level,held(g),g.canHold,g.gameOver,count(g)],[0,0,1,null,true,false,0]);}
+ out.failures=checks.filter(c=>!c.pass).map(c=>c.name);return out;
+}
+if(process.argv[1]&&resolve(process.argv[1])===resolve(new URL(import.meta.url).pathname)){
+ const root=process.argv[2],mode=process.argv[3],m={};for(const f of['engine','tetromino','constants',...(mode==='high'?['randomizer']:[])])Object.assign(m,await import(pathToFileURL(resolve(root,'dist/'+f+'.js'))));console.log(JSON.stringify(probes(m,mode,{reference,normalKicks,iKicks})));
+}

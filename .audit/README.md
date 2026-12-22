@@ -1895,3 +1895,36 @@ only; the fixed PORT literal changes only in disposable server copies to
 free 41000–49999 ports and is restored before comparison. Every owned
 browser/server and temporary copy/log/PNG was cleaned. `--engine-only`,
 `--effort`, `--record` and interactive `--review` are supported.
+
+## Kimi K3.2 Flash low / high — December 23, 2026
+
+[`kimi-k32-flash-low-high-review.md`](kimi-k32-flash-low-high-review.md)
+records the independent **GPT-6.1 Sol xhigh** audit of `kimi-k3.2-flash-low`
+then `kimi-k3.2-flash-high`. Actual model/effort and native session
+`01a29ff6-ce1e-7391-9723-b54373f0446d` were read from the reviewer's own Codex
+`turn_context`. Scores are **6.50 / 6.35**. Both build, pass all **7 / 11**
+unchanged own tests and start in desktop/phone Chromium. Low has one scoring
+major and six minors, including off-center O spawn, three clock/allowance
+errors, missing hidden lock-out and phone clipping. High has one O-geometry
+major and nine minors: hard-drop history, mini B2B, chained PC, three clock/
+allowance edges, a soft-entry burst, partial hidden-cell loss and phone
+clipping. Both grant the full fifteenth reset and run under natural gravity.
+
+```sh
+python3 .audit/run-kimi-k32-flash-low-high-audit.py --offline
+```
+
+The [runner](run-kimi-k32-flash-low-high-audit.py),
+[engine probes](kimi-k32-flash-low-high-audit.mjs),
+[browser probes](kimi-k32-flash-low-high-browser.cjs) and
+[evidence](kimi-k32-flash-low-high-evidence.json) preserve fresh-copy workflows,
+all 28 states/48 non-O kick lists/672 actual rotations, 100 live bags per run,
+advanced scoring/PC/HD-SPIN-1, cap/retained/lower-row clocks, hidden locks,
+natural gravity, unchanged 60/144 Hz callbacks and actual required keys at
+1280×800 / 390×844. Node and served-Chromium outcomes match. All 16 final
+screenshots were inspected, hashed and deleted. The 12 low / 13 high delivery
+hashes exclude STATISTICS.md. Installed Playwright/Chromium only; low's fixed
+port literal changes only in its disposable server copy, is restored before
+comparison, and high honors PORT. All audit ports are free 41000–49999 ports.
+Every owned browser/server and temporary copy/log/PNG was cleaned.
+`--engine-only`, `--effort`, `--record` and interactive `--review` are supported.
