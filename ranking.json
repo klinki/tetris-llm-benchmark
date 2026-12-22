@@ -4817,6 +4817,55 @@
         }
       ],
       "summary": "Readable engine with helpful play feedback; O rotation drift, narrow scoring errors, soft-entry burst, lock-clock/hidden-storage defects and clipped phone support"
+    },
+    {
+      "run_id": "kimi-k3.2-flash-max",
+      "audited": "2026-12-23",
+      "scores": {
+        "correctness": 6.5,
+        "tests": 6.5,
+        "code": 9.0,
+        "simplicity": 8.5,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "Travelling hard drop retains stale spin eligibility",
+          "detail": "A real CW T rotation followed by fourteen hard-drop rows scores 128 rather than 28 under HD-SPIN-1; zero-distance mini/full controls correctly retain their bonuses."
+        },
+        {
+          "severity": "minor",
+          "title": "Chained four-line perfect clears use the fresh bonus",
+          "detail": "Tetris, no-clear lock, then Tetris perfect clear totals 4000 rather than 5200: the chained PC bonus is 2000 rather than 3200."
+        },
+        {
+          "severity": "minor",
+          "title": "Landing frames shorten lock delay",
+          "detail": "O one row above ground, level 1, 100 ms updates: contact at 1000 ms and lock at 1400 ms rather than 1500 ms; the whole landing frame is charged."
+        },
+        {
+          "severity": "minor",
+          "title": "Airborne updates erase exhausted retained lock time",
+          "detail": "After 15 resets and 490 ms, a real upward L kick preserves the clock initially but the next airborne update clears it; a same-height ledge return likewise grants 500 rather than 100 ms."
+        },
+        {
+          "severity": "minor",
+          "title": "New lowest positions do not renew the manipulation allowance",
+          "detail": "A fifth-kick T descent changes 12 resets to 13 rather than 0; a six-row O descent retains all 15 spent resets."
+        },
+        {
+          "severity": "minor",
+          "title": "Partially hidden locking discards an above-top mino",
+          "detail": "A real ceiling kick to T r1 at (6,-1) followed by zero-distance locking stores five total cells rather than six while the next spawn remains open; wholly hidden lock-out works."
+        },
+        {
+          "severity": "minor",
+          "title": "The phone next queue is entirely hidden",
+          "detail": "At 390\u00d7844 the max-width 520 px rule sets .next-frame to display:none; no upcoming type is accessible by scrolling, while board, hold, stats and touch controls fit or scroll."
+        }
+      ],
+      "summary": "Canonical SRS and mini/B2B scoring work; stale hard-drop credit, chained PC, three clock edges, partial hidden loss and phone-hidden next queue remain"
     }
   ]
 }

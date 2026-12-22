@@ -1928,3 +1928,34 @@ port literal changes only in its disposable server copy, is restored before
 comparison, and high honors PORT. All audit ports are free 41000–49999 ports.
 Every owned browser/server and temporary copy/log/PNG was cleaned.
 `--engine-only`, `--effort`, `--record` and interactive `--review` are supported.
+
+## Kimi K3.2 Flash max — December 23, 2026
+
+The [independent review](kimi-k32-flash-max-review.md) scores
+`kimi-k3.2-flash-max` **7.40**: correctness/tests/code/simplicity/browser UX
+**6.5/6.5/9.0/8.5/8.5**, seven minors. Actual reviewer **GPT-6.1 Sol xhigh**,
+native session `01a2a003-de51-7d43-a430-166809908663`, was verified from the
+reviewer's own Codex `turn_context`. Fresh locked install/build, all **15**
+unchanged own tests and desktop/phone Chromium starts pass. Findings cover
+stale travelling hard-drop spin credit, chained PC bonus, three distinct
+clock/allowance errors, partial hidden-cell loss and phone-hidden next queue.
+Canonical O/SRS, centered spawns, minis/mini B2B, fresh PCs, soft-entry timing,
+hidden lock-out, full reset 15 and fresh restart bags pass.
+
+```sh
+python3 .audit/run-kimi-k32-flash-max-audit.py --offline
+```
+
+The [runner](run-kimi-k32-flash-max-audit.py),
+[engine probes](kimi-k32-flash-max-audit.mjs),
+[browser probes](kimi-k32-flash-max-browser.cjs) and
+[evidence](kimi-k32-flash-max-evidence.json) record 28 states, 48 kick lists,
+672 legal actual rotations, 100 live bags, advanced scoring, retained/lower-row
+clocks, hidden locks and real keys at 1280×800 / 390×844, plus desktop DPR 2
+preview inspection. Natural gravity and unchanged 60/144 Hz callbacks run;
+Node/served-Chromium engine outcomes match in all three contexts. All 12 final
+screenshots were inspected, hashed and deleted; 19 delivery hashes excluding
+STATISTICS.md remain unchanged. Installed Playwright/Chromium only; the
+unchanged server honors PORT in the free 41000–49999 range. All owned audit
+copies/processes/logs/PNGs and the shared preview tab were cleaned.
+`--engine-only`, `--record` and interactive `--review` are supported.
