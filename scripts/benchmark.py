@@ -49,6 +49,7 @@ BUG_KINDS = ("critical", "major", "minor")
 TOKEN_KINDS = ("input", "cache_read", "cache_write", "output")
 PRICE_EVIDENCE = ("recorded", "official", "third-party")
 T3_HARNESSES = {"t3_opencode", "t3_claude", "t3_codex"}
+OTHER_MODELS_HEADING = "## Subagents on other models"
 # Estimates must reproduce a harness-recorded cost this closely, or the price table is wrong.
 RECORDED_COST_TOLERANCE = 0.01
 
@@ -130,6 +131,7 @@ class RunResult:
     raw_overhead_events: list[dict[str, Any]]
     average_duration_ms: float
     reasoning_output: int = 0
+    other_model_usage: dict[str, Usage] = dataclasses.field(default_factory=dict)
 
     @property
     def start_ms(self) -> float:
@@ -213,8 +215,10 @@ def load_manifest(root: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 isinstance(item, dict) and {"thread_id", "session_id", "title"} <= set(item) for item in subagents
             ):
                 raise BenchmarkError(f"Invalid t3_subagents for {run['id']}")
-            if subagents and run["harness"] != "t3_codex":
-                raise BenchmarkError(f"Subagent usage is only collected for T3 Codex runs, not {run['id']}")
+            if subagents and run["harness"] not in ("t3_codex", "t3_claude"):
+                raise BenchmarkError(f"Subagent usage is only collected for T3 Codex and Claude runs, not {run['id']}")
+            if run["harness"] == "t3_claude" and not all({"model", "effort"} <= set(item) for item in subagents):
+                raise BenchmarkError(f"t3_subagents for {run['id']} must give each Claude subagent's model and effort")
         aliases = run.get("static_aliases", {})
         if not isinstance(aliases, dict) or not all(
             isinstance(alias, str) and isinstance(source, str) and alias and source
@@ -412,6 +416,21 @@ def estimate_cost(tokens: dict[str, int], entry: dict[str, Any]) -> dict[str, An
         if tokens[kind] and price is None:
             raise BenchmarkError(f"{entry['label']} has {kind} tokens but pricing.json gives no {kind} price")
         parts[kind] = tokens[kind] * (price or 0) / 1_000_000
+    return {"total": sum(parts.values()), "parts": parts}
+
+
+def estimate_run_cost(values: dict[str, Any], model: str, pricing: dict[str, Any]) -> dict[str, Any] | None:
+    """The cost of a report's tested usage, with subagents on other models at those models' own prices."""
+    others = values.get("other_model_usage", {})
+    own = {kind: values["tested_usage"][kind] - sum(usage[kind] for usage in others.values()) for kind in TOKEN_KINDS}
+    parts = dict.fromkeys(TOKEN_KINDS, 0.0)
+    for name, tokens in [(model, own), *others.items()]:
+        if name not in pricing["models"]:
+            raise BenchmarkError(f"pricing.json has no entry for {name}")
+        cost = estimate_cost(tokens, price_on(pricing["models"][name], values["start"]))
+        if cost is None:
+            return None
+        parts = {kind: parts[kind] + cost["parts"][kind] for kind in TOKEN_KINDS}
     return {"total": sum(parts.values()), "parts": parts}
 
 
@@ -1511,8 +1530,14 @@ def collect_t3_opencode(run: dict[str, Any], t3_home: Path, codex_home: Path | N
     )
     reasoning = raw_usage["reasoningTokens"]
     raw_subagent_usage = []
+    other_model_usage: dict[str, Usage] = {}
     if subagents:
-        subagent_tested, reasoning_extra, raw_subagent_usage = collect_t3_subagents(run, database, end_ms, codex_home)
+        if driver == "claudeAgent":
+            subagent_tested, reasoning_extra, raw_subagent_usage, other_model_usage = collect_claude_subagents(
+                run, database, end_ms, raw_usage.get("otherUsage"),
+            )
+        else:
+            subagent_tested, reasoning_extra, raw_subagent_usage = collect_t3_subagents(run, database, end_ms, codex_home)
         tested += subagent_tested
         reasoning += reasoning_extra
     phase = Phase(
@@ -1531,8 +1556,52 @@ def collect_t3_opencode(run: dict[str, Any], t3_home: Path, codex_home: Path | N
             **({"nativeUsageReconciliation": reconciliation} if reconciliation else {}),
         }, *raw_subagent_usage],
         raw_overhead_events=parent_events, average_duration_ms=0,
-        reasoning_output=reasoning,
+        reasoning_output=reasoning, other_model_usage=other_model_usage,
     )
+
+
+def check_declared_subagents(run: dict[str, Any], connection: sqlite3.Connection) -> None:
+    recorded = {row["thread_id"] for row in connection.execute(
+        "SELECT thread_id FROM orchestration_v2_projection_threads "
+        "WHERE json_extract(payload_json, '$.lineage.rootThreadId')=? "
+        "AND json_extract(payload_json, '$.lineage.relationshipToParent')='subagent' AND deleted_at IS NULL",
+        (run["t3_thread_id"],),
+    )}
+    if recorded != {item["thread_id"] for item in run["t3_subagents"]}:
+        raise BenchmarkError(f"T3 subagent threads do not match the registry for {run['id']}")
+
+
+def collect_claude_subagents(
+    run: dict[str, Any], database: Path, end_ms: float, other_usage: dict[str, int] | None,
+) -> tuple[Usage, int, list[dict[str, Any]], dict[str, Usage]]:
+    """Usage of a Claude run's subagents, from Claude Code's transcripts, also split out per other model.
+
+    T3 reports everything outside the main agent as one `otherUsage`; the transcripts must add up to it."""
+    with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as connection:
+        connection.row_factory = sqlite3.Row
+        check_declared_subagents(run, connection)
+        for item in run["t3_subagents"]:
+            if t3_runs.claude_agent_id(connection, run["t3_thread_id"], item["thread_id"]) != item["session_id"]:
+                raise BenchmarkError(f"Subagent {item['title']} of {run['id']} does not match T3's record")
+    usage, reasoning, raw = Usage(), 0, []
+    other_models: dict[str, Usage] = {}
+    for item in run["t3_subagents"]:
+        native = t3_runs.claude_subagent(t3_runs.claude_home(), run["session_id"], item["session_id"], run["expected_cwd"])
+        if (native["model"], native["effort"]) != (item["model"], item["effort"]):
+            raise BenchmarkError(f"Subagent {item['title']} of {run['id']} ran {native['model']} at {native['effort']}")
+        if parse_iso_ms(native["completed_at"]) > end_ms:
+            raise BenchmarkError(f"Subagent {item['title']} of {run['id']} did not finish within the benchmark turn")
+        tokens = Usage(**native["usage"], total=sum(native["usage"].values()))
+        tokens.validate("Claude subagent usage")
+        usage += tokens
+        reasoning += native["reasoning"]
+        if native["model"] != run["model"]:
+            other_models[native["model"]] = other_models.get(native["model"], Usage()) + tokens
+        raw.append({"subagent": item["title"], "nativeUsage": native})
+    expected = {"inputTokens": usage.total - usage.output, "outputTokens": usage.output}
+    if other_usage != expected:
+        raise BenchmarkError(f"Subagent transcripts of {run['id']} give {expected}, but T3 recorded {other_usage}")
+    return usage, reasoning, raw, other_models
 
 
 def collect_t3_subagents(
@@ -1545,14 +1614,7 @@ def collect_t3_subagents(
     declared = run["t3_subagents"]
     with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as connection:
         connection.row_factory = sqlite3.Row
-        recorded = {row["thread_id"] for row in connection.execute(
-            "SELECT thread_id FROM orchestration_v2_projection_threads "
-            "WHERE json_extract(payload_json, '$.lineage.rootThreadId')=? "
-            "AND json_extract(payload_json, '$.lineage.relationshipToParent')='subagent' AND deleted_at IS NULL",
-            (run["t3_thread_id"],),
-        )}
-        if recorded != {item["thread_id"] for item in declared}:
-            raise BenchmarkError(f"T3 subagent threads do not match the registry for {run['id']}")
+        check_declared_subagents(run, connection)
         usage, reasoning, raw = Usage(), 0, []
         for item in declared:
             turns = connection.execute("""
@@ -1634,7 +1696,10 @@ def render_statistics(result: RunResult) -> str:
         if "fast_mode" in run:
             lines.append(f"- Fast mode: {'on' if run['fast_mode'] else 'off'}")
         if run.get("t3_subagents"):
-            names = ", ".join(f"`{item['title']}`" for item in run["t3_subagents"])
+            names = ", ".join(
+                f"`{item['title']}`" + (f" on `{item['model']}` at `{item['effort']}`" if "model" in item else "")
+                for item in run["t3_subagents"]
+            )
             lines.append(
                 f"- Subagents started by the tested agent: {len(run['t3_subagents'])} ({names}); "
                 "their tokens are included in the usage below"
@@ -1720,6 +1785,14 @@ def render_statistics(result: RunResult) -> str:
         "|---:|---:|---:|---:|---:|",
         usage_row(result.tested),
     ])
+    if result.other_model_usage:
+        lines.extend([
+            "", OTHER_MODELS_HEADING, "",
+            "Part of the tested-agent usage above; the cost estimate uses each model's own price.", "",
+            "| Model | Input | Cache Read | Cache Write | Output | Total |",
+            "|---|---:|---:|---:|---:|---:|",
+            *(f"| `{model}` {usage_row(usage)}" for model, usage in sorted(result.other_model_usage.items())),
+        ])
     quota = run.get("subscription_quota")
     if quota:
         lines.extend([
@@ -1931,6 +2004,15 @@ def extract_report_values(path: Path, content: str | None = None) -> dict[str, A
             values[key] = int(cells[-1])
         if key == "tested":
             values["tested_usage"] = dict(zip(("input", "cache_read", "cache_write", "output"), map(int, cells[-5:-1])))
+    values["other_model_usage"] = {}
+    others = re.search(rf"^{re.escape(OTHER_MODELS_HEADING)}\n(.*?)(?=\n## |\Z)", text, re.S | re.M)
+    if others:
+        for model, *counts in re.findall(
+            r"^\| `([^`]+)` \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \|", others.group(1), re.M,
+        ):
+            values["other_model_usage"][model] = dict(zip(TOKEN_KINDS, (int(count.replace(",", "")) for count in counts)))
+        if not values["other_model_usage"]:
+            raise BenchmarkError(f"Cannot parse {OTHER_MODELS_HEADING} in {path}")
     values["elapsed_ms"] = parse_duration(values["elapsed"])
     recorded_cost = re.search(r"^\s+Tested agent: \$(\d+(?:\.\d+)?)$", text, re.M)
     values["recorded_cost"] = float(recorded_cost.group(1)) if recorded_cost else None
@@ -1964,7 +2046,7 @@ def render_readme_block(
         effort = f"`{run['reasoning_variant']}`" if run.get("reasoning_variant") else "—"
         quality = f"**{score}**" if score is not None else "Pending"
         finding = entry["summary"] if entry else "Not ranked yet"
-        cost = format_cost(estimate_cost(values["tested_usage"], price_on(pricing["models"][run["model"]], values["start"])))
+        cost = format_cost(estimate_run_cost(values, run["model"], pricing))
         lines.append(
             f"| {rank} | [{run['label']}]({run['project_dir']}/STATISTICS.md){marker} | `{run['model']}` | "
             f"{effort} | {run['harness_label']} | {quality} | {values['tested']:,} | {cost} | {values['elapsed']} | "
@@ -2218,7 +2300,7 @@ def site_results(
             "static_aliases": run.get("static_aliases", {}),
             "web_root": run.get("web_root"),
             "server_generated": run.get("server_generated"),
-            "cost": estimate_cost(values["tested_usage"], price_on(pricing["models"][run["model"]], values["start"])),
+            "cost": estimate_run_cost(values, run["model"], pricing),
             "price": price_on(pricing["models"][run["model"]], values["start"]),
             "rank": None,
         }
@@ -2830,7 +2912,7 @@ def verify_documents(
         values = extract_report_values(path, content)
         if (values["overhead"] is None) != (run["overhead"]["kind"] == "unknown"):
             raise BenchmarkError(f"Report overhead does not match registry policy in {path}")
-        estimate = estimate_cost(values["tested_usage"], price_on(pricing["models"][run["model"]], values["start"]))
+        estimate = estimate_run_cost(values, run["model"], pricing)
         if values["recorded_cost"] is not None and (
             estimate is None
             or abs(estimate["total"] - values["recorded_cost"]) > RECORDED_COST_TOLERANCE * values["recorded_cost"]

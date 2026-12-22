@@ -519,6 +519,47 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(entry["isolation"]["outside_access"][0]["tool"], "/root/ui exec")
 
 
+class ClaudeSubagentTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temporary = tempfile.TemporaryDirectory()
+        self.home = Path(self.temporary.name)
+        self.file = self.home / "projects" / "-ws-tetris" / "session" / "subagents" / "agent-a1.jsonl"
+        self.file.parent.mkdir(parents=True)
+
+    def tearDown(self) -> None:
+        self.temporary.cleanup()
+
+    def entry(self, message: str, second: int, output: int, stop: str, **changes) -> dict:
+        return {
+            "type": "assistant", "sessionId": "session", "cwd": "/ws/tetris", "effort": "medium",
+            "timestamp": f"2026-12-22T20:30:0{second}.000Z",
+            "message": {"id": message, "model": "claude-haiku-5-5", "stop_reason": stop, "usage": {
+                "input_tokens": 2, "cache_read_input_tokens": 30, "cache_creation_input_tokens": 10,
+                "output_tokens": output, "output_tokens_details": {"thinking_tokens": 1}}}, **changes,
+        }
+
+    def read(self, *entries: dict) -> dict:
+        self.file.write_text("".join(json.dumps(entry) + "\n" for entry in ({"type": "user"}, *entries)))
+        return t3_runs.claude_subagent(self.home, "session", "a1", "/ws/tetris")
+
+    def test_counts_each_message_once(self) -> None:
+        native = self.read(self.entry("m1", 1, 5, "tool_use"), self.entry("m1", 2, 7, "tool_use"),
+                           self.entry("m2", 3, 9, "end_turn"))
+        self.assertEqual(native, {
+            "model": "claude-haiku-5-5", "effort": "medium", "completed_at": "2026-12-22T20:30:03.000Z",
+            "usage": {"input": 4, "cache_read": 60, "cache_write": 20, "output": 16}, "reasoning": 2,
+        })
+
+    def test_refuses_unfinished_foreign_or_mixed_transcripts(self) -> None:
+        for message, entries in [
+            ("did not finish", [self.entry("m1", 1, 5, "tool_use")]),
+            ("another session", [self.entry("m1", 1, 5, "end_turn", cwd="/elsewhere")]),
+            ("2 model and effort", [self.entry("m1", 1, 5, "tool_use"), self.entry("m2", 2, 5, "end_turn", effort="high")]),
+        ]:
+            with self.subTest(message), self.assertRaisesRegex(t3_runs.RunError, message):
+                self.read(*entries)
+
+
 class SubagentThreadTests(unittest.TestCase):
     def setUp(self) -> None:
         self.connection = sqlite3.connect(":memory:")

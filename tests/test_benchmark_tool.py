@@ -449,6 +449,36 @@ class T3CollectorTests(unittest.TestCase):
         self.assertIn("| `xhigh` | T3 Code / OpenCode | Pending | 140 | — | 3.000s | Not ranked yet |", block)
         self.assertIn("unknown does not mean zero", block)
 
+    def claude_subagents(self, other_usage: dict) -> tuple:
+        run = {**self.run, "model": "big", "t3_subagents": [
+            {"thread_id": "sub", "session_id": "a1", "title": "Read rules", "model": "small", "effort": "medium"}]}
+        native = {"model": "small", "effort": "medium", "completed_at": "2026-01-01T00:00:03.000Z",
+                  "usage": {"input": 5, "cache_read": 20, "cache_write": 10, "output": 5}, "reasoning": 1}
+        with mock.patch.object(benchmark, "check_declared_subagents"), \
+                mock.patch.object(benchmark.t3_runs, "claude_agent_id", return_value="a1"), \
+                mock.patch.object(benchmark.t3_runs, "claude_subagent", return_value=native):
+            return benchmark.collect_claude_subagents(
+                run, self.database, benchmark.parse_iso_ms("2026-01-01T00:00:04.000Z"), other_usage)
+
+    def test_a_claude_subagent_on_another_model_is_counted_and_priced_separately(self) -> None:
+        usage, reasoning, _, others = self.claude_subagents({"inputTokens": 35, "outputTokens": 5})
+        self.assertEqual((usage.total, reasoning), (40, 1))
+        result = benchmark.collect_t3_opencode(self.run, self.home)
+        result = dataclasses.replace(result, tested=result.tested + usage, other_model_usage=others)
+        report = benchmark.render_statistics(result)
+        benchmark.check_report_arithmetic(report, Path("report.md"))
+        values = benchmark.extract_report_values(Path("report.md"), report)
+        self.assertEqual(values["tested"], 180)
+        self.assertEqual(values["other_model_usage"], {"small": {"input": 5, "cache_read": 20, "cache_write": 10, "output": 5}})
+        prices = {name: {"label": name, "prices": dict.fromkeys(benchmark.TOKEN_KINDS, price)}
+                  for name, price in (("big", 10.0), ("small", 1.0))}
+        cost = benchmark.estimate_run_cost(values, "big", {"models": prices})
+        self.assertAlmostEqual(cost["total"], (140 * 10 + 40 * 1) / 1_000_000)
+
+    def test_claude_subagent_tokens_must_match_t3(self) -> None:
+        with self.assertRaisesRegex(benchmark.BenchmarkError, "T3 recorded"):
+            self.claude_subagents({"inputTokens": 36, "outputTokens": 5})
+
     def test_rejects_numeric_combined_total_with_unknown_overhead(self) -> None:
         report = benchmark.render_statistics(benchmark.collect_t3_opencode(self.run, self.home))
         before, after = report.split("## Combined recorded usage", 1)

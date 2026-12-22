@@ -640,6 +640,58 @@ def claude_query(t3_home: Path, thread_id: str, session_id: str) -> dict[str, An
     return found[0]
 
 
+def claude_home() -> Path:
+    return Path(os.environ.get("CLAUDE_CONFIG_DIR", Path.home() / ".claude")).expanduser()
+
+
+def claude_subagent(home: Path, session_id: str, agent_id: str, workspace: str) -> dict[str, Any]:
+    """Model, effort, end time and tokens of a subagent, from Claude Code's own transcript of it.
+
+    T3 gives a Claude subagent a thread but no provider thread or turn. The transcript repeats a
+    message's cumulative usage on each of its content blocks, so the last record per message counts."""
+    paths = list((home / "projects").glob(f"*/{session_id}/subagents/agent-{agent_id}.jsonl"))
+    if len(paths) != 1:
+        raise RunError(f"Found {len(paths)} transcripts of Claude subagent {agent_id}; expected one")
+    messages: dict[str, dict[str, Any]] = {}
+    settings = set()
+    ended = ""
+    for line in paths[0].read_text().splitlines():
+        entry = json.loads(line)
+        if entry.get("type") != "assistant":
+            continue
+        if entry.get("sessionId") != session_id or entry.get("cwd") != workspace:
+            raise RunError(f"Claude subagent {agent_id} belongs to another session or working directory")
+        message = entry["message"]
+        messages[message["id"]] = message
+        settings.add((message["model"], entry.get("effort")))
+        ended = max(ended, entry["timestamp"])
+    if len(settings) != 1:
+        raise RunError(f"Claude subagent {agent_id} has {len(settings)} model and effort settings; expected one")
+    if list(messages.values())[-1].get("stop_reason") != "end_turn":
+        raise RunError(f"Claude subagent {agent_id} did not finish its answer")
+    model, effort = settings.pop()
+    usage = {
+        key: sum(message["usage"][name] for message in messages.values())
+        for key, name in (("input", "input_tokens"), ("cache_read", "cache_read_input_tokens"),
+                          ("cache_write", "cache_creation_input_tokens"), ("output", "output_tokens"))
+    }
+    reasoning = sum(
+        (message["usage"].get("output_tokens_details") or {}).get("thinking_tokens", 0) for message in messages.values()
+    )
+    return {"model": model, "effort": effort, "completed_at": ended, "usage": usage, "reasoning": reasoning}
+
+
+def claude_agent_id(connection: sqlite3.Connection, root_thread_id: str, thread_id: str) -> str:
+    """The native ID of the Claude subagent behind a T3 subagent thread."""
+    rows = connection.execute(
+        "SELECT status, payload_json FROM orchestration_v2_projection_subagents WHERE thread_id=? AND child_thread_id=?",
+        (root_thread_id, thread_id),
+    ).fetchall()
+    if len(rows) != 1 or rows[0]["status"] != "completed":
+        raise RunError(f"Thread {thread_id} is not exactly one completed subagent of {root_thread_id}")
+    return json.loads(rows[0]["payload_json"])["nativeTaskRef"]["nativeId"]
+
+
 def codex_home() -> Path:
     return Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")).expanduser()
 
@@ -757,8 +809,14 @@ def inspect_run(t3_home: Path, record: dict[str, Any]) -> dict[str, Any]:
             SELECT driver, provider, payload_json FROM orchestration_v2_projection_provider_threads
             WHERE thread_id=?
         """, (thread["thread_id"],)).fetchall()
+        is_claude = any(row["driver"] == "claudeAgent" for row in provider_threads)
         subagents = [
-            {"thread_id": row["thread_id"], "session_id": native_session(connection, row["thread_id"]), "title": row["title"]}
+            {
+                "thread_id": row["thread_id"],
+                "session_id": (claude_agent_id(connection, thread["thread_id"], row["thread_id"]) if is_claude
+                               else native_session(connection, row["thread_id"])),
+                "title": row["title"],
+            }
             for row in subagent_threads(connection, record)
         ]
     if len(provider_threads) != 1:
@@ -787,6 +845,9 @@ def inspect_run(t3_home: Path, record: dict[str, Any]) -> dict[str, Any]:
         settings = options.get("settings", {})
         if "fastMode" in settings:
             identity["fast_mode"] = bool(settings["fastMode"])
+        for subagent in subagents:
+            native_agent = claude_subagent(claude_home(), session_id, subagent["session_id"], record["workspace"])
+            subagent.update(model=native_agent["model"], effort=native_agent["effort"])
     elif driver == "codex":
         selection = json.loads(thread["app_json"])["modelSelection"]
         context = codex_turn_context(codex_home(), session_id)
@@ -805,7 +866,7 @@ def inspect_run(t3_home: Path, record: dict[str, Any]) -> dict[str, Any]:
         identity.update(provider=provider, model=model, effort=variants[0] if len(variants) == 1 else None)
     if not identity["effort"]:
         raise RunError(f"Could not determine the reasoning effort T3 used for {record['key']}")
-    if subagents and driver != "codex":
+    if subagents and driver not in ("codex", "claudeAgent"):
         raise RunError(f"{record['key']} started subagents on the {driver} driver, which the collector does not support yet")
     if subagents:
         identity["subagents"] = subagents

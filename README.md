@@ -875,6 +875,13 @@ What the Haiku run established:
 - **Fast mode.** Models without fast mode, such as Haiku, have no `fastMode`
   setting in the SDK log, so none is recorded for them.
 
+**Subagents in Claude runs.** Claude Code can hand page reading to its own
+`web-fetch` subagent, which runs on Haiku 5.5; Claude Opus 5.6 (xhigh) was the
+first run to do so. T3 gives that subagent a thread but no turn, so its model,
+effort and tokens come from Claude Code's transcript and must add up to T3's
+`otherUsage`. The run's token total includes them, the cost estimate prices them
+at their own model's rates, and the run's statistics list them separately.
+
 Tested agents in T3 are given `allowedTools: ["mcp__t3-code__*"]`, which
 includes `t3_thread_search` and `t3_thread_read`; they can read earlier runs'
 transcripts without touching a file. The isolation check therefore reports any
