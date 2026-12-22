@@ -592,6 +592,16 @@ class T3CollectorTests(unittest.TestCase):
         with self.assertRaisesRegex(benchmark.BenchmarkError, "No matching Claude SDK"):
             benchmark.collect_t3_opencode(self.run, self.home)
 
+    def test_provider_log_is_found_under_the_shortened_name(self) -> None:
+        thread = "thread:project:2a1e0f30-1eae-4eb7-b3b2-1d38ac6b1e42:2523e465-05ef-4f2e-9227-609b12a9b1f6"
+        folder = self.home / "userdata/logs/provider"
+        folder.mkdir(parents=True)
+        prefix = "events.thread-project-2a1e0f30-1eae-4eb7-b3b2-1d38ac6b1e42-2523e465-05ef-4f2e-9227-609b"
+        log = folder / f"{prefix}-4ca064714ffa78df.log"
+        log.touch()
+        (folder / f"{prefix}-0000000000000000.log").touch()
+        self.assertEqual(benchmark.t3_runs.provider_logs(self.home, thread), [log])
+
     def test_recorded_parent_usage_is_separate_and_lineage_is_required(self) -> None:
         self.run["expected_task_cwd"] = "/tmp/fixture-t3"
         self.run["t3_parent"] = {

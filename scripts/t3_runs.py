@@ -611,9 +611,15 @@ def items_started_after(t3_home: Path, thread_id: str, after_ms: float) -> list[
 
 
 def provider_logs(t3_home: Path, thread_id: str) -> list[Path]:
-    """A thread's provider event logs. T3 writes the `:` of IDs such as `mcp:<uuid>` as `-` in the file name."""
+    """A thread's provider event logs. T3 writes the `:` of IDs such as `mcp:<uuid>` as `-` in the file name.
+
+    Newer T3 versions cut names over 80 characters there and append the start of the ID's SHA-256."""
     name = thread_id.replace(":", "-")
-    return sorted((t3_home / "userdata" / "logs" / "provider").glob(f"events.{glob.escape(name)}.log*"))
+    names = [name]
+    if len(name) > 80:
+        names.append(f"{name[:80]}-{hashlib.sha256(thread_id.encode()).hexdigest()[:16]}")
+    folder = t3_home / "userdata" / "logs" / "provider"
+    return sorted(path for item in names for path in folder.glob(f"events.{glob.escape(item)}.log*"))
 
 
 def claude_query(t3_home: Path, thread_id: str, session_id: str) -> dict[str, Any]:
