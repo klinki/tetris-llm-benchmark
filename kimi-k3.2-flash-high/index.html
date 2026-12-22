@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TetrisJS</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>Tetris<span>JS</span></h1>
+      <div class="layout">
+        <aside class="sidebar left-panel">
+          <div class="panel">
+            <h2>Hold</h2>
+            <canvas id="hold" width="120" height="100"></canvas>
+            <p class="hint">C</p>
+          </div>
+          <div class="panel stats">
+            <div class="stat">
+              <span class="label">Score</span>
+              <span id="score" class="value">0</span>
+            </div>
+            <div class="stat">
+              <span class="label">Best</span>
+              <span id="best" class="value">0</span>
+            </div>
+            <div class="stat">
+              <span class="label">Level</span>
+              <span id="level" class="value">1</span>
+            </div>
+            <div class="stat">
+              <span class="label">Lines</span>
+              <span id="lines" class="value">0</span>
+            </div>
+          </div>
+        </aside>
+
+        <section class="board-wrap">
+          <div id="banner" class="banner"></div>
+          <canvas id="board" width="300" height="600"></canvas>
+          <div id="overlay" class="overlay hidden">
+            <h2 id="overlay-title">Game Over</h2>
+            <p id="overlay-text">Press R to play again</p>
+            <button id="restart-btn" type="button">Restart</button>
+          </div>
+        </section>
+
+        <aside class="sidebar right-panel">
+          <div class="panel">
+            <h2>Next</h2>
+            <canvas id="next" width="120" height="320"></canvas>
+          </div>
+        </aside>
+      </div>
+
+      <section class="controls">
+        <div><kbd>←</kbd> <kbd>→</kbd> Move</div>
+        <div><kbd>↑</kbd> / <kbd>X</kbd> Rotate CW</div>
+        <div><kbd>Z</kbd> / <kbd>Left Ctrl</kbd> Rotate CCW</div>
+        <div><kbd>↓</kbd> Soft drop</div>
+        <div><kbd>Space</kbd> Hard drop</div>
+        <div><kbd>C</kbd> Hold</div>
+        <div><kbd>R</kbd> Restart</div>
+        <div><kbd>P</kbd> Pause</div>
+      </section>
+    </main>
+
+    <script type="module" src="./dist/main.js"></script>
+  </body>
+</html>
