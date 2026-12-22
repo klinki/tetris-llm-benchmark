@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tilefall</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="dist/main.js"></script>
+</head>
+<body>
+  <h1>Tilefall</h1>
+  <main>
+    <aside>
+      <h2>Hold</h2>
+      <canvas id="hold" class="preview"></canvas>
+      <dl>
+        <dt>Score</dt><dd id="score">0</dd>
+        <dt>Level</dt><dd id="level">1</dd>
+        <dt>Lines</dt><dd id="lines">0</dd>
+      </dl>
+      <p id="message" aria-live="polite"></p>
+    </aside>
+    <div class="well">
+      <canvas id="board"></canvas>
+      <div id="overlay" role="status" hidden>
+        <strong id="overlay-title"></strong>
+        <span id="overlay-hint"></span>
+      </div>
+    </div>
+    <aside>
+      <h2>Next</h2>
+      <canvas id="next" class="preview"></canvas>
+    </aside>
+  </main>
+  <footer>← → move · ↓ soft drop · Space hard drop · ↑ / X and Z / Left Ctrl rotate · C hold · P pause</footer>
+</body>
+</html>

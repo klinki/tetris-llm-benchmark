@@ -1,0 +1,71 @@
+:root {
+  color-scheme: dark;
+  --clay: #1d1714;
+  --kiln: #2a211c;
+  --cream: #f3e9da;
+  --muted: #a8988a;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--clay);
+  color: var(--cream);
+  font: 15px/1.4 system-ui, sans-serif;
+}
+
+h1 { font: 600 28px/1 Georgia, serif; letter-spacing: 0.08em; }
+
+h2, dt {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+main { display: flex; align-items: flex-start; gap: 16px; }
+
+aside { width: 112px; display: flex; flex-direction: column; gap: 8px; }
+
+.preview { width: 80px; }
+
+dd { font-size: 22px; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
+
+#message { color: #e8b563; min-height: 4em; }
+
+.well {
+  position: relative;
+  border: 3px solid #5a4638;
+  border-top-width: 0;
+  border-radius: 0 0 12px 12px;
+  background: var(--kiln);
+}
+
+/* Fit the board into the window, keeping its 1:2 shape. */
+#board { display: block; width: min(320px, calc((100vh - 120px) / 2), calc(100vw - 280px)); }
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgb(29 23 20 / 80%);
+  text-align: center;
+}
+
+#overlay[hidden] { display: none; }
+
+#overlay strong { font: 600 30px/1.2 Georgia, serif; }
+
+footer { color: var(--muted); font-size: 13px; text-align: center; }
