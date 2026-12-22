@@ -1831,3 +1831,35 @@ Playwright/Chromium only; PORT on free 41000–49999 ports; no server patches
 or browser downloads. All owned browsers, servers, temporary copies, logs
 and PNGs were cleaned. `--engine-only`, `--effort`, `--record` and interactive
 `--review` are supported.
+
+## Claude Opus 5.6 low / medium — December 22, 2026
+
+[`opus56-low-medium-review.md`](opus56-low-medium-review.md) records the
+independent **GPT-6.1 Sol xhigh** audit of `claude-opus-5-6-low` then
+`claude-opus-5-6-medium`. Actual model/effort and native session
+`01a29f7a-105b-77c0-8067-3804ce8a3275` were read from the reviewer's own Codex
+`turn_context`. Both score **8.90**, build, pass all **18 / 21** unchanged
+own tests and start in desktop/phone Chromium. Each has one minor finding:
+reset 15 locks at 151 ms instead of granting its final delay through 650 ms.
+Natural gravity, complete scoring, hidden lock-out, lower-row renewal and
+responsive phone supporting panels pass. Different useful test coverage
+supports the same own-tests score of 8.0.
+
+```sh
+python3 .audit/run-opus56-low-medium-audit.py --offline
+```
+
+The [runner](run-opus56-low-medium-audit.py),
+[engine probes](opus56-low-medium-audit.mjs),
+[browser probes](opus56-low-medium-browser.cjs) and
+[evidence](opus56-low-medium-evidence.json) record 28 states, 48 kick lists,
+672 actual rotations, seven spawn types, 100 live bags per run, advanced
+scoring/PC/HD-SPIN-1, cap/retained/lower-row clocks, hidden locks and actual
+keys at 1280×800 / 390×844. Natural gravity and unchanged 60/144 Hz callbacks
+at levels 1/2/10/15 pass; Node and served-Chromium outcomes match. All 16
+final screenshots were inspected, hashed and deleted. The 17 delivery hashes
+per run exclude STATISTICS.md. Installed Playwright/Chromium only; the fixed
+PORT literal changes only in disposable server copies to free 41000–49999
+ports and is restored before comparison. Every owned browser/server and
+temporary copy/log/PNG was cleaned. `--engine-only`, `--effort`, `--record`
+and interactive `--review` are supported.

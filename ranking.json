@@ -4613,6 +4613,44 @@
         }
       ],
       "summary": "Full scoring, broad engine and keyboard tests, and renewed lower-row clocks; reset 15 locks early"
+    },
+    {
+      "run_id": "claude-opus-5-6-low",
+      "audited": "2026-12-22",
+      "scores": {
+        "correctness": 9.5,
+        "tests": 8.0,
+        "code": 9.0,
+        "simplicity": 8.5,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "Reset 15 locks immediately instead of granting its delay",
+          "detail": "A landed floor O receives 15 successful alternating moves after 10 ms each. At 150 ms its timer is zero and reset count is 15; update(1) welds four cells at 151 ms instead of allowing the final reset interval through 650 ms. Actual keys and unchanged browser callbacks reproduce this at both sizes; the same cap condition also forces an early lock on recontact after an exhausted-budget upward kick."
+        }
+      ],
+      "summary": "Readable strict modular Tetris with complete scoring, six previews, responsive panels and meaningful PC/spin tests; the fifteenth lock reset ends its delay early."
+    },
+    {
+      "run_id": "claude-opus-5-6-medium",
+      "audited": "2026-12-22",
+      "scores": {
+        "correctness": 9.5,
+        "tests": 8.0,
+        "code": 9.0,
+        "simplicity": 8.5,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "Reset 15 locks immediately instead of granting its delay",
+          "detail": "A landed floor O receives 15 successful alternating moves after 10 ms each. At 150 ms its timer is zero and reset count is 15; update(1) welds four cells at 151 ms instead of allowing the final reset interval through 650 ms. Actual keys and unchanged browser callbacks reproduce this at both sizes; the same cap condition also forces an early lock on recontact after an exhausted-budget upward kick."
+        }
+      ],
+      "summary": "Readable strict modular Tetris with fractional-row gravity, complete scoring, responsive panels and useful scoring/hidden-lock tests; the fifteenth lock reset ends its delay early."
     }
   ]
 }
