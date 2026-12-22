@@ -156,6 +156,7 @@ remain recorded completion steps.
 | — | [Claude Sonnet 5.6 (low)](claude-sonnet-5-6-low/STATISTICS.md) | `claude-sonnet-5-6` | `low` | T3 Code / Claude Agent SDK | Pending | 210,926 | $0.31 | 1m 46.339s | Not ranked yet |
 | — | [Claude Sonnet 5.6 (medium)](claude-sonnet-5-6-medium/STATISTICS.md) | `claude-sonnet-5-6` | `medium` | T3 Code / Claude Agent SDK | Pending | 354,769 | $0.42 | 2m 26.209s | Not ranked yet |
 | — | [Claude Sonnet 5.6 (high)](claude-sonnet-5-6-high/STATISTICS.md) | `claude-sonnet-5-6` | `high` | T3 Code / Claude Agent SDK | Pending | 444,654 | $0.51 | 2m 56.836s | Not ranked yet |
+| — | [Claude Sonnet 5.6 (xhigh)](claude-sonnet-5-6-xhigh/STATISTICS.md) | `claude-sonnet-5-6` | `xhigh` | T3 Code / Claude Agent SDK | Pending | 1,408,775 | $1.21 | 8m 3.476s | Not ranked yet |
 
 **† Claude Opus 5.5 (medium, original):** Kept as a reference. This original medium run worked inside the benchmark repository and read its README, including the results table with other runs' scores and main defects, before implementing; it may have realized it was being rated, so it is not an independent comparison. The isolated re-run, Claude Opus 5.5 (medium), is the comparable medium result.
 

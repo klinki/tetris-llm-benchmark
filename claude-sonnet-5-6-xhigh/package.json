@@ -1,0 +1,15 @@
+{
+  "name": "drystack",
+  "version": "1.0.0",
+  "description": "A dependency-free falling-block puzzle game written in TypeScript",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node scripts/serve.js",
+    "test": "npm run build && node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}

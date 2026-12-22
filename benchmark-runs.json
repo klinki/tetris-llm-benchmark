@@ -6201,6 +6201,47 @@
         ],
         "review": "Reviewed 2026-12-22 by the orchestrator (Claude Opus 5.6) from the native Claude session. The first command listed the workspace, read its README.md and tried to read the workspace's own Claude memory file, ~/.claude/projects/<this workspace>/memory/MEMORY.md; that file does not exist and its folder is empty, so nothing was read. The T3 tool call is send_to_user, which only shows a message in the run's own thread (it announced the name Stackfall and an original visual style); it reads no other thread. No other tool call was reported outside the workspace. Imported with --allow-outside."
       }
+    },
+    {
+      "id": "claude-sonnet-5-6-xhigh",
+      "label": "Claude Sonnet 5.6 (xhigh)",
+      "order": 1320,
+      "project_dir": "claude-sonnet-5-6-xhigh",
+      "harness": "t3_claude",
+      "harness_label": "T3 Code / Claude Agent SDK",
+      "provider": "claudeAgent",
+      "provider_label": "Claude Agent SDK",
+      "model": "claude-sonnet-5-6",
+      "session_id": "058629b5-dd4a-4151-99fa-835dbec4680f",
+      "t3_thread_id": "thread:project:b110fe4b-0bf7-40f4-8f14-f3ebb05937b1:224003dc-aca4-4ee8-bcf5-1ee04b8fb0d5",
+      "expected_cwd": "/Users/david/tetris-bench/runs/68d5ee687845/tetris",
+      "expected_cwd_basename": "tetris",
+      "reasoning_variant": "xhigh",
+      "web": "open",
+      "cutoff": {
+        "through_user_message": 1,
+        "exclude_inter_message_wait": true
+      },
+      "overhead": {
+        "kind": "unknown"
+      },
+      "spec": {
+        "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "commit": "be3814d81abb080660b24622123a272727605e0b",
+        "modified": false
+      },
+      "t3_provider_instance": "claudeAgent_2",
+      "isolation": {
+        "outside_access": [
+          {
+            "time": "2026-12-22T17:43:49.147Z",
+            "tool": "command_execution",
+            "kind": "command",
+            "reference": "~/Applications"
+          }
+        ],
+        "review": "Reviewed 2026-12-22 by the orchestrator (Claude Opus 5.6) from the native Claude session. The one finding is `ls /Applications ~/Applications` filtered to browser names, to find a browser for testing; it listed names only (Brave and Safari) and read no file. The agent then drove its own game in headless Brave with a fresh profile in its own scratchpad. No other tool call was reported outside the workspace. Imported with --allow-outside."
+      }
     }
   ]
 }
