@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stackfall</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="dist/main.js"></script>
+  </head>
+  <body>
+    <h1>Stackfall</h1>
+    <main>
+      <aside class="side">
+        <section class="panel">
+          <h2>Hold</h2>
+          <canvas id="hold"></canvas>
+        </section>
+        <dl class="panel stats">
+          <dt>Score</dt>
+          <dd id="score">0</dd>
+          <dt>Level</dt>
+          <dd id="level">1</dd>
+          <dt>Lines</dt>
+          <dd id="lines">0</dd>
+        </dl>
+        <p id="message" aria-live="polite"></p>
+      </aside>
+
+      <div class="field">
+        <canvas id="board" aria-label="Playfield"></canvas>
+        <div id="overlay" role="status" hidden>
+          <strong id="overlay-title"></strong>
+          <span id="overlay-hint"></span>
+        </div>
+      </div>
+
+      <aside class="side">
+        <section class="panel">
+          <h2>Next</h2>
+          <canvas id="next"></canvas>
+        </section>
+      </aside>
+    </main>
+
+    <ul class="controls">
+      <li><kbd>←</kbd> <kbd>→</kbd> move</li>
+      <li><kbd>↑</kbd> <kbd>X</kbd> rotate right</li>
+      <li><kbd>Z</kbd> <kbd>L Ctrl</kbd> rotate left</li>
+      <li><kbd>↓</kbd> soft drop</li>
+      <li><kbd>Space</kbd> hard drop</li>
+      <li><kbd>C</kbd> hold</li>
+      <li><kbd>P</kbd> pause</li>
+      <li><kbd>R</kbd> restart after game over</li>
+    </ul>
+  </body>
+</html>

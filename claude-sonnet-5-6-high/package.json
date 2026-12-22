@@ -1,0 +1,16 @@
+{
+  "name": "stackfall",
+  "version": "1.0.0",
+  "description": "A dependency-free falling-block puzzle game for the browser",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "prestart": "npm run build",
+    "start": "node server.mjs",
+    "test": "npm run build && node --test \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}
