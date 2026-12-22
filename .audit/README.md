@@ -1767,3 +1767,33 @@ Browser assertions reproduce low's distorted phone hold and old hold-clock
 phase; all phone panels fit in width. Only low/high temporary port literals
 change; servers use free 41000–49999 ports. Browsers, process groups and
 copies are closed/deleted. No authored implementation is repaired or edited.
+
+## Claude Sonnet 5.6 low / medium — December 22, 2026
+
+[`sonnet56-low-medium-review.md`](sonnet56-low-medium-review.md) records the
+independent **GPT-6.1 Sol xhigh** audit of `claude-sonnet-5-6-low` and
+`claude-sonnet-5-6-medium`, in that order. Actual model/effort and native session
+`01a29ee0-f973-70a0-9f9f-dfc55b47cac2` were read from the reviewer's own Codex
+`turn_context`. Scores are **7.90 / 8.80**. Both build, pass all **12 / 17**
+unchanged own tests and start in desktop/phone Chromium. Low's browser input
+resets normal gravity every frame; both lock prematurely after reset 15;
+low also clips phone supporting panels. The review explains why the custom
+names and seven distinct piece palettes receive no deduction under the
+existing benchmark interpretation. High and xhigh are outside this audit.
+
+```sh
+python3 .audit/run-sonnet56-low-medium-audit.py --offline
+```
+
+The [runner](run-sonnet56-low-medium-audit.py),
+[engine probes](sonnet56-low-medium-audit.mjs),
+[browser probes](sonnet56-low-medium-browser.cjs) and
+[evidence](sonnet56-low-medium-evidence.json) preserve fresh-copy workflows,
+all 28 states/48 kick lists/672 actual rotations, 100 live bags per run,
+advanced scoring/PC/HD-SPIN-1, lock/retained/lower-row clocks, hidden locks,
+unchanged callbacks at 60/144 Hz and real keys at 1280×800 / 390×844.
+All 16 final screenshots were inspected, hashed and deleted. The 17 delivery
+hashes per run exclude STATISTICS.md. Installed Playwright/Chromium only;
+PORT on free 41000–49999 ports; no server patches or browser downloads.
+All owned browsers, servers, temporary copies, logs and PNGs were cleaned.
+`--engine-only`, `--effort`, `--record` and interactive `--review` are supported.

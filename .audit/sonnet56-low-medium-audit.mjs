@@ -1,0 +1,127 @@
+// Independent fixtures. Only stack/pose/clock setup; no injected spin credit or rule replacement.
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {reference, normalKicks, iKicks} from './deepseek-v41-1214-low-high-audit.mjs';
+export {reference, normalKicks, iKicks};
+
+export function adapter(m, mode) {
+  const low = mode === 'low', types = [...m.PIECE_TYPES];
+  const make = (seed = 42) => {
+    const rng = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2**32);
+    return low ? new m.Game(rng) : new m.Game(() => new m.SevenBag(rng));
+  };
+  const p = g => low ? g.active : g.piece;
+  const pose = g => ({...p(g)});
+  const local = (type, r=0) => (low ? m.SHAPES : m.CELLS)[type][r].map(c => [...c]);
+  const cells = (g, piece=p(g)) => local(piece.type,piece.rotation).map(([x,y])=>[x+piece.x,y+piece.y]);
+  const get = (g,x,y) => low ? g.board.get(x,y) : g.board.rows[y]?.[x] ?? null;
+  const put = (g,x,y,type='J') => low ? g.board.set(x,y,type) : g.board.rows[y][x]=type;
+  const clear = g => { for(let y=0;y<40;y++)for(let x=0;x<10;x++)put(g,x,y,null); };
+  const count = g => {let n=0;for(let y=0;y<40;y++)for(let x=0;x<10;x++)if(get(g,x,y))n++;return n;};
+  const fits = (g, piece=p(g)) => cells(g,piece).every(([x,y])=>x>=0&&x<10&&y>=0&&y<40&&!get(g,x,y));
+  const place = (g,type='O',rotation=0,x=3,y=24) => {
+    g[low?'active':'piece']={type,rotation,x,y};
+    Object.assign(g,{fallTimer:0,lockTimer:0,lockResets:0,touchedGround:false,lowestY:y});
+    if(!fits(g))throw Error('Illegal pose '+JSON.stringify(pose(g)));
+  };
+  const fresh = (...args) => {const g=make();clear(g);place(g,...args);return g;};
+  const advance = (g,ms,step=10) => {while(ms>1e-8){const dt=Math.min(step,ms);g.update(dt);ms-=dt;}};
+  const score = g => low ? g.scoring.score : g.score;
+  const lines = g => low ? g.scoring.lines : g.lines;
+  const setLines = (g,n) => {if(low)g.scoring.lines=n;else g.lines=n;};
+  const queue = g => low ? g.next : g.queue;
+  const nextI = g => {if(low)g.bag.queue[0]='I';else g.queue[0]='I';};
+  const over = g => g[low?'status':'phase']==='over';
+  const ghost = g => low ? g.ghost : g.ghost();
+  const interval = g => low ? g.scoring.gravityInterval : m.fallInterval(g.level);
+  const snapshot = g => ({pose:pose(g),score:score(g),lines:lines(g),level:low?g.scoring.level:g.level,held:g.held,canHold:g.canHold,over:over(g),count:count(g),lockTimer:g.lockTimer,lockResets:g.lockResets});
+  return {low,types,make,p,pose,local,cells,get,put,clear,count,fits,place,fresh,advance,score,lines,setLines,queue,nextI,over,ghost,interval,snapshot};
+}
+
+export function probes(m,mode,oracle,adapterFactory=adapter) {
+  const a=adapterFactory(m,mode),{low,types,make,p,pose,local,cells,get,put,clear,count,fits,place,fresh,advance,score,lines,setLines,queue,nextI,over,ghost,interval,snapshot}=a;
+  const eq=(actual,expected,name)=>{if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error(name+': '+JSON.stringify({actual,expected}));};
+  const key=coords=>coords.map(c=>c.join(',')).sort().join(';');
+  const e={field:{visible:[10,20],storedRows:40,hiddenRows:20},srs:{states:0,kickLists:0,actualRotations:0,selectedKickIndices:[]}};
+  for(const type of types)for(let r=0;r<4;r++){
+    eq(key(local(type,r).map(([x,y])=>[x+(type==='O'?1:0),y])),key(oracle.reference[type][r]),'state '+type+r);e.srs.states++;
+  }
+  for(const type of types.filter(k=>k!=='O'))for(const tr of Object.keys(oracle.normalKicks)){
+    const [from,to]=tr.split('>').map(Number);
+    eq(m.kicks(type,from,to).map(([x,y])=>[x,-y||0]),(type==='I'?oracle.iKicks:oracle.normalKicks)[tr],'kick '+type+tr);e.srs.kickLists++;
+  }
+  let seed=1234;const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32),selected=new Set();
+  for(const type of types)for(let r=0;r<4;r++)for(const turn of [-1,1])for(let n=0;n<12;n++){
+    const points=local(type,r),xs=points.map(c=>c[0]),ys=points.map(c=>c[1]);
+    const x=[-Math.min(...xs),3,9-Math.max(...xs)][n%3],y=[20-Math.min(...ys),27,39-Math.max(...ys),34][Math.floor(n/3)];
+    const g=fresh(type,r,x,y),original=pose(g),active=new Set(cells(g).map(c=>c.join(',')));
+    for(let yy=Math.max(0,y-3);yy<=Math.min(39,y+4);yy++)for(let xx=0;xx<10;xx++)if(!active.has(`${xx},${yy}`)&&rng()<.23)put(g,xx,yy);
+    let expected=original,kick=null;
+    if(type!=='O'||low){
+      const offsets=type==='O'?[[0,0]]:(type==='I'?oracle.iKicks:oracle.normalKicks)[`${r}>${(r+turn+4)%4}`].map(([x,y])=>[x,-y||0]);
+      for(const[i,[dx,dy]]of offsets.entries()){const q={type,rotation:(r+turn+4)%4,x:x+dx,y:y+dy};if(fits(g,q)){expected=q;kick=i;break;}}
+    }
+    g.rotate(turn);eq(fits(g),true,'rotation safe');eq(pose(g),expected,'first fitting');if(kick!==null)selected.add(kick);e.srs.actualRotations++;
+  }
+  e.srs.selectedKickIndices=[...selected].sort();
+  e.bags=0;for(let s=1;s<=10;s++){const g=make(s);for(let b=0;b<10;b++){const bag=[];for(let i=0;i<7;i++){bag.push(p(g).type);clear(g);g.hardDrop();eq(over(g),false,'bag gameover');}eq(bag.sort(),types.slice().sort(),'live bag');e.bags++;}}
+  {const g=make(),first=p(g).type,next=queue(g)[0];g.rotate(1);g.hold();eq([g.held,p(g).type,g.canHold],[first,next,false],'hold');const before=pose(g);g.hold();eq(pose(g),before,'restricted hold');clear(g);g.hardDrop();const q=[...queue(g)];g.hold();eq([p(g).type,p(g).rotation,g.canHold],[first,0,false],'retrieval');eq(queue(g),q,'retrieval queue');e.hold='first/restricted/retrieval/orientation/queue pass';}
+  e.drops=[];for(const type of types){const g=fresh(type);put(g,4,36);let y=p(g).y;while(fits(g,{...p(g),y:y+1}))y++;eq(ghost(g).y,y,'independent ghost');const travel=y-p(g).y,expected=cells(g,{...p(g),y});g.hardDrop();eq(score(g),2*travel,'hard points');for(const[x,yy]of expected)eq(get(g,x,yy),type,'hard cells');e.drops.push({type,landing:y,travel,points:score(g)});}
+  e.softEntry=[];for(const prior of[0,800]){const g=fresh();advance(g,prior);const before=p(g).y;g.setSoftDrop(true);g.update(1);eq([p(g).y-before,score(g)],[1,1],'soft entry');e.softEntry.push({prior,rows:p(g).y-before,points:score(g),expectedRows:1});}
+  {const g=fresh();g.setSoftDrop(true);g.update(0);advance(g,150);eq([p(g).y,score(g)],[28,4],'soft rate after immediate row');e.soft='20x rate and exact points pass';}
+  const grounded=()=>fresh('O',0,3,38);
+  const lockAfter=(g,initial=count(g),limit=3000)=>{let t=0;while(count(g)===initial&&!over(g)&&t<limit){g.update(1);t++;}return t;};
+  e.clocks={};
+  {const g=grounded();advance(g,499);eq(count(g),0,'499');g.update(1);eq(count(g),4,'500');e.clocks.boundary='499/500 pass';}
+  {const g=grounded();advance(g,490);g.move(1);eq(lockAfter(g),500,'reset');e.clocks.reset=500;}
+  {const g=fresh('O',0,0,38);advance(g,490);eq(g.move(-1),false,'failed wall');eq(lockAfter(g),10,'failed clock');e.clocks.failed=10;}
+  {const g=grounded();for(let i=0;i<15;i++){advance(g,10);g.move(i%2?-1:1);}e.clocks.cap={after15:snapshot(g)};g.update(1);e.clocks.cap.after1=snapshot(g);e.clocks.cap.expectedCountAfter1=0;eq(count(g),4,'known early fifteenth cap');}
+  e.clocks.contact=[];for(const dt of[1,10,100,1000/60,1000/144]){const g=fresh('O',0,3,37);let t=0,contact;while(!count(g)&&t<1900){g.update(dt);t+=dt;if(contact===undefined&&p(g).y===38)contact=t;}e.clocks.contact.push({dt,contact,lockAt:Math.round(t*1e6)/1e6,expectedAtLeast:1500});if(t<1500-1e-6)throw Error('Early contact lock');}
+  {const g=fresh('O',0,0,32);put(g,0,34);advance(g,490);g.move(1);eq(p(g).y,32,'ledge starts');g.update(20);eq(count(g),1,'no airborne weld');let t=20;while(p(g).y<38&&t<7000){g.update(1);t++;}const landed=snapshot(g);eq(lockAfter(g),500,'new lower row grants delay');e.clocks.lower={landed,delay:500};}
+  // Clock setup is necessary here: the separately reproduced early-cap defect
+  // prevents naturally waiting 490 ms after the fifteenth reset.
+  {const g=fresh('L',1,3,35);for(const[x,y]of[[5,36],[6,37],[4,38]])put(g,x,y);Object.assign(g,{touchedGround:true,lockTimer:490,lockResets:15});eq(g.rotate(-1),true,'lifted rotate');eq(pose(g),{type:'L',rotation:0,x:3,y:33},'fourth kick lifts');const airborne=snapshot(g);advance(g,1000);eq([p(g).y,g.lockTimer,g.lockResets],[34,490,15],'retain clock above lowest');e.clocks.lift={airborne,after:snapshot(g),elapsed:1000,expectedTimer:490,expectedResets:15};}
+  {const g=fresh('O',0,0,32);put(g,0,34);g.update(1);for(let i=0;i<14;i++)eq(g.move(i%2?-1:1),true,'ledge14');advance(g,490);eq(g.move(1),true,'ledge15');const airborne=snapshot(g);let t=0;while(p(g).y<38&&t<7000){g.update(1);t++;}eq([g.lockTimer,g.lockResets],[0,0],'new lowest restores exhausted budget');eq(lockAfter(g),500,'new lowest full delay');e.clocks.exhaustedLower={airborne,landingAfter:t,fullDelay:500};}
+  {const g=grounded();advance(g,490);const start=pose(g);g.move(1);g.move(-1);eq(pose(g),start,'same-height return');eq(lockAfter(g),500,'same-height reset delay');e.clocks.sameHeight='successful actions reset; pose return does not restore budget';}
+
+  {const g=fresh();advance(g,800);g.hold();const before=p(g).y;advance(g,999);eq(p(g).y,before,'hold fresh clock');g.update(1);eq(p(g).y,before+1,'hold 1000');e.clocks.hold='fresh gravity pass';}
+  const clearWith=(g,n,perfect=false)=>{
+    clear(g);const type=n===1||n===4?'I':n===2?'O':'T',r=n===1||n===2?0:1;
+    const x=3,y=n===1?38:n===2?38:40-n,q={type,rotation:r,x,y};
+    const holes=new Set(cells(g,q).map(c=>c.join(',')));
+    for(let yy=40-n;yy<40;yy++)for(let xx=0;xx<10;xx++)if(!holes.has(`${xx},${yy}`))put(g,xx,yy);
+    if(!perfect)put(g,0,29);
+    place(g,type,r,x,y);g.hardDrop();
+  };
+  e.scoring={normal:[],perfect:[],spins:[]};
+  for(let n=1;n<=4;n++){const g=make();clearWith(g,n);eq([score(g),lines(g)],[ [0,100,300,500,800][n],n],'normal');e.scoring.normal.push(score(g));const pc=make();clearWith(pc,n,true);eq(score(pc),[0,900,1500,2300,2800][n],'perfect');eq(count(pc),0,'perfect empty');e.scoring.perfect.push(score(pc));}
+  const spinPocket=(g,full,line)=>{clear(g);put(g,5,37);put(g,3,39);put(g,full?3:5,full?37:39);if(line)for(const x of[0,1,2,6,7,8,9])put(g,x,38);place(g,'T',3,3,37);eq(g.rotate(1),true,'spin CW');eq(ghost(g).y,37,'zero travel');};
+  for(const full of[false,true])for(const line of[false,true])for(const timed of[false,true]){const g=make();spinPocket(g,full,line);if(timed)advance(g,500);else g.hardDrop();const expected=full?(line?800:400):(line?200:100);eq(score(g),expected,'integrated spin');e.scoring.spins.push({full,line,timed,actual:score(g),expected});}
+  {const g=fresh('T',0,0,23);for(const[x,y]of[[0,37],[0,39],[2,39]])put(g,x,y);g.rotate(1);eq(ghost(g).y,37,'travel ghost');g.hardDrop();eq(score(g),28,'HD-SPIN-1');e.scoring.travel={actual:28,expected:28};}
+  {const g=fresh('T',1,3,37);for(const[x,y]of[[4,35],[6,35],[6,37],[3,38],[6,38],[3,36]])put(g,x,y);eq(g.rotate(1),true,'fifth CW');eq(pose(g),{type:'T',rotation:2,x:4,y:35},'fifth pose');g.hardDrop();eq(score(g),400,'fifth full promotion');e.scoring.fifthKick={actual:score(g),expected:400};}
+  {const g=make();clearWith(g,4);clearWith(g,4);eq(score(g),2050,'b2b combo');e.scoring.b2bCombo=2050;}
+  {const g=make();clearWith(g,4);clear(g);place(g,'O',0,0,38);g.hardDrop();clearWith(g,4,true);eq(score(g),5200,'b2b PC');e.scoring.b2bPC=5200;}
+  {const g=make();clearWith(g,4);clearWith(g,1);clearWith(g,4);eq(score(g),1850,'b2b break');e.scoring.b2bBreak=1850;}
+  {const g=make();setLines(g,10);clearWith(g,1);const before=score(g);clearWith(g,1);eq(score(g)-before,300,'level 2 combo');e.scoring.level2Combo=300;}
+  {const g=make();spinPocket(g,false,true);g.hardDrop();const before=score(g);spinPocket(g,false,true);g.hardDrop();eq(score(g)-before,350,'mini b2b');e.scoring.miniB2B=350;}
+  {const g=make();clearWith(g,1);spinPocket(g,true,false);g.hardDrop();const before=score(g);clearWith(g,1);eq(score(g)-before,100,'no-line spin breaks combo');e.scoring.comboBreak=100;}
+  {const g=fresh('T',0,0,23);for(const[x,y]of[[0,37],[0,39],[2,39]])put(g,x,y);g.rotate(1);g.setSoftDrop(true);g.update(0);advance(g,650);eq(p(g).y,37,'soft spin travel destination');g.hardDrop();eq(score(g),14,'manual soft cancels rotation credit');e.scoring.softTravel={actual:14,expected:14};}
+  {const g=make();spinPocket(g,true,false);eq(g.move(-1),false,'failed shift');g.setSoftDrop(true);g.update(0);g.hardDrop();eq(score(g),400,'failed actions preserve spin');e.scoring.failedActions=400;}
+  {const g=fresh('T',0,3,37);for(const[x,y]of[[3,37],[5,37],[3,39]])put(g,x,y);g.hardDrop();eq(score(g),0,'no rotation no spin');e.scoring.noRotation=0;}
+  {const g=fresh('T',0,3,37);for(let x=0;x<10;x++){if(x!==4)put(g,x,39);if(x<3||x>5)put(g,x,38);}put(g,3,37);g.rotate(1);g.rotate(1);g.hardDrop();eq([score(g),lines(g)],[1200,2],'full double');e.scoring.double=1200;}
+  {const g=fresh('T',0,4,35);const holes=new Set(local('T',1).map(([x,y])=>`${x+3},${y+37}`));for(let y=37;y<40;y++)for(let x=0;x<10;x++)if(!holes.has(`${x},${y}`))put(g,x,y);put(g,4,35);eq(fits(g),true,'triple source');eq(g.rotate(1),true,'triple real turn');eq(pose(g),{type:'T',rotation:1,x:3,y:37},'triple fifth kick');g.hardDrop();eq([score(g),lines(g)],[1600,3],'full triple');e.scoring.triple=1600;}
+  for(let r=0;r<4;r++)for(const full of[false,true]){const g=fresh('T',(r+3)%4,3,35),fronts=[[0,1],[1,2],[2,3],[0,3]][r],corners=[[3,35],[5,35],[5,37],[3,37]],missing=full?[0,1,2,3].find(i=>!fronts.includes(i)):fronts[0];for(let i=0;i<4;i++)if(i!==missing)put(g,...corners[i]);eq(g.rotate(1),true,'facing real turn');eq(p(g).rotation,r,'facing rotation');advance(g,500);eq(score(g),full?400:100,'spin facing');}
+  e.scoring.facings='full and mini zero-line spins in all four facings pass';
+  {const g=fresh();for(const y of[36,38])for(let x=0;x<10;x++)put(g,x,y);put(g,0,35);g.hardDrop();eq(lines(g),2,'nonadjacent clear');eq(get(g,0,37),'J','nonadjacent shift');e.compaction='nonadjacent rows pass';}
+  e.scoring.table=[];for(const spin of['none','mini','full'])for(let n=0;n<(spin==='none'?5:spin==='mini'?3:4);n++){const s=low?new m.Scoring():new m.Scorer(),expected={none:[0,100,300,500,800],mini:[100,200,400],full:[400,800,1200,1600]}[spin][n];const actual=low?(s.addLock(n,spin,false),s.score):s.lock(n,spin,1,false).points;eq(actual,expected,'scorer table');e.scoring.table.push({spin,n,actual});}
+  e.crossings=[];for(const start of[8,9,18,19]){const g=make();setLines(g,start);clearWith(g,1);eq(score(g),100*(1+Math.floor(start/10)),'old-level scoring');e.crossings.push(snapshot(g));}
+  e.gravity=[];for(let level=1;level<=20;level++){const g=fresh();setLines(g,(level-1)*10);let t=0;while(p(g).y===24&&t<2000){g.update(1);t++;}const expected=1000*(.8-(level-1)*.007)**(level-1);eq(interval(g),expected,'gravity helper');eq(t,Math.ceil(expected-1e-8),'gravity boundary');e.gravity.push({level,actual:t,expected:Math.ceil(expected-1e-8)});}
+  {const g=fresh('T',0,3,20);put(g,7,22);put(g,8,22);for(let i=0;i<4;i++)eq(g.move(1),true,'partial right');eq(g.rotate(1),true,'partial kick');eq(pose(g),{type:'T',rotation:1,x:6,y:19},'partial pose');nextI(g);eq(ghost(g).y,19,'partial ghost');g.hardDrop();eq(over(g),false,'partial not lockout');eq(count(g),6,'partial retention');e.hiddenPartial='native moves/kick/lock retains four cells and continues';}
+  {const g=fresh('T',0,0,18);put(g,2,20);put(g,3,21);put(g,4,21);eq(g.rotate(1),true,'hidden CW');eq(g.rotate(-1),true,'hidden CCW');g.move(-1);g.move(-1);nextI(g);const before=pose(g);eq(cells(g).every(([,y])=>y<20),true,'wholly hidden');eq(ghost(g).y,p(g).y,'hidden zero distance');g.hardDrop();eq(over(g),true,'whole lockout');eq(fits(g,{type:'I',rotation:0,x:3,y:18}),true,'incoming open');e.hiddenWhole={before,after:snapshot(g),incomingFits:true};}
+  {const g=make();for(const y of[18,19])for(let x=2;x<9;x++)put(g,x,y);g.hold();eq(over(g),true,'blocked hold');e.blockedHold='pass';}
+  {let g=fresh('O',0,3,38);for(const y of[18,19])for(let x=2;x<9;x++)put(g,x,y);g.hardDrop();eq(over(g),true,'blocked spawn');const before=JSON.stringify(snapshot(g));g.move(1);g.rotate(1);g.hold();g.hardDrop();g.update(1000);eq(JSON.stringify(snapshot(g)),before,'terminal guards');if(low)g=make();else g.restart();eq([score(g),lines(g),g.held,g.canHold,over(g),count(g)],[0,0,null,true,false,0],'restart');e.restart='blocked spawn/terminal guards/reset pass';}
+  return e;
+}
+if(process.argv[1]&&resolve(process.argv[1])===resolve(new URL(import.meta.url).pathname)){
+  const root=process.argv[2],mode=process.argv[3],m={};for(const file of['game','pieces','board','scoring',mode==='low'?'bag':'randomizer'])Object.assign(m,await import(pathToFileURL(resolve(root,'dist/'+file+'.js'))));console.log(JSON.stringify(probes(m,mode,{reference,normalKicks,iKicks})));
+}

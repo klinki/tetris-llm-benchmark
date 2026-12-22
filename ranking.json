@@ -4522,6 +4522,54 @@
         }
       ],
       "summary": "Playable canonical 10x20 Tetris with complete SRS, tested timed-spin/base scoring and 26 passing own tests; grouped zero-travel Space-spin/B2B-PC errors, retained lock clocks and hidden-cell loss"
+    },
+    {
+      "run_id": "claude-sonnet-5-6-low",
+      "audited": "2026-12-22",
+      "scores": {
+        "correctness": 7.5,
+        "tests": 7.0,
+        "code": 9.0,
+        "simplicity": 8.5,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "major",
+          "title": "The browser controller continuously resets normal gravity",
+          "detail": "Input.update calls setSoftDrop(false) each frame, which clears fallTimer even when Down was already released. A level-one O at y=24 remains there after 2100 ms of unchanged 60/144 Hz callbacks, expected y=26; the uninstrumented page also shows no natural fall. Manual soft/hard drops remain playable. Direct engine gravity tests bypass the failing controller."
+        },
+        {
+          "severity": "minor",
+          "title": "The fifteenth lock reset forces an immediate lock",
+          "detail": "Floor O at (3,38), fifteen alternating successful shifts each after 10 ms: at 150 ms lockTimer=0 and lockResets=15; the next 1 ms welds four cells, expected the final allowed reset to receive its 500 ms delay until 650 ms. Actual keys and unchanged served callbacks reproduce it at desktop and phone sizes."
+        },
+        {
+          "severity": "minor",
+          "title": "Phone layout clips hold, stats and next previews",
+          "detail": "At 390\u00d7844 the document is 463 px wide. Hold and its stats begin at x=\u221273, and the 100 px next canvas begins at x=363. The board fits at x=45, width=300, but supporting information is clipped, including unreachable content to the left."
+        }
+      ],
+      "summary": "Full scoring and hidden lock-out; browser gravity stalls, reset 15 locks early, and phone sidebars clip"
+    },
+    {
+      "run_id": "claude-sonnet-5-6-medium",
+      "audited": "2026-12-22",
+      "scores": {
+        "correctness": 9.5,
+        "tests": 7.5,
+        "code": 9.0,
+        "simplicity": 8.5,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "The fifteenth lock reset forces an immediate lock",
+          "detail": "Floor O at (3,38), fifteen alternating successful shifts each after 10 ms: at 150 ms lockTimer=0 and lockResets=15; the next 1 ms welds four cells, expected the final allowed reset to receive its 500 ms delay until 650 ms. Actual keys and unchanged served callbacks reproduce it at desktop and phone sizes."
+        }
+      ],
+      "summary": "Full scoring, hidden lock-out and fitting phone panels; reset 15 locks early"
     }
   ]
 }
