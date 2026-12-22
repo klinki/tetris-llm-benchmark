@@ -19,9 +19,18 @@
     {"name": "Xiaomi", "tiers": ["MiMo Flash"]},
     {"name": "StepFun", "tiers": ["Step"]},
     {"name": "SubQ", "tiers": ["Savant"]},
+    {"name": "Moonshot", "tiers": ["Kimi Flash"]},
     {"name": "Unattributed", "tiers": ["Beam", "Space Bunny", "HungerG"]}
   ],
   "models": {
+    "kimi-k3.2-flash": {
+      "label": "Kimi K3.2 Flash",
+      "family": "Moonshot", "tier": "Kimi Flash", "version": "3.2",
+      "prices": {"input": 0.30, "cache_read": 0.006, "cache_write": 0.30, "output": 1.20},
+      "evidence": "official",
+      "source": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart.md",
+      "note": "Runs select opencode-go/kimi-k3.2-flash. Moonshot's announced input, cached-input and output rates, checked 2026-12-22, before the model was generally available on its own platform; OpenCode Go lists the same rates. The cache-write rate is OpenCode Go's (https://opencode.ai/zen/go/v1/models), because Moonshot's guide gives none. The OpenCode Go subscription charge is separate."
+    },
     "minimax-m4": {
       "label": "MiniMax M4",
       "family": "MiniMax", "tier": "M", "version": "4",
