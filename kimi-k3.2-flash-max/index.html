@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="TetrisJS — browser Tetris built with TypeScript and following the Tetris Guideline." />
+    <title>TetrisJS — Guideline Tetris</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-tetromino" aria-hidden="true">
+            <span class="sq t1"></span><span class="sq t2"></span><span class="sq t3"></span><span class="sq t4"></span>
+          </div>
+          <div>
+            <h1>Tetris<span class="brand-accent">JS</span></h1>
+            <p class="tagline">Super Rotation System · 7-Bag</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="pause-header" class="secondary-button" type="button" data-action="pause" title="Pause or resume (P)">Pause</button>
+          <button id="restart-header" class="secondary-button" type="button" data-action="restart" title="Restart game (R)">Restart</button>
+        </div>
+      </header>
+
+      <section class="game-layout" aria-label="Tetris game">
+        <aside class="side-panel left-panel">
+          <section class="panel-card hold-card" aria-label="Hold piece">
+            <div class="card-heading">
+              <h2>Hold</h2>
+              <kbd>C</kbd>
+            </div>
+            <div class="preview-frame hold-frame">
+              <canvas id="hold-canvas" width="132" height="104" aria-label="Hold canvas"></canvas>
+            </div>
+          </section>
+
+          <section class="panel-card stats-card" aria-label="Statistics">
+            <div class="stat">
+              <span class="stat-label">Score</span>
+              <strong id="score" class="stat-value score-value">0</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Level</span>
+              <strong id="level" class="stat-value">1</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Lines</span>
+              <strong id="lines" class="stat-value">0</strong>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat stat-compact">
+              <span class="stat-label">Best</span>
+              <strong id="best-score" class="stat-value small">0</strong>
+            </div>
+            <div class="stat stat-compact">
+              <span class="stat-label">Back-to-Back</span>
+              <strong id="b2b-indicator" class="status-pill">Off</strong>
+            </div>
+            <div class="stat stat-compact">
+              <span class="stat-label">Combo</span>
+              <strong id="combo" class="stat-value small">—</strong>
+            </div>
+          </section>
+        </aside>
+
+        <div class="board-column">
+          <div id="action-banner" class="action-banner" aria-live="polite"></div>
+          <div id="board-stage" class="board-stage">
+            <canvas
+              id="board"
+              class="board-canvas"
+              width="300"
+              height="600"
+              tabindex="0"
+              role="img"
+              aria-label="Tetris playfield, 10 columns by 20 rows"
+            ></canvas>
+
+            <div id="pause-overlay" class="board-overlay" hidden>
+              <div class="overlay-card">
+                <p class="overlay-eyebrow">Take a breath</p>
+                <h2>Paused</h2>
+                <p class="overlay-tip">Press <kbd>P</kbd> or click below to resume</p>
+                <button class="primary-button" type="button" data-action="pause">Resume</button>
+              </div>
+            </div>
+
+            <div id="game-over-overlay" class="board-overlay" hidden>
+              <div class="overlay-card">
+                <p class="overlay-eyebrow danger">Top Out</p>
+                <h2>Game Over</h2>
+                <p class="overlay-score">Score: <strong id="final-score">0</strong></p>
+                <p class="overlay-stats"><span id="final-lines">0</span> lines · Level <span id="final-level">1</span></p>
+                <p class="overlay-tip">Press <kbd>R</kbd> to restart</p>
+                <button id="restart-button" class="primary-button" type="button" data-action="restart">Restart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-panel right-panel">
+          <section class="panel-card next-card" aria-label="Next pieces">
+            <div class="card-heading">
+              <h2>Next</h2>
+              <span class="muted-tag">7-bag</span>
+            </div>
+            <div class="preview-frame next-frame">
+              <canvas id="next-canvas" width="132" height="348" aria-label="Next queue canvas"></canvas>
+            </div>
+          </section>
+
+          <section class="panel-card controls-card" aria-label="Keyboard controls">
+            <h2>Controls</h2>
+            <ul class="controls-list">
+              <li><span>Move</span><span><kbd>←</kbd> <kbd>→</kbd></span></li>
+              <li><span>Rotate CW</span><span><kbd>↑</kbd> / <kbd>X</kbd></span></li>
+              <li><span>Rotate CCW</span><span><kbd>Z</kbd> / <kbd>Ctrl</kbd></span></li>
+              <li><span>Soft drop</span><span><kbd>↓</kbd></span></li>
+              <li><span>Hard drop</span><span><kbd>Space</kbd></span></li>
+              <li><span>Hold</span><span><kbd>C</kbd></span></li>
+              <li><span>Restart</span><span><kbd>R</kbd></span></li>
+            </ul>
+          </section>
+        </aside>
+      </section>
+
+      <section class="touch-controls" aria-label="On-screen controls">
+        <button id="control-left" class="touch-button" type="button" data-action="left" aria-label="Move left">←</button>
+        <button id="control-ccw" class="touch-button" type="button" data-action="rotate-ccw" aria-label="Rotate counter clockwise">↺</button>
+        <button id="control-down" class="touch-button" type="button" data-action="soft-drop" aria-label="Soft drop">↓</button>
+        <button id="control-cw" class="touch-button" type="button" data-action="rotate-cw" aria-label="Rotate clockwise">↻</button>
+        <button id="control-drop" class="touch-button accent" type="button" data-action="hard-drop" aria-label="Hard drop">Drop</button>
+        <button id="control-hold" class="touch-button" type="button" data-action="hold" aria-label="Hold piece">Hold</button>
+        <button id="control-right" class="touch-button" type="button" data-action="right" aria-label="Move right">→</button>
+      </section>
+
+      <p id="announcer" class="sr-only" aria-live="assertive"></p>
+    </main>
+
+    <script type="module" src="./dist/main.js"></script>
+  </body>
+</html>

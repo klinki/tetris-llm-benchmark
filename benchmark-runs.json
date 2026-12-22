@@ -6440,6 +6440,35 @@
         "commit": "ea531a7ca28b9a429ce2a56d1cff15ea9551dbc5",
         "modified": false
       }
+    },
+    {
+      "id": "kimi-k3.2-flash-max",
+      "label": "Kimi K3.2 Flash (max)",
+      "order": 1390,
+      "project_dir": "kimi-k3.2-flash-max",
+      "harness": "t3_opencode",
+      "harness_label": "T3 Code / OpenCode",
+      "provider": "opencode-go",
+      "provider_label": "opencode-go",
+      "model": "kimi-k3.2-flash",
+      "session_id": "ses_d600ffb3cffeyTH5xc6JGMMoxq",
+      "t3_thread_id": "thread:project:1430e28b-a331-4a8f-956a-fcc78daf6c15:2da1e192-d28f-4aa6-9f39-ea689567d09d",
+      "expected_cwd": "/Users/david/tetris-bench/runs/7dbcf4bbdb7c/tetris",
+      "expected_cwd_basename": "tetris",
+      "reasoning_variant": "max",
+      "web": "open",
+      "cutoff": {
+        "through_user_message": 1,
+        "exclude_inter_message_wait": true
+      },
+      "overhead": {
+        "kind": "unknown"
+      },
+      "spec": {
+        "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "commit": "59ed7a49856ee0e9b479fdebf02915fa9ba1989a",
+        "modified": false
+      }
     }
   ]
 }
