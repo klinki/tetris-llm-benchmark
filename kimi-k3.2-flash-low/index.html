@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TetrisJS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>TetrisJS</h1>
+    <div class="layout">
+      <section class="side">
+        <div class="panel">
+          <h2>Hold (C)</h2>
+          <canvas id="hold" width="120" height="100"></canvas>
+        </div>
+        <div class="panel stats">
+          <div>Score<strong id="score">0</strong></div>
+          <div>Level<strong id="level">1</strong></div>
+          <div>Lines<strong id="lines">0</strong></div>
+        </div>
+      </section>
+
+      <div class="board-wrap">
+        <canvas id="board" width="300" height="600"></canvas>
+        <div id="overlay" class="overlay hidden">
+          <h2>Game Over</h2>
+          <p>Press R to restart</p>
+        </div>
+      </div>
+
+      <section class="side">
+        <div class="panel">
+          <h2>Next</h2>
+          <canvas id="next" width="120" height="380"></canvas>
+        </div>
+        <div class="panel controls">
+          <p><kbd>←</kbd> <kbd>→</kbd> Move</p>
+          <p><kbd>↑</kbd> / <kbd>X</kbd> Rotate CW</p>
+          <p><kbd>Z</kbd> / <kbd>Ctrl</kbd> Rotate CCW</p>
+          <p><kbd>↓</kbd> Soft drop</p>
+          <p><kbd>Space</kbd> Hard drop</p>
+          <p><kbd>C</kbd> Hold</p>
+          <p><kbd>R</kbd> Restart</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="dist/main.js"></script>
+</body>
+</html>

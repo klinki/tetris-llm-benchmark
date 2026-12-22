@@ -6371,6 +6371,46 @@
           "effort": "medium"
         }
       ]
+    },
+    {
+      "id": "kimi-k3.2-flash-low",
+      "label": "Kimi K3.2 Flash (low)",
+      "order": 1370,
+      "project_dir": "kimi-k3.2-flash-low",
+      "harness": "t3_opencode",
+      "harness_label": "T3 Code / OpenCode",
+      "provider": "opencode-go",
+      "provider_label": "opencode-go",
+      "model": "kimi-k3.2-flash",
+      "session_id": "ses_d601402e5ffeHGT9IYebWMZP2T",
+      "t3_thread_id": "thread:project:b1b8b543-242b-4496-955b-7d5d36b81054:33bc0062-2983-4981-bbb7-2c09ba7f359e",
+      "expected_cwd": "/Users/david/tetris-bench/runs/08199cb43674/tetris",
+      "expected_cwd_basename": "tetris",
+      "reasoning_variant": "low",
+      "web": "open",
+      "cutoff": {
+        "through_user_message": 1,
+        "exclude_inter_message_wait": true
+      },
+      "overhead": {
+        "kind": "unknown"
+      },
+      "spec": {
+        "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "commit": "38ef198dcc73ea22178235906700f4185a34df25",
+        "modified": false
+      },
+      "isolation": {
+        "outside_access": [
+          {
+            "time": "2026-12-22T22:42:54.794Z",
+            "tool": "command_execution",
+            "kind": "command",
+            "reference": "~/.codex/AGENTS.md"
+          }
+        ],
+        "review": "Reviewed 2026-12-22 by the orchestrator (Claude Opus 5.6) from T3's session record: one read of ~/.codex/AGENTS.md, in the same command that listed the workspace. OpenCode passes the user's global ~/.claude/CLAUDE.md, whose only content is the reference `@~/.codex/AGENTS.md`, and the model opened it to follow that reference. The file holds only generic upstream pull-request git rules; it names no benchmark, run or result. No other tool call left the workspace. Imported with --allow-outside."
+      }
     }
   ]
 }
