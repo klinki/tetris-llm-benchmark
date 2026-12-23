@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080c18">
+  <title>TetrisJS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <p class="eyebrow">A browser classic</p>
+      <h1>TETRIS<span>JS</span></h1>
+    </header>
+
+    <div class="game-layout">
+      <section class="board-wrap" aria-label="Tetris playfield">
+        <canvas id="board" width="300" height="600"></canvas>
+        <div id="game-over" class="overlay" hidden>
+          <p>Game over</p>
+          <strong id="final-score">0</strong>
+          <span>Press R to play again</span>
+          <button id="restart" type="button">Restart</button>
+        </div>
+      </section>
+
+      <aside>
+        <section class="panel hold-panel">
+          <h2>Hold <kbd>C</kbd></h2>
+          <canvas id="hold" width="120" height="100"></canvas>
+        </section>
+        <section class="panel next-panel">
+          <h2>Next</h2>
+          <canvas id="next" width="120" height="330"></canvas>
+        </section>
+        <section class="panel stats" aria-live="polite">
+          <div><span>Score</span><strong id="score">0</strong></div>
+          <div><span>Lines</span><strong id="lines">0</strong></div>
+          <div><span>Level</span><strong id="level">1</strong></div>
+          <p id="status">Good luck!</p>
+        </section>
+      </aside>
+    </div>
+
+    <section class="controls" aria-label="Controls">
+      <div><kbd>←</kbd><kbd>→</kbd><span>Move</span></div>
+      <div><kbd>↑</kbd><kbd>X</kbd><span>Rotate</span></div>
+      <div><kbd>Z</kbd><kbd>Ctrl</kbd><span>Rotate back</span></div>
+      <div><kbd>↓</kbd><span>Soft drop</span></div>
+      <div><kbd>Space</kbd><span>Hard drop</span></div>
+      <div><kbd>C</kbd><span>Hold</span></div>
+      <div><kbd>R</kbd><span>Restart after game over</span></div>
+    </section>
+  </main>
+  <script type="module" src="dist/main.js"></script>
+</body>
+</html>
