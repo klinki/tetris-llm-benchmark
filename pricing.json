@@ -19,10 +19,18 @@
     {"name": "Xiaomi", "tiers": ["MiMo Flash"]},
     {"name": "StepFun", "tiers": ["Step"]},
     {"name": "SubQ", "tiers": ["Savant"]},
-    {"name": "Moonshot", "tiers": ["Kimi Flash"]},
+    {"name": "Moonshot", "tiers": ["Kimi Pro", "Kimi Flash"]},
     {"name": "Unattributed", "tiers": ["Beam", "Space Bunny", "HungerG"]}
   ],
   "models": {
+    "kimi-k3.1-pro": {
+      "label": "Kimi K3.1 Pro",
+      "family": "Moonshot", "tier": "Kimi Pro", "version": "3.1",
+      "prices": {"input": 2.00, "cache_read": 0.20, "cache_write": 2.00, "output": 10.00},
+      "evidence": "official",
+      "source": "https://platform.kimi.ai/docs/pricing/chat",
+      "note": "Runs select opencode-go/kimi-k3.1-pro. Moonshot's standard pay-as-you-go rates, checked 2026-12-23, with the 5-minute cache-write rate; OpenCode Go lists the same rates. The OpenCode Go subscription charge is separate."
+    },
     "kimi-k3.2-flash": {
       "label": "Kimi K3.2 Flash",
       "family": "Moonshot", "tier": "Kimi Flash", "version": "3.2",
