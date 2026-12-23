@@ -1959,3 +1959,38 @@ STATISTICS.md remain unchanged. Installed Playwright/Chromium only; the
 unchanged server honors PORT in the free 41000–49999 range. All owned audit
 copies/processes/logs/PNGs and the shared preview tab were cleaned.
 `--engine-only`, `--record` and interactive `--review` are supported.
+
+
+## Kimi K3.1 Pro max — December 23, 2026
+
+The [independent review](kimi-k31-pro-max-review.md) scores
+`kimi-k3.1-pro-max` **6.70**: correctness/tests/code/simplicity/browser UX
+**5.0/6.0/9.0/8.5/8.5**, one major and seven minors. Actual reviewer
+**GPT-6.1 Sol xhigh**, native session
+`01a2a1ef-8824-78e1-a4e4-cc05c07380bc`, was verified from the reviewer's
+own Codex `turn_context`. Fresh locked build, all **15** unchanged own
+cases and desktop/phone Chromium startup pass. Findings cover inverted
+SRS kick Y signs, stale hard/manual-soft history, missing PC bonuses,
+three clock/allowance edges, a soft-entry burst and partial I loss beyond
+the two-row buffer. Ordinary mini/full scoring, mini B2B, full reset 15,
+lower gravity renewal, hidden lock-out and fresh restart bags pass.
+
+```sh
+python3 .audit/run-kimi-k31-pro-max-audit.py --offline
+```
+
+The [runner](run-kimi-k31-pro-max-audit.py),
+[engine probes](kimi-k31-pro-max-audit.mjs),
+[browser probes](kimi-k31-pro-max-browser.cjs) and
+[evidence](kimi-k31-pro-max-evidence.json) record 28 states, 48 kick lists,
+672 actual rotations (161 divergent), 100 live bags, advanced scoring,
+retained/lower-row clocks, hidden boundaries, natural gravity, unchanged
+60/144 Hz callbacks, actual required keys and touch at 1280×800 / 390×844,
+and desktop DPR 2. Node/served-Chromium engine outcomes match in all three
+contexts. Phone supporting state remains reachable by vertical scrolling;
+the optional clear toast is clipped. All **15 final screenshots** were
+inspected, hashed and deleted; **14 delivery hashes**, excluding STATISTICS.md,
+remain unchanged. Installed Playwright/Chromium only; the server honors PORT
+unchanged on free 41000–49999 ports. All owned copies/processes/logs/PNGs and
+the shared preview tab were cleaned. `--engine-only`, `--record` and
+interactive `--review` are supported.

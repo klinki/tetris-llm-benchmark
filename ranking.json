@@ -4866,6 +4866,60 @@
         }
       ],
       "summary": "Canonical SRS and mini/B2B scoring work; stale hard-drop credit, chained PC, three clock edges, partial hidden loss and phone-hidden next queue remain"
+    },
+    {
+      "run_id": "kimi-k3.1-pro-max",
+      "audited": "2026-12-23",
+      "scores": {
+        "correctness": 5.0,
+        "tests": 6.0,
+        "code": 9.0,
+        "simplicity": 8.5,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "major",
+          "title": "SRS kick tables invert vertical offsets",
+          "detail": "All 48 non-O ordered lists have reversed nonzero Y offsets; 161 of 672 actual rotations differ. Floor T CW reaches (3,18) rather than (2,19), and floor I CW fails rather than reaching (4,18), in stored coordinates."
+        },
+        {
+          "severity": "minor",
+          "title": "Manual drop travel retains stale spin eligibility",
+          "detail": "A real T CW rotation followed by fourteen hard rows scores 128 rather than 28 under HD-SPIN-1; fourteen manual soft rows score 114 rather than 14. Zero-distance mini/full controls correctly retain their bonuses."
+        },
+        {
+          "severity": "minor",
+          "title": "Perfect-clear bonuses are absent",
+          "detail": "Empty-board clears of one through four rows score 100/300/500/800 rather than 900/1500/2300/2800; Tetris, no-clear lock, then Tetris PC totals 2000 rather than 5200."
+        },
+        {
+          "severity": "minor",
+          "title": "Landing frames shorten lock delay",
+          "detail": "O one row above ground, level 1, 100 ms engine updates: contact at 1000 ms, lock at 1400 ms rather than 1500 ms. The full landing frame is charged; 144 Hz browser callbacks also lock early."
+        },
+        {
+          "severity": "minor",
+          "title": "Airborne updates erase exhausted retained lock time",
+          "detail": "After 15 resets and 400 grounded ms, moving off support for 50 airborne ms and returning at the same height grants 500 rather than the remaining 100 ms."
+        },
+        {
+          "severity": "minor",
+          "title": "Lower kicks keep the spent reset allowance",
+          "detail": "Grounded J r2 at (3,15), blockers (4,17),(6,18), twelve actual alternating shifts, then CW reaches a new-lowest r3 at (4,16), but resets become 13 rather than 0. Gravity descent renewal works."
+        },
+        {
+          "severity": "minor",
+          "title": "Soft-drop entry spends prior normal gravity time",
+          "detail": "After 800 normal ms without falling, enabling soft drop plus 1 ms moves 16 rows and scores 16; actual Down also adds its immediate row, producing 17 rather than one row and point."
+        },
+        {
+          "severity": "minor",
+          "title": "A partially visible I loses a mino above the hidden buffer",
+          "detail": "Normal I spawn with four blockers, then CW/Left/CCW/CW reaches grounded r1 at (1,-1). Zero-drop stores only three I cells: seven total rather than eight, while an open O spawn continues."
+        }
+      ],
+      "summary": "Readable canvas game with working minis, B2B, hold and scrolling phone controls; inverted SRS kicks, stale drop history, missing PC bonuses, clock edges and hidden-buffer loss remain"
     }
   ]
 }
