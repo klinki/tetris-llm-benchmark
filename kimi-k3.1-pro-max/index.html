@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080d18" />
+    <meta name="description" content="A refined, Guideline-inspired Tetris game. Stack, clear, repeat." />
+    <title>TETRIS — Stack. Clear. Repeat.</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Tetris home">
+          <span class="brand-mark" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </span>
+          <span class="brand-word">TETRIS<span class="brand-period">.</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="edition-label">GUIDELINE EDITION <span>///</span> 01</span>
+          <button class="help-button" id="help-button" type="button" aria-label="How to play">?</button>
+        </div>
+      </header>
+
+      <main class="game-layout">
+        <aside class="left-rail" aria-label="Game tools">
+          <section class="panel hold-panel">
+            <div class="panel-heading">
+              <h2>HOLD</h2>
+              <kbd>C</kbd>
+            </div>
+            <div class="preview-frame hold-preview">
+              <canvas id="hold-canvas" width="160" height="72" aria-label="Held piece"></canvas>
+              <span class="preview-empty" id="hold-placeholder">EMPTY</span>
+            </div>
+            <p class="panel-note">Keep one in your back pocket.</p>
+          </section>
+
+          <section class="panel controls-panel">
+            <div class="panel-heading"><h2>CONTROLS</h2><span class="keyboard-glyph" aria-hidden="true">⌘</span></div>
+            <ul class="control-list">
+              <li><span>Move</span><span><kbd>←</kbd><kbd>→</kbd></span></li>
+              <li><span>Rotate</span><span><kbd>↑</kbd><kbd>X</kbd><kbd>Z</kbd></span></li>
+              <li><span>Soft drop</span><kbd>↓</kbd></li>
+              <li><span>Hard drop</span><kbd class="wide-key">SPACE</kbd></li>
+              <li><span>Hold</span><kbd>C</kbd></li>
+              <li><span>Restart</span><kbd>R</kbd></li>
+            </ul>
+          </section>
+
+          <section class="panel session-panel">
+            <div class="panel-heading"><h2>SESSION</h2><span class="tiny-dot"></span></div>
+            <dl class="session-details">
+              <div><dt>MODE</dt><dd>MARATHON</dd></div>
+              <div><dt>RANDOMIZER</dt><dd>7-BAG</dd></div>
+              <div><dt>ROTATION</dt><dd>SRS</dd></div>
+            </dl>
+          </section>
+
+          <section class="tip-card">
+            <span class="tip-icon" aria-hidden="true">✦</span>
+            <div>
+              <strong>MAKE EVERY PIECE COUNT</strong>
+              <p>Clear four lines at once for a <b>TETRIS</b> and a bigger score.</p>
+            </div>
+          </section>
+        </aside>
+
+        <section class="play-column" aria-label="Tetris playfield">
+          <div class="play-heading">
+            <div>
+              <p class="eyebrow">THE CLASSIC, REFINED</p>
+              <h1>STACK. CLEAR. REPEAT.</h1>
+            </div>
+            <div class="level-badge"><span>LV</span><strong id="level-badge">01</strong></div>
+          </div>
+
+          <div class="board-shell">
+            <div class="board-meta">
+              <span class="live-status" id="status-label"><i></i><span>LIVE GAME</span></span>
+              <span class="board-dimensions">10 <b>×</b> 20</span>
+            </div>
+            <div class="board-frame">
+              <canvas id="game-board" width="300" height="600" tabindex="0" role="img" aria-label="Tetris game board"></canvas>
+              <div class="board-gloss" aria-hidden="true"></div>
+              <div class="game-overlay" id="game-overlay" hidden>
+                <span class="overlay-kicker" id="overlay-kicker">TAKE A BREATH</span>
+                <h2 id="overlay-title">PAUSED</h2>
+                <p id="overlay-message">Your stack is waiting for you.</p>
+                <div class="overlay-score" id="overlay-score" hidden></div>
+                <div class="overlay-actions">
+                  <button class="primary-button" id="overlay-resume" type="button">RESUME <span>↵</span></button>
+                  <button class="text-button" id="overlay-restart" type="button">RESTART <kbd>R</kbd></button>
+                </div>
+              </div>
+              <div class="event-toast" id="event-toast" role="status" aria-live="polite"></div>
+            </div>
+            <div class="board-footer">
+              <span class="ghost-key"><i></i> GHOST PIECE</span>
+              <button class="pause-button" id="pause-button" type="button"><span class="pause-icon">Ⅱ</span><span id="pause-label">PAUSE</span><kbd>P</kbd></button>
+            </div>
+          </div>
+
+          <div class="touch-controls" aria-label="Touch controls">
+            <button type="button" data-action="hold" aria-label="Hold piece">HOLD</button>
+            <button type="button" data-action="left" aria-label="Move left">←</button>
+            <button type="button" data-action="rotate" aria-label="Rotate clockwise">↻</button>
+            <button type="button" data-action="right" aria-label="Move right">→</button>
+            <button type="button" data-action="down" aria-label="Soft drop">↓</button>
+            <button type="button" class="drop-control" data-action="drop" aria-label="Hard drop">DROP</button>
+          </div>
+        </section>
+
+        <aside class="right-rail" aria-label="Game statistics">
+          <section class="panel score-panel">
+            <div class="panel-heading"><h2>SCORE</h2><span class="score-spark" aria-hidden="true">↗</span></div>
+            <div class="score-value" id="score">0</div>
+            <div class="best-score"><span>PERSONAL BEST</span><strong id="best-score">0</strong></div>
+            <div class="stat-divider"></div>
+            <div class="stat-pair">
+              <div><span>LINES</span><strong id="lines">0</strong></div>
+              <div><span>LEVEL</span><strong id="level">01</strong></div>
+            </div>
+            <div class="level-progress-label"><span>NEXT LEVEL</span><span id="progress-label">0 / 10</span></div>
+            <div class="level-progress"><span id="level-progress-bar"></span></div>
+            <div class="session-stats"><span>TIME <b id="time">00:00</b></span><span id="combo-label">READY</span></div>
+          </section>
+
+          <section class="panel next-panel">
+            <div class="panel-heading"><h2>NEXT</h2><span class="queue-label">UP NEXT</span></div>
+            <div class="next-queue" id="next-queue">
+              <div class="next-item next-item-first"><canvas id="next-0" width="160" height="72" aria-label="Next piece 1"></canvas><span>01</span></div>
+              <div class="next-item"><canvas id="next-1" width="160" height="72" aria-label="Next piece 2"></canvas><span>02</span></div>
+              <div class="next-item"><canvas id="next-2" width="160" height="72" aria-label="Next piece 3"></canvas><span>03</span></div>
+              <div class="next-item"><canvas id="next-3" width="160" height="72" aria-label="Next piece 4"></canvas><span>04</span></div>
+              <div class="next-item"><canvas id="next-4" width="160" height="72" aria-label="Next piece 5"></canvas><span>05</span></div>
+            </div>
+          </section>
+
+        </aside>
+      </main>
+
+      <footer class="app-footer">
+        <span><i class="footer-dot"></i> NO ADS. NO DISTRACTIONS. JUST TETRIS.</span>
+        <span>BUILT FOR THE PERFECT FIT <b>↗</b></span>
+      </footer>
+    </div>
+
+    <div class="help-modal" id="help-modal" hidden>
+      <div class="help-backdrop" data-close-help></div>
+      <section class="help-card" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <button class="modal-close" id="close-help" type="button" aria-label="Close help">×</button>
+        <p class="eyebrow">A QUICK FIELD GUIDE</p>
+        <h2 id="help-title">MAKE YOUR MARK.</h2>
+        <p class="help-intro">Arrange the falling pieces to complete horizontal lines. The game speeds up every ten lines — how long can you keep your stack alive?</p>
+        <div class="help-grid">
+          <div><kbd>←</kbd><kbd>→</kbd><span>Move left / right</span></div>
+          <div><kbd>↑</kbd><kbd>X</kbd><span>Rotate clockwise</span></div>
+          <div><kbd>Z</kbd><kbd>CTRL</kbd><span>Rotate counter-clockwise</span></div>
+          <div><kbd>↓</kbd><span>Soft drop <small>+1 per cell</small></span></div>
+          <div><kbd>SPACE</kbd><span>Hard drop <small>+2 per cell</small></span></div>
+          <div><kbd>C</kbd><span>Hold a piece <small>once per turn</small></span></div>
+          <div><kbd>P</kbd><span>Pause / resume</span></div>
+          <div><kbd>R</kbd><span>Restart after game over</span></div>
+        </div>
+        <div class="help-rules"><span>✦</span><p>Use the <b>ghost piece</b> to line up your landing. A four-line clear is a <b>Tetris</b>. Chain difficult clears for a <b>back-to-back</b> bonus.</p></div>
+        <button class="primary-button help-done" id="help-done" type="button">LET'S PLAY <span>↗</span></button>
+      </section>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

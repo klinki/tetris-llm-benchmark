@@ -6469,6 +6469,39 @@
         "commit": "59ed7a49856ee0e9b479fdebf02915fa9ba1989a",
         "modified": false
       }
+    },
+    {
+      "id": "kimi-k3.1-pro-max",
+      "label": "Kimi K3.1 Pro (max)",
+      "order": 1400,
+      "project_dir": "kimi-k3.1-pro-max",
+      "harness": "t3_opencode",
+      "harness_label": "T3 Code / OpenCode",
+      "provider": "opencode-go",
+      "provider_label": "opencode-go",
+      "model": "kimi-k3.1-pro",
+      "session_id": "ses_d5e1ad2e3ffenUY7c27WCuhiEJ",
+      "t3_thread_id": "thread:project:365101af-b752-4d63-b62c-0acea2d5a283:7c97d8d1-6e7c-4951-9b81-0b0c98509ee8",
+      "expected_cwd": "/Users/david/tetris-bench/runs/d29881b013ca/tetris",
+      "expected_cwd_basename": "tetris",
+      "reasoning_variant": "max",
+      "web": "open",
+      "cutoff": {
+        "through_user_message": 1,
+        "exclude_inter_message_wait": true
+      },
+      "overhead": {
+        "kind": "unknown"
+      },
+      "spec": {
+        "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "commit": "94539f073692ef3b321be99adf6bba5615ef9aa5",
+        "modified": false
+      },
+      "t3_native_usage_reconciliation": {
+        "source": "opencode_sqlite_v2",
+        "session_id": "ses_d5e1ad2e3ffenUY7c27WCuhiEJ"
+      }
     }
   ]
 }
