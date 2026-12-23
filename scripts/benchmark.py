@@ -1234,6 +1234,11 @@ def usage_from_t3(raw: dict[str, Any], has_subagents: bool = False, interrupted:
     return usage
 
 
+# OpenCode's own call that names a session is in the session's counters but is no session message, and T3
+# leaves it out. It has been under 600 tokens in every recorded run.
+MAX_TITLE_CALL_TOKENS = 1000
+
+
 def reconcile_opencode_usage(
     run: dict[str, Any], raw: dict[str, Any], start_ms: float, end_ms: float,
     database: Path | None = None,
@@ -1277,12 +1282,22 @@ def reconcile_opencode_usage(
         if len(users) != 1 or json.loads(users[0]["data"]).get("text") != t3_runs.PROMPT:
             raise BenchmarkError("Native reconciliation requires exactly one native user message")
         assistants = []
+        failed_calls = []
+        last_assistant = max((row["seq"] for row in rows if row["type"] == "assistant"), default=None)
         totals = dict.fromkeys(["input", "output", "reasoning", "cache_read", "cache_write"], 0)
         for row in rows:
             if row["type"] != "assistant":
                 continue
             message = json.loads(row["data"])
             times = message["time"]
+            if (message.get("error") and message.get("finish") == "error" and message.get("retry")
+                    and "tokens" not in message and message.get("model") == model
+                    and row["seq"] != last_assistant
+                    and start_ms <= times["created"] <= times["completed"] <= end_ms):
+                # The provider broke the call off and OpenCode retried it. Its tokens were never reported.
+                failed_calls.append({"id": row["id"], "seq": row["seq"], "time": times,
+                                     "error": message["error"]["message"]})
+                continue
             if (message.get("model") != model or message.get("error") or
                     message.get("finish") not in {"tool-calls", "stop"} or
                     not start_ms <= times["created"] <= times["completed"] <= end_ms):
@@ -1312,12 +1327,17 @@ def reconcile_opencode_usage(
             output_form = "excludes_reasoning"
         else:
             raise BenchmarkError("Native reconciliation token mismatch between messages, session and T3")
-        if totals != cumulative:
-            raise BenchmarkError("Native reconciliation token mismatch between messages, session and T3")
+        title_call = {key: cumulative[key] - totals[key] for key in totals}
+        if any(title_call.values()):
+            titled = "title" in session.keys() and session["title"] not in {None, "", t3_runs.PROMPT}
+            if not titled or min(title_call.values()) < 0 or sum(title_call.values()) > MAX_TITLE_CALL_TOKENS:
+                raise BenchmarkError("Native reconciliation token mismatch between messages, session and T3")
         return {"source": "opencode_sqlite_v2", "database": str(database), "session_id": run["session_id"],
                 "original_t3_usage_status": raw["usageStatus"], "idle_outcome": session["idle_outcome"],
                 "model": model, **({"session_model": session_model} if session_model != model else {}),
                 **({"native_output_form": output_form} if output_form != "includes_reasoning" else {}),
+                **({"failed_calls_without_usage": failed_calls} if failed_calls else {}),
+                **({"title_call_tokens": title_call} if any(title_call.values()) else {}),
                 "directory": session["directory"], "session_totals": cumulative,
                 "assistant_records": assistants, "totals": totals, "total": expected.total}
     except (sqlite3.Error, OSError, KeyError, TypeError, ValueError) as error:
@@ -1724,11 +1744,23 @@ def render_statistics(result: RunResult) -> str:
                 f"{run['interrupted']['reason']}"
             )
         if run.get("t3_native_usage_reconciliation"):
+            evidence = result.raw_tested_events[0]["nativeUsageReconciliation"]
+            title_call = evidence.get("title_call_tokens")
+            agreement = "All three recorded aggregates agree exactly." if not title_call else (
+                "T3 and the assistant records agree exactly; the session counters also hold "
+                f"{sum(title_call.values()):,} tokens of OpenCode's own title call, which is not counted."
+            )
             lines.append(
                 "- Token accounting reconciled against read-only OpenCode SQLite v2 assistant records and "
                 "session cumulative counts. The original T3 usageStatus remains partial. "
-                "All three recorded aggregates agree exactly. Native evidence appears below."
+                f"{agreement} Native evidence appears below."
             )
+            for call in evidence.get("failed_calls_without_usage", []):
+                lines.append(
+                    f"- Tokens and cost are a lower bound: the provider broke off one model call after "
+                    f"{duration(call['time']['completed'] - call['time']['created'])} and reported no usage for it "
+                    f"(\"{call['error']}\"). OpenCode retried it; the time is included."
+                )
         for turn in run.get("t3_notification_turns", []):
             lines.append(
                 f"- Excluded turn {turn['ordinal']}: started by the harness notification "

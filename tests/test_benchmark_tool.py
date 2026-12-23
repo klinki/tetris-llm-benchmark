@@ -1071,6 +1071,44 @@ class NativeReconciliationTests(unittest.TestCase):
             self.save_message()
             with self.assertRaises(benchmark.BenchmarkError): self.reconcile()
 
+    def test_records_a_retried_call_without_usage(self):
+        failed = {'model': self.model, 'time': {'created': 1767225601000, 'completed': 1767225601500},
+                  'finish': 'error', 'error': {'message': 'stream interrupted'}, 'retry': {'attempt': 2}}
+
+        def save(data, seq=1.5):
+            with closing(sqlite3.connect(self.native)) as c, c:
+                c.execute('DELETE FROM session_message WHERE id="f"')
+                c.execute('INSERT INTO session_message VALUES (?,?,?,?,?)',
+                          ('f', 'native-session', 'assistant', seq, json.dumps(data)))
+        save(failed)
+        evidence = self.reconcile()
+        self.assertEqual(evidence['total'], 140)
+        self.assertEqual([call['error'] for call in evidence['failed_calls_without_usage']], ['stream interrupted'])
+        original = benchmark.reconcile_opencode_usage
+        with mock.patch.object(benchmark, 'reconcile_opencode_usage',
+                               side_effect=lambda run, raw, start, end: original(run, raw, start, end, self.native)):
+            report = benchmark.render_statistics(benchmark.collect_t3_opencode(self.run, self.home))
+        self.assertIn('Tokens and cost are a lower bound', report)
+        for changes, seq in [({'retry': None}, 1.5), ({'tokens': self.message['tokens']}, 1.5),
+                             ({'model': {}}, 1.5), ({}, 3)]:
+            with self.subTest(changes=changes, seq=seq):
+                save({**failed, **changes}, seq)
+                with self.assertRaises(benchmark.BenchmarkError): self.reconcile()
+
+    def test_separates_the_title_call_from_session_counters(self):
+        with closing(sqlite3.connect(self.native)) as c, c:
+            c.execute('ALTER TABLE session_v2 ADD COLUMN title TEXT')
+            c.execute('UPDATE session_v2 SET title="README implementation", tokens_input=474, tokens_output=27')
+        evidence = self.reconcile()
+        self.assertEqual(evidence['total'], 140)
+        self.assertEqual(sum(evidence['title_call_tokens'].values()), 451)
+        for change in ['title=NULL', 'tokens_input=29', 'tokens_input=5000']:
+            with self.subTest(change=change):
+                with closing(sqlite3.connect(self.native)) as c, c:
+                    c.execute('UPDATE session_v2 SET title="README implementation", tokens_input=474')
+                    c.execute('UPDATE session_v2 SET ' + change)
+                with self.assertRaisesRegex(benchmark.BenchmarkError, 'token mismatch'): self.reconcile()
+
     def test_rejects_message_session_or_t3_token_mismatches(self):
         self.message['tokens']['input'] += 1
         self.save_message()

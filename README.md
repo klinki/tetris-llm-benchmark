@@ -606,7 +606,10 @@ T3 reports partial usage. The collector reads OpenCode SQLite v2 read-only and
 requires matching session/model/provider/effort/directory, one benchmark prompt,
 all assistant messages completed with token counts, a final stop and succeeded
 idle outcome, and exact component agreement between every message sum, session
-cumulative fields and T3. It preserves the raw partial flag and native evidence
+cumulative fields and T3. Two differences are accepted and recorded: a model call
+the provider broke off without reporting usage, if OpenCode retried it (the report
+then calls tokens and cost a lower bound), and OpenCode's own small title call,
+which only the session counters include. It preserves the raw partial flag and native evidence
 in STATISTICS.md. See the [November 16 reconciliation](.audit/nov16-native-usage.json).
 
 T3 activity counts and cost are not yet verified. The registry declares overhead as `unknown`, so
