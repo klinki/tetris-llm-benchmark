@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080b18" />
+    <title>Tetris — Neon Blocks</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div><h1>TETRIS</h1><p>NEON BLOCKS</p></div>
+      </header>
+
+      <section class="game-layout" aria-label="Tetris game">
+        <aside class="side-panel left-panel">
+          <div class="panel hold-panel">
+            <h2>HOLD <kbd>C</kbd></h2>
+            <canvas id="hold" width="144" height="112" aria-label="Held piece"></canvas>
+          </div>
+          <div class="panel stats-panel">
+            <div class="stat"><span>SCORE</span><strong id="score">0</strong></div>
+            <div class="stat-row"><div class="stat"><span>LEVEL</span><strong id="level">1</strong></div><div class="stat"><span>LINES</span><strong id="lines">0</strong></div></div>
+          </div>
+        </aside>
+
+        <div class="board-wrap">
+          <canvas id="board" width="300" height="600" aria-label="Tetris playfield"></canvas>
+          <div id="overlay" class="overlay hidden">
+            <div class="overlay-card"><span class="eyebrow">GAME OVER</span><h2>Nice run.</h2><p>Final score <strong id="final-score">0</strong></p><button id="restart" type="button">PLAY AGAIN <kbd>R</kbd></button></div>
+          </div>
+        </div>
+
+        <aside class="side-panel right-panel">
+          <div class="panel next-panel"><h2>NEXT</h2><canvas id="next" width="144" height="400" aria-label="Next pieces"></canvas></div>
+        </aside>
+      </section>
+
+      <footer class="controls" aria-label="Keyboard controls">
+        <div><span><kbd>←</kbd><kbd>→</kbd></span> MOVE</div>
+        <div><span><kbd>↓</kbd></span> SOFT DROP</div>
+        <div><span><kbd>↑</kbd><kbd>X</kbd></span> ROTATE</div>
+        <div><span><kbd>Z</kbd><kbd>CTRL</kbd></span> ROTATE CCW</div>
+        <div><span><kbd>SPACE</kbd></span> HARD DROP</div>
+        <div><span><kbd>C</kbd></span> HOLD</div>
+      </footer>
+    </main>
+    <script type="module" src="dist/main.js"></script>
+  </body>
+</html>
