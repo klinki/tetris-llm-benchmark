@@ -1994,3 +1994,40 @@ remain unchanged. Installed Playwright/Chromium only; the server honors PORT
 unchanged on free 41000–49999 ports. All owned copies/processes/logs/PNGs and
 the shared preview tab were cleaned. `--engine-only`, `--record` and
 interactive `--review` are supported.
+
+
+## Kimi K3.1 Pro low / high — December 23, 2026
+
+The [independent review](kimi-k31-pro-low-high-review.md) scores
+`kimi-k3.1-pro-low` **7.30** and `kimi-k3.1-pro-high` **7.05**. Low has
+six minors; high has one SRS major and five minors. Actual reviewer
+**GPT-6.1 Sol xhigh**, native session
+`01a2a2b2-58c3-76d2-a9a4-ce387a1365e4`, was verified from the reviewer's
+own Codex `turn_context`. Both pass fresh locked installs/builds, unchanged
+own tests (low's smoke script / high's 9 named tests) and desktop/phone
+startup. Low has correct kick data/contact timing but omits PC bonuses and
+rejects legal above-buffer SRS placements; high has two bad I kick lists, stale hard/manual-soft history, three clock/
+allowance edges and premature above-buffer partial top-out. Both pass
+mini/full recognition, mini B2B, centered spawns, final reset 15 and fresh
+restart bags; high also passes fresh and chained PCs and soft entry.
+
+```sh
+python3 .audit/run-kimi-k31-pro-low-high-audit.py --offline
+```
+
+The [runner](run-kimi-k31-pro-low-high-audit.py),
+[engine probes](kimi-k31-pro-low-high-audit.mjs),
+[browser probes](kimi-k31-pro-low-high-browser.cjs) and
+[evidence](kimi-k31-pro-low-high-evidence.json) record 28 normalized states,
+48 kick lists, 672 actual rotations and 100 live bags per run; advanced
+scoring, retained/lower-row clocks, hidden locks, natural gravity, unchanged
+60/144 Hz callbacks, required keys and responsive layout at 1280×800 /
+390×844, plus desktop DPR 2. All Node/served-Chromium engine results agree.
+Low's first-fit oracle respects its negative-y ceiling; a separate canonical
+upward I kick demonstrates the ceiling defect. All 30 final screenshots were
+inspected, hashed and deleted; 11 low / 16 high delivery hashes exclude STATISTICS.md
+and remain unchanged. The final legal lower-kick fixture replay preserved
+exact screenshot hashes. Installed Playwright/Chromium only; both servers
+honor PORT unchanged on free 41000–49999 ports. All owned temporary copies,
+processes/logs/PNGs and the shared preview tab were cleaned. `--engine-only`,
+`--effort`, `--record` and interactive `--review` are supported.

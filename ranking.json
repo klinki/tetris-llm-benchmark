@@ -4920,6 +4920,94 @@
         }
       ],
       "summary": "Readable canvas game with working minis, B2B, hold and scrolling phone controls; inverted SRS kicks, stale drop history, missing PC bonuses, clock edges and hidden-buffer loss remain"
+    },
+    {
+      "run_id": "kimi-k3.1-pro-low",
+      "audited": "2026-12-23",
+      "scores": {
+        "correctness": 7.0,
+        "tests": 5.0,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 8.0
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "Travelling hard drop retains stale spin eligibility",
+          "detail": "A real CW followed by a fourteen-row hard drop into the corner pocket scores 128 rather than 28. Manual soft translation correctly cancels credit; zero-distance mini/full controls pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Perfect-clear bonuses are absent",
+          "detail": "Empty-board single/double/triple/Tetris clears score 100/300/500/800 rather than 900/1500/2300/2800; the separated B2B Tetris-PC chain totals 2000 rather than 5200."
+        },
+        {
+          "severity": "minor",
+          "title": "Leaving support erases exhausted retained lock time",
+          "detail": "After 15 resets and 400 grounded ms, a same-height ledge excursion erases the retained clock: return grants 500 ms rather than the remaining 100 ms."
+        },
+        {
+          "severity": "minor",
+          "title": "New lowest positions do not renew the manipulation allowance",
+          "detail": "A genuine fifth-kick descent retains 13 resets rather than renewing to 0; a separate six-row gravity descent retains exhausted resets 15 rather than 0."
+        },
+        {
+          "severity": "minor",
+          "title": "Soft-drop entry spends prior normal gravity time",
+          "detail": "Down after 800 normal ms advances one row and awards one point in the next 1 ms; a fresh Down phase advances zero rows. The old accumulator is spent at the new interval."
+        },
+        {
+          "severity": "minor",
+          "title": "The ceiling rejects legal upward SRS kicks",
+          "detail": "From normal I r0 (3,0), blockers (3,3),(5,3),(6,3), and 1000 ms gravity reach r0 (3,1). Real CW is rejected by y<0 collision, rather than taking the canonical fifth kick to r1 (4,\u22121). The final pose is partly visible and fits the stack."
+        }
+      ],
+      "summary": "Compact readable engine and canvas UI with centered spawns, bags, hold, ghosts, ordinary spin scoring and precise contact timing. Missing perfect clears, stale hard-drop spin credit, lock allowance edges, premature soft entry and a ceiling that rejects legal SRS kicks limit conformance; the smoke suite omits advanced rules."
+    },
+    {
+      "run_id": "kimi-k3.1-pro-high",
+      "audited": "2026-12-23",
+      "scores": {
+        "correctness": 6.0,
+        "tests": 5.5,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "major",
+          "title": "Two I-piece SRS kick lists reverse their vertical signs",
+          "detail": "I transitions 3\u21920 and 0\u21923 have wrong vertical offsets. Nine of 672 sampled rotations diverge; floor I r0 at (3,20), CCW stays put instead of reaching r3 at (2,18)."
+        },
+        {
+          "severity": "minor",
+          "title": "Travelling hard and manual soft drops retain stale spin credit",
+          "detail": "Real CW then fourteen hard-drop rows scores 128 rather than 28; fourteen manual soft rows then zero-drop scores 114 rather than 14. Zero-distance mini/full controls pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Landing frames charge airborne time to the lock clock",
+          "detail": "At level 1 with 100 ms steps, contact at 1000 ms locks at 1400 rather than at or after 1500 ms. One-ms, ten-ms and 144 Hz probes also reproduce shortened contact delay."
+        },
+        {
+          "severity": "minor",
+          "title": "Leaving support erases exhausted retained lock time",
+          "detail": "After 15 resets and 400 grounded ms, a same-height ledge excursion clears the exhausted retained clock and grants 500 ms on return rather than 100 ms."
+        },
+        {
+          "severity": "minor",
+          "title": "New lowest positions do not renew the manipulation allowance",
+          "detail": "A genuine fifth-kick descent leaves 13 resets rather than 0; a separate six-row gravity descent leaves 15 rather than 0."
+        },
+        {
+          "severity": "minor",
+          "title": "A partly visible lock above the buffer causes premature game over",
+          "detail": "From I spawn (3,1), blockers (3,3),(5,3),(6,3) force a canonical CW fifth kick to r1 (4,\u22121). Zero-drop wrongly ends play and stores only 6 of the expected 7 cells despite one visible mino and an open next O spawn."
+        }
+      ],
+      "summary": "Readable modular TypeScript with custom key repeat, clear scoring feedback, correct mini/full and perfect-clear scoring, centered spawns and responsive panels. Two I kick lists, stale drop history, three lock clock or allowance edges and premature partial top-out remain; nine basic tests omit advanced scoring and transitions."
     }
   ]
 }
