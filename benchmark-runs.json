@@ -6590,6 +6590,35 @@
         "commit": "976a207b92d4c14254ed16df7a9be88659a62dcb",
         "modified": false
       }
+    },
+    {
+      "id": "mimo-v2.6-pro-default",
+      "label": "MiMo-V2.6-Pro (default)",
+      "order": 1440,
+      "project_dir": "mimo-v2.6-pro-default",
+      "harness": "t3_opencode",
+      "harness_label": "T3 Code / OpenCode",
+      "provider": "opencode-go",
+      "provider_label": "opencode-go",
+      "model": "mimo-v2.6-pro",
+      "session_id": "ses_d4e0ef15dffehFxQV1OhfGl5IM",
+      "t3_thread_id": "thread:project:796b59f6-c3ea-416f-a41e-ab4505254de9:bc4d6ea1-875c-4116-9767-ec502e4fa4d3",
+      "expected_cwd": "/Users/david/tetris-bench/runs/5fe55f47381b/tetris",
+      "expected_cwd_basename": "tetris",
+      "reasoning_variant": "default",
+      "web": "open",
+      "cutoff": {
+        "through_user_message": 1,
+        "exclude_inter_message_wait": true
+      },
+      "overhead": {
+        "kind": "unknown"
+      },
+      "spec": {
+        "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "commit": "0f875e5baf95cc1e49ea417d6eff265dfb095911",
+        "modified": false
+      }
     }
   ]
 }
