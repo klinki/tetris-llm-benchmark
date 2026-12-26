@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TetrisJS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="layout">
+  <section class="panel">
+    <h2>Hold <span class="hint">(C)</span></h2>
+    <canvas id="hold" width="150" height="90"></canvas>
+    <div class="stats">
+      <div><span>Score</span><strong id="score">0</strong></div>
+      <div><span>Lines</span><strong id="lines">0</strong></div>
+      <div><span>Level</span><strong id="level">1</strong></div>
+    </div>
+    <button id="restart" type="button">Restart</button>
+    <ul class="controls">
+      <li><kbd>&larr;</kbd><kbd>&rarr;</kbd> move</li>
+      <li><kbd>&uarr;</kbd> / <kbd>X</kbd> rotate clockwise</li>
+      <li><kbd>Z</kbd> / <kbd>L-Ctrl</kbd> rotate counter-clockwise</li>
+      <li><kbd>&darr;</kbd> soft drop</li>
+      <li><kbd>Space</kbd> hard drop</li>
+      <li><kbd>C</kbd> hold piece</li>
+      <li><kbd>R</kbd> restart after game over</li>
+    </ul>
+  </section>
+
+  <section class="board-wrap">
+    <canvas id="board" width="300" height="600"></canvas>
+    <div id="overlay">
+      <h1>Game Over</h1>
+      <p>Press <kbd>R</kbd> or click Restart</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Next</h2>
+    <canvas id="next" width="150" height="340"></canvas>
+  </section>
+</main>
+<script type="module" src="dist/main.js"></script>
+</body>
+</html>
