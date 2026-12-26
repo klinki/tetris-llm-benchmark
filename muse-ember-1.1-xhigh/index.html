@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tetris</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070914;
+      --panel: #12172e;
+      --panel-border: #232a4a;
+      --text: #e8ecff;
+      --muted: #8b94b8;
+      --accent: #00d8e6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(1200px 800px at 50% -10%, #1b2347 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    header { text-align: center; padding: 18px 16px 6px; }
+    header h1 {
+      margin: 0;
+      font-size: 34px;
+      letter-spacing: 0.35em;
+      text-indent: 0.35em;
+      color: var(--accent);
+    }
+    header p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    main {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 12px 16px 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    aside { display: flex; flex-direction: column; gap: 16px; width: 160px; }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .panel h2 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .stats { display: grid; gap: 8px; }
+    .stat { display: flex; justify-content: space-between; font-size: 15px; }
+    .stat span { color: var(--muted); }
+    .stat strong { font-variant-numeric: tabular-nums; }
+    .board-wrap { position: relative; }
+    canvas#board {
+      display: block;
+      border: 1px solid var(--panel-border);
+      border-radius: 6px;
+      max-height: calc(100vh - 150px);
+      width: auto;
+      background: #0b0e1a;
+    }
+    canvas#hold { display: block; margin: 0 auto; width: 132px; height: 80px; }
+    canvas#next { display: block; margin: 0 auto; width: 132px; height: 320px; }
+    .overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(5, 7, 18, 0.78);
+      border-radius: 6px;
+      text-align: center;
+      padding: 16px;
+    }
+    .overlay h2 { margin: 0; letter-spacing: 0.15em; }
+    .overlay p { margin: 0; color: var(--muted); }
+    .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    button {
+      background: #1c2447;
+      color: var(--text);
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button:hover { background: #26305e; }
+    button.primary { grid-column: 1 / -1; background: #075e6b; border-color: #0a8296; }
+    .controls { font-size: 13px; color: var(--muted); line-height: 1.9; }
+    .controls kbd {
+      background: #0b0e1a;
+      border: 1px solid var(--panel-border);
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      padding: 1px 5px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+    }
+    footer { color: var(--muted); font-size: 12px; padding-bottom: 18px; text-align: center; }
+    @media (max-width: 760px) {
+      aside { width: 136px; }
+      .controls-panel { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>TETRIS</h1>
+    <p>Guideline rules · SRS rotation · 7-bag randomizer</p>
+  </header>
+
+  <main>
+    <aside>
+      <section class="panel" aria-label="Hold piece">
+        <h2>Hold</h2>
+        <canvas id="hold" width="132" height="80"></canvas>
+      </section>
+
+      <section class="panel stats" aria-label="Game statistics">
+        <div class="stat"><span>Score</span><strong id="score">0</strong></div>
+        <div class="stat"><span>Level</span><strong id="level">1</strong></div>
+        <div class="stat"><span>Lines</span><strong id="lines">0</strong></div>
+        <div class="buttons">
+          <button type="button" class="primary" id="restart-button">Restart</button>
+          <button type="button" id="hold-button">Hold</button>
+          <button type="button" id="pause-button">Pause</button>
+        </div>
+      </section>
+    </aside>
+
+    <section class="board-wrap" aria-label="Game board">
+      <canvas id="board" width="300" height="600"></canvas>
+      <div class="overlay" id="overlay" hidden>
+        <h2 id="overlay-title">GAME OVER</h2>
+        <p id="overlay-text">Press R to restart.</p>
+      </div>
+    </section>
+
+    <aside>
+      <section class="panel" aria-label="Next pieces">
+        <h2>Next</h2>
+        <canvas id="next" width="132" height="320"></canvas>
+      </section>
+
+      <section class="panel controls-panel" aria-label="Controls">
+        <h2>Controls</h2>
+        <div class="controls">
+          <div><kbd>←</kbd> <kbd>→</kbd> move</div>
+          <div><kbd>↑</kbd> / <kbd>X</kbd> rotate clockwise</div>
+          <div><kbd>Z</kbd> / <kbd>L-Ctrl</kbd> rotate counter-clockwise</div>
+          <div><kbd>↓</kbd> soft drop</div>
+          <div><kbd>Space</kbd> hard drop</div>
+          <div><kbd>C</kbd> hold piece</div>
+          <div><kbd>P</kbd> pause · <kbd>R</kbd> restart</div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer>Every shape has its own colour. Clear lines, stack Tetrises, chase back-to-back bonuses.</footer>
+
+  <script type="module" src="./dist/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "tetrisjs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-based Tetris following the Tetris Guideline",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "npm run build && node server.mjs",
+    "test": "npm run build && node tests/smoke.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4"
+  }
+}
