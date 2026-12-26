@@ -5411,6 +5411,50 @@
         }
       ],
       "summary": "Readable modular engine with correct SRS and fresh soft-drop timing, but spin/PC scoring edges, lock-state and partial-hidden errors, stuck input and a persistent overlay."
+    },
+    {
+      "run_id": "muse-ember-1.1-max",
+      "audited": "2026-12-26",
+      "scores": {
+        "correctness": 6.0,
+        "tests": 6.5,
+        "code": 9.0,
+        "simplicity": 8.5,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "Travelling hard drops retain stale T-spin credit",
+          "detail": "T r0 (0,23), blockers (0,37),(0,39),(2,39): real CW then fourteen-row hard drop scores 128 rather than 28 under HD-SPIN-1. Zero-distance mini/full spins and manual-soft cancellation work."
+        },
+        {
+          "severity": "minor",
+          "title": "Starting soft drop spends old gravity time",
+          "detail": "After 800 ms normal waiting, a 1 ms accelerated update moves and scores 16 rows rather than zero. Browser Down moves and scores 17 rows rather than its one intentional tap row."
+        },
+        {
+          "severity": "minor",
+          "title": "Landing frames count airborne time toward lock delay",
+          "detail": "Normalized O (3,37), level one, 100 ms updates: contact at 1000 ms and lock at 1400 rather than at least 1500 ms. Grounded 499/500 ms works; actual browser contact also loses a landing frame."
+        },
+        {
+          "severity": "minor",
+          "title": "A downward kick does not renew the reset allowance",
+          "detail": "T r0 (4,33), filled rows 35..37 except (4,35),(4,36),(5,36),(4,37), plus (4,33),(4,38): twelve alternating Right/Left moves then CW fifth kick reaches new-lowest r1 (3,35) with 13 resets rather than zero."
+        },
+        {
+          "severity": "minor",
+          "title": "Leaving support and above-low falls erase retained lock state",
+          "detail": "An exhausted O moved off a ledge after 400 ms and returned without descent gains 500 ms rather than retaining 100. An exhausted L upward-kick/above-low fall also clears its 490 ms timer and renews its cap despite not reaching a new low."
+        },
+        {
+          "severity": "major",
+          "title": "The gravity table accelerates too quickly at later levels",
+          "detail": "Measured periods at levels 11/12/13/14/15 are 37/22/12/6/3 ms per row instead of 42.976/28.218/18.153/11.439/7.059 ms from the independent Guideline formula. At 60 Hz level 13 falls one row on the first frame instead of zero, and level 15 falls five instead of two; by 100 ms level 14 falls sixteen instead of eight. This growing progression error begins before accepted fast terminal floors apply."
+        }
+      ],
+      "summary": "Canonical SRS and complete mini/B2B/perfect-clear scoring; later-level gravity is too fast, with stale travelling-drop spin credit, soft-entry jumps and contact/reset-renewal/retention errors."
     }
   ]
 }

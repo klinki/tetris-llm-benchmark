@@ -2179,3 +2179,44 @@ owned temp copy/server/browser/log/PNG is removed. Actual headless tab switching
 did not emit window blur; target-correct synthetic events plus source inspection
 establish held-input failures. Prior scores are unchanged. Quota recording and
 archival remain the parent's work.
+
+## Muse Ember 1.1 max — December 26, 2026
+
+The [independent review](muse-ember-11-max-review.md) scores max **7.20**
+(6.0/6.5/9.0/8.5/8.5; one major and five minor findings). Actual reviewer **GPT-6.1 Sol xhigh**,
+native session `01a2b32a-aa45-7f40-9302-24157ef01ee8`, was verified from the
+reviewer's own Codex `turn_context`. SRS, mini/full scoring, B2B/combos,
+fresh/chained perfect clears, hidden locks, focus cleanup and overlay visibility
+pass. Stale travelling-drop spin credit, soft-entry jumps, contact time,
+downward-kick reset renewal and retained lock-state loss remain. A narrow
+independent gravity re-check adds a major: later fall periods are too short,
+including 37/22/12/6/3 ms at levels 11–15 versus 42.976/28.218/18.153/11.439/7.059 ms.
+At 60 Hz level 15 moves five rows on frame one rather than two. Re-checker
+**GPT-6.1 Sol xhigh**, native session `01a2b334-e4cf-7af0-98bf-3474216d68cd`,
+was independently verified from its own `turn_context`; original attribution
+is preserved. This follows the Luna later-curve major and introduces no new
+fast-floor rule. Other category scores are unchanged.
+**GLM-5.4 high remains unscored.** Prior scores are unchanged.
+
+```sh
+python3 .audit/run-muse-ember-11-max-audit.py --offline
+```
+
+The [runner](run-muse-ember-11-max-audit.py),
+[engine probes](muse-ember-11-max-audit.mjs),
+[browser probes](muse-ember-11-max-browser.cjs) and
+[evidence](muse-ember-11-max-evidence.json) record 28 states, 48 kick lists,
+672 sampled and 236 forced rotations, 100 live bags and complete delivered
+npm workflows. Four static-stack T kick candidates remain unconstructed.
+All 457 Node outcomes, including nine independent formula mismatches grouped
+as one gravity finding, agree with served Chromium at 1280×800 / 390×844 and
+desktop DPR 2. Actual keys, natural gravity, unchanged 60/144 Hz callbacks,
+interval fallback, per-level 60 Hz gravity traces and nine inspected final
+screenshots support the review.
+All 11 delivery hashes excluding STATISTICS.md remain unchanged; the native
+server honors PORT without edits. Own tests and Node probes run concurrently;
+browser timing checks run serially. Every owned temp copy/server/browser/log/
+PNG is removed and unrelated dev servers are untouched. Phone layout reflows
+without horizontal clipping but requires substantial vertical scrolling.
+Headless tab switching does not establish OS focus transfer; target-correct
+window blur confirms release. Quota recording and archival belong to the parent.
