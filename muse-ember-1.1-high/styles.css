@@ -1,0 +1,107 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #0b0e13;
+  color: #e8ecf3;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding: 16px;
+}
+
+.layout {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.panel {
+  width: 150px;
+  background: #171b22;
+  border: 1px solid #2a303b;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.panel h2 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 4px 0 8px;
+  color: #9fb0c3;
+}
+
+.panel h2 .hint { color: #5f7086; text-transform: none; letter-spacing: 0; }
+
+.panel canvas {
+  display: block;
+  margin: 0 auto 12px;
+  background: #111318;
+  border: 1px solid #2a303b;
+  border-radius: 6px;
+}
+
+.stats { margin: 0 0 12px; }
+.stats div {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px solid #232833;
+}
+.stats dt { color: #9fb0c3; }
+.stats dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+button {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #3a4353;
+  border-radius: 6px;
+  background: #232a36;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+button:hover { background: #2c3545; }
+
+.board-wrap {
+  position: relative;
+  border: 1px solid #2a303b;
+  border-radius: 10px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+#board { display: block; max-height: calc(100vh - 48px); width: auto; }
+
+.gameover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: rgba(5, 7, 10, 0.78);
+  line-height: 1.4;
+}
+.gameover h1 { margin: 0 0 8px; font-size: 36px; }
+.gameover p { margin: 4px 0; color: #c6d2e0; }
+
+.controls { margin: 0; padding: 0; list-style: none; font-size: 13px; color: #9fb0c3; }
+.controls li { margin: 6px 0; }
+
+kbd {
+  background: #232a36;
+  border: 1px solid #3a4353;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: inherit;
+  font-size: 12px;
+  color: #e8ecf3;
+}
+
+@media (max-width: 640px) {
+  .panel { width: 112px; padding: 8px; }
+  .controls li { font-size: 11px; }
+}
