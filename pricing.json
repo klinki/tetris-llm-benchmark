@@ -7,7 +7,7 @@
   "families": [
     {"name": "OpenAI", "tiers": ["Astra", "Sol", "Terra", "Luna"]},
     {"name": "Anthropic", "tiers": ["Fable", "Opus", "Sonnet", "Haiku"]},
-    {"name": "Meta", "tiers": ["Muse Spark"]},
+    {"name": "Meta", "tiers": ["Muse Spark", "Muse Ember"]},
     {"name": "MiniMax", "tiers": ["M", "M Flash"]},
     {"name": "Alibaba", "tiers": ["Qwen Max", "Qwen Flash"]},
     {"name": "DeepSeek", "tiers": ["Pro", "Flash"]},
@@ -16,13 +16,37 @@
     {"name": "Tencent", "tiers": ["Hy", "Hy Flash"]},
     {"name": "NVIDIA", "tiers": ["Nemotron Ultra", "Nemotron Super"]},
     {"name": "Z.ai", "tiers": ["GLM", "GLM Flash"]},
-    {"name": "Xiaomi", "tiers": ["MiMo Flash"]},
+    {"name": "Xiaomi", "tiers": ["MiMo Pro", "MiMo Flash"]},
     {"name": "StepFun", "tiers": ["Step"]},
     {"name": "SubQ", "tiers": ["Savant"]},
     {"name": "Moonshot", "tiers": ["Kimi Pro", "Kimi Flash"]},
     {"name": "Unattributed", "tiers": ["Beam", "Space Bunny", "HungerG"]}
   ],
   "models": {
+    "glm-5.4": {
+      "label": "GLM-5.4",
+      "family": "Z.ai", "tier": "GLM", "version": "5.4",
+      "prices": {"input": 1.40, "cache_read": 0.26, "cache_write": null, "output": 4.40},
+      "evidence": "official",
+      "source": "https://docs.z.ai/guides/overview/pricing",
+      "note": "Runs select opencode-go/glm-5.4. Z.ai's list rates, checked 2026-12-26; OpenCode Go lists the same rates. Cached-input storage is free for a limited time; no cache-write token rate is published. The OpenCode Go subscription charge is separate."
+    },
+    "mimo-v2.6-pro": {
+      "label": "MiMo-V2.6-Pro",
+      "family": "Xiaomi", "tier": "MiMo Pro", "version": "2.6",
+      "prices": {"input": 0.435, "cache_read": 0.0036, "cache_write": null, "output": 0.87},
+      "evidence": "official",
+      "source": "https://mimo.mi.com/docs/en-US/price/pay-as-you-go.md",
+      "note": "Runs select opencode-go/mimo-v2.6-pro. Overseas real-time rate, checked 2026-12-26; OpenCode Go lists the same rates, with cached input unrounded at $0.003625. Cache writes are free for a limited time. The OpenCode Go subscription charge is separate."
+    },
+    "muse-ember-1.1": {
+      "label": "Muse Ember 1.1",
+      "family": "Meta", "tier": "Muse Ember", "version": "1.1",
+      "prices": {"input": 0.07, "cache_read": 0.002, "cache_write": null, "output": 0.35},
+      "evidence": "official",
+      "source": "https://dev.meta.ai/docs/pricing",
+      "note": "Runs select opencode-go/muse-ember-1.1. Meta's Standard rates, checked 2026-12-26; OpenCode Go lists the same rates. No cache-write rate is published. The OpenCode Go subscription charge is separate."
+    },
     "kimi-k3.1-pro": {
       "label": "Kimi K3.1 Pro",
       "family": "Moonshot", "tier": "Kimi Pro", "version": "3.1",

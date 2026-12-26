@@ -86,6 +86,13 @@ HTTP 403, `RegionError`: “This model is not available in your country”, befo
 any model response. Native session: `ses_da95704d4ffe7xPwhBOAzARQPk`. This was an
 availability check, not a benchmark; no workspace was created.
 
+On **2026-12-26**, at the user's request, the paid `opencode-go/muse-ember-1.1`
+was tried with the same prompt at low effort through OpenCode CLI v2.3.2. It
+answered “OK”, so OpenCode Go access works on this connection and is not blocked,
+although its catalog marks the model as region-limited. Native session:
+`ses_d4e189040ffeTSuKeKsnHxGYi4`. The free `opencode/muse-ember-1.1-free` ID was
+not rechecked and stays listed above.
+
 No successful benchmark or quality score exists for these failed attempts.
 Other providers or paid endpoints are separate combinations; their access has
 not been established by these checks.
