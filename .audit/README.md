@@ -2068,3 +2068,41 @@ configuration edit, restored before hash comparison; the repository delivery
 is unchanged. Final recording used free port 48556. All owned temporary
 copies/processes/logs/PNGs and the shared preview tab were cleaned.
 `--engine-only`, `--record` and interactive `--review` are supported.
+
+
+## MiMo-V2.6-Pro default / Muse Ember 1.1 low — December 26, 2026
+
+The [independent review](mimo-v26-pro-muse-ember-low-review.md) scores
+`mimo-v2.6-pro-default` **6.95** (5.5/6.5/9.0/8.5/8.0; nine minors) and
+`muse-ember-1.1-low` **6.65** (5.0/5.5/9.0/9.0/8.5; two majors, four minors).
+Actual reviewer **GPT-6.1 Sol xhigh**, native session
+`01a2b207-9857-7d51-b4e7-a562bf551a27`, was verified from the reviewer's
+own Codex `turn_context`. Both pass fresh locked installs/builds, unchanged
+own suites (**21 / 16 cases**) and desktop/phone Chromium startup.
+MiMo has correct SRS and ordinary minis/full spins, but spin/PC omissions,
+three lock-clock/allowance edges, soft entry, off-center O spawn, a lost
+above-buffer mino and clipped Lines/advanced stats. Muse has two wrong I kick
+lists and grouped advanced-scoring omissions, soft entry, downward-kick
+renewal and above-low retained-state errors, plus clipped phone support.
+Muse's precise contact timing and no-descent same-height retention pass.
+
+```sh
+python3 .audit/run-mimo-v26-pro-muse-ember-low-audit.py --offline
+```
+
+The [runner](run-mimo-v26-pro-muse-ember-low-audit.py),
+[engine probes](mimo-v26-pro-muse-ember-low-audit.mjs),
+[browser probes](mimo-v26-pro-muse-ember-low-browser.cjs) and
+[evidence](mimo-v26-pro-muse-ember-low-evidence.json) record 28 normalized states,
+48 kick lists, 672 sampled rotations, 236 additional forced candidates,
+100 live bags, advanced scoring, reset/contact/retained/lower-row clocks,
+hidden boundaries and restart per run. Four static-stack T kick candidates
+remain explicitly unconstructed. All **459 / 457** Node outcome records agree
+with served Chromium at 1280×800 / 390×844 and desktop DPR 2. Actual required
+keys, natural gravity, unchanged 60/144 Hz callbacks and 12 inspected final
+screenshots support the findings. All **14 / 12** delivered-file hashes
+excluding STATISTICS.md remain unchanged. Installed Playwright/Chromium only;
+MiMo honors PORT, while only Muse's copied server port literal is changed and
+restored. Every owned temporary copy/server/browser/log/PNG and the shared
+preview tab was cleaned. `--engine-only`, `--effort mimo|muse`, `--record` and
+interactive `--review` are supported. Prior scores are unchanged.

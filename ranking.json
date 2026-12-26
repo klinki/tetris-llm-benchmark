@@ -5062,6 +5062,109 @@
         }
       ],
       "summary": "Correct SRS and fresh perfect clears; spin qualification, chained PCs, lock clocks, soft entry, hidden locking and restart bags have edge defects"
+    },
+    {
+      "run_id": "mimo-v2.6-pro-default",
+      "audited": "2026-12-26",
+      "scores": {
+        "correctness": 5.5,
+        "tests": 6.5,
+        "code": 9.0,
+        "simplicity": 8.5,
+        "browser_ux": 8.0
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "Spin qualification retains hard-drop history and omits fifth-kick promotion",
+          "detail": "Real CW then fourteen-row hard drop scores 128 rather than 28; manual soft correctly cancels credit. A real fifth-kick mini-shaped placement scores 100 rather than promoted full 400 through hard or timed lock. Ordinary mini/full scores and facings pass; related qualification edges form one finding."
+        },
+        {
+          "severity": "minor",
+          "title": "Perfect-clear bonuses are absent",
+          "detail": "Fresh empty-board 1/2/3/4-line clears score 100/300/500/800 rather than 900/1500/2300/2800. Tetris, no-clear, chained Tetris PC totals 2000 rather than 5200. Normal B2B/combo/old-level scores pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Landing frames charge airborne time to the lock clock",
+          "detail": "Level-one O floor contact at 1000 ms locks at 1400 ms with 100 ms updates, expected 1500 ms; 10/1 ms steps lock at 1490/1499 ms. Unchanged browser callbacks reproduce the early boundary."
+        },
+        {
+          "severity": "minor",
+          "title": "Airborne updates erase exhausted retained lock time",
+          "detail": "After 15 resets and 400 ms grounded, move off a ledge, wait 50 ms airborne and return without descent: 500 ms remain rather than 100 ms. A genuine upward-kick/above-low return also loses retained 490 ms."
+        },
+        {
+          "severity": "minor",
+          "title": "New lowest positions do not renew the manipulation allowance",
+          "detail": "A legal downward fifth kick after 12 resets leaves 13 rather than renewed 0. Six-row gravity descent after exhausting the cap retains 15 rather than 0. These are one missing-renewal finding, separate from retained-clock erasure."
+        },
+        {
+          "severity": "minor",
+          "title": "Entering soft drop spends old gravity time",
+          "detail": "After 800 ms normal waiting, Down plus 1 ms moves and scores 16 rows rather than zero. The normal accumulator is reused at the 50 ms interval."
+        },
+        {
+          "severity": "minor",
+          "title": "O spawns one column left of center",
+          "detail": "The cropped O uses universal spawn x=3 and occupies columns 3 and 4 rather than centered 4 and 5. All 28 normalized shape states and 48 ordered kick lists pass."
+        },
+        {
+          "severity": "minor",
+          "title": "A partially visible lock above the buffer loses a mino",
+          "detail": "Legal I r0 (5,1) with blockers (5,3),(7,3),(8,3), real fifth CW kick to r1 (6,-1), then zero-drop with independently open O spawn stores 6 rather than 7 cells; mino (8,-1) disappears. Whole-hidden lock-out and ordinary partial retention pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Lines and advanced stats are below the canvas backing",
+          "detail": "The 648 px canvas receives LINES at y=660 and its value at 678; B2B/combo are farther below. All browser sizes show score/level but lose lines and advanced state. This is one backing-layout finding."
+        }
+      ],
+      "summary": "Canonical SRS and ordinary mini/full scoring; off-center O spawn, spin/PC omissions, lock-clock edges, soft-entry burst, partial hidden-cell loss and clipped line stats remain"
+    },
+    {
+      "run_id": "muse-ember-1.1-low",
+      "audited": "2026-12-26",
+      "scores": {
+        "correctness": 5.0,
+        "tests": 5.5,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "major",
+          "title": "Two ordered I kick lists are interchanged",
+          "detail": "The I 3-to-0 and 0-to-3 lists use one another's offsets. Empty-board I r0 (3,22), real CCW, stays unchanged rather than kicking to r3 (2,20). Fourteen of 672 sampled rotations and eight extra forced-candidate fixtures diverge; remaining lists and normalized states pass."
+        },
+        {
+          "severity": "major",
+          "title": "Advanced scoring loses zero-distance Space spins, minis and PC bonuses",
+          "detail": "Real mini/full zero-line controls score 0/0 through Space rather than 100/400; timed locking scores 400/400. Mini/full singles through Space score 100/100 rather than 200/800. PC tiers omit all bonuses; a timed zero-line full spin incorrectly starts B2B. These related advanced scoring integration omissions form one major."
+        },
+        {
+          "severity": "minor",
+          "title": "Entering soft drop spends old gravity time",
+          "detail": "After 800 ms normal waiting, Down plus 1 ms moves and scores 16 rows rather than zero; the old gravity accumulator exceeds the new interval."
+        },
+        {
+          "severity": "minor",
+          "title": "A downward kick does not renew the reset allowance",
+          "detail": "After 12 timed grounded manipulations, a genuine fifth kick takes T r0 (4,17) to new-lowest r1 (3,19) but leaves resets 13 rather than 0. Ordinary lower gravity descent correctly renews the allowance."
+        },
+        {
+          "severity": "minor",
+          "title": "Above-low falling renews exhausted retained lock state",
+          "detail": "After 15 resets and 490 ms, a real upward L kick reaches r0 (3,15), then one gravity row recontacts at (3,16), above the old occupied low y=19. Resets and clock become 0, leaving 500 ms rather than retained 15 resets, 490 ms and 10 ms remaining. Same-height ledge return without descent passes."
+        },
+        {
+          "severity": "minor",
+          "title": "Phone supporting state is clipped outside the viewport",
+          "detail": "At 390x844, board 300x600 fits at x=45, but hold starts x=-128 and next spans x=374..518; document width is 547. Hold/stats/help at the negative edge cannot be recovered by scrolling. Desktop layouts fit."
+        }
+      ],
+      "summary": "Compact seeded engine with precise contact timing; two I kick lists, incomplete advanced scoring, lock allowance and retained-clock edges, soft-entry burst and phone-clipped support limit conformance"
     }
   ]
 }
