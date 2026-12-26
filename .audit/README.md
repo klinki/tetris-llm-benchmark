@@ -2031,3 +2031,40 @@ exact screenshot hashes. Installed Playwright/Chromium only; both servers
 honor PORT unchanged on free 41000–49999 ports. All owned temporary copies,
 processes/logs/PNGs and the shared preview tab were cleaned. `--engine-only`,
 `--effort`, `--record` and interactive `--review` are supported.
+
+
+## GLM-5.4 low — December 26, 2026
+
+The [independent review](glm54-low-review.md) scores `glm-5.4-low` **7.25**:
+correctness/tests/code/simplicity/browser UX **6.0/7.0/9.0/8.5/8.0**, eight
+grouped minors. Actual reviewer **GPT-6.1 Sol xhigh**, native session
+`01a2b1fc-38a7-7343-82ad-ebf66d73be15`, was verified from the reviewer's
+own Codex `turn_context`. Fresh locked build, all **26 unchanged own tests**
+and desktop/phone Chromium startup pass. Findings cover stale and side-facing
+spin qualification, chained PC bonus, three distinct clock/allowance edges,
+soft-entry burst, hidden locking and restart opening bags. All 28 canonical
+states, 48 ordered kick lists, 672 sampled rotations and 236 additional
+forced-candidate fixtures pass. Four T candidate fixtures remain explicitly
+unconstructed, without being counted as conformance failures. Fresh PCs,
+ordinary B2B/combo/old levels, final reset 15, lower gravity renewal and
+ordinary partial-hidden retention pass. MiMo V2.6 Pro default and Muse Ember
+1.1 low remain pending outside this audit.
+
+```sh
+python3 .audit/run-glm54-low-audit.py --offline
+```
+
+The [runner](run-glm54-low-audit.py), [engine probes](glm54-low-audit.mjs),
+[browser probes](glm54-low-browser.cjs) and [evidence](glm54-low-evidence.json)
+record 100 live bags, obstructed ghosts/hold/drops, advanced scoring,
+retained/lower-row clocks, hidden locks, natural gravity, unchanged 60/144 Hz
+callbacks and required keys at 1280×800 / 390×844, plus desktop DPR 2.
+All 455 engine outcome records agree between Node and served Chromium in
+all three contexts. Six final screenshots were inspected, hashed and deleted;
+19 delivery hashes excluding STATISTICS.md remain unchanged. The phone
+cabinet fits but scales text small; desktop stat values crowd/overlap labels.
+Installed Playwright/Chromium only. The fixed server port is the sole copied
+configuration edit, restored before hash comparison; the repository delivery
+is unchanged. Final recording used free port 48556. All owned temporary
+copies/processes/logs/PNGs and the shared preview tab were cleaned.
+`--engine-only`, `--record` and interactive `--review` are supported.

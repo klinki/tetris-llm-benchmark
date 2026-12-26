@@ -5008,6 +5008,60 @@
         }
       ],
       "summary": "Readable modular TypeScript with custom key repeat, clear scoring feedback, correct mini/full and perfect-clear scoring, centered spawns and responsive panels. Two I kick lists, stale drop history, three lock clock or allowance edges and premature partial top-out remain; nine basic tests omit advanced scoring and transitions."
+    },
+    {
+      "run_id": "glm-5.4-low",
+      "audited": "2026-12-26",
+      "scores": {
+        "correctness": 6.0,
+        "tests": 7.0,
+        "code": 9.0,
+        "simplicity": 8.5,
+        "browser_ux": 8.0
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "Spin history and side-facing full/mini qualification are incorrect",
+          "detail": "Fourteen-row hard drop after a real CW scores 428 rather than 28; manual soft descent scores 414 rather than 14. Right/left facings exchange full and mini front corners. Related spin qualification edges are one minor, following GLM-5.3 low."
+        },
+        {
+          "severity": "minor",
+          "title": "Chained four-line perfect clears use the fresh bonus",
+          "detail": "A Tetris, no-clear lock and Tetris PC total 4000 rather than 5200 because the chained PC bonus stays 2000 rather than 3200; all fresh PC tiers pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Landing frames charge airborne time to the lock clock",
+          "detail": "O one row above ground locks at 1490 ms after contact at 1000 ms with 10 ms updates, instead of waiting until 1500 ms. Actual browser callbacks agree."
+        },
+        {
+          "severity": "minor",
+          "title": "Airborne updates erase exhausted retained lock time",
+          "detail": "After 15 resets and 400 grounded milliseconds, leave support for 50 ms and return at the same height: 500 ms remain rather than 100 ms."
+        },
+        {
+          "severity": "minor",
+          "title": "A downward SRS kick does not renew the reset allowance",
+          "detail": "A real fifth-kick T rotation lowers the piece from stored y=15 to y=17 with 12 spent resets; actual allowance remains at 13 rather than renewing to 0. Normal gravity renewal passes."
+        },
+        {
+          "severity": "minor",
+          "title": "Soft-drop entry spends preceding normal gravity time",
+          "detail": "After 800 ms normal waiting, real Down followed by 1 ms moves an O 16 rows and awards 16 points instead of starting a fresh accelerated interval."
+        },
+        {
+          "severity": "minor",
+          "title": "Hidden locking continues above the visible field and loses above-buffer cells",
+          "detail": "A T locked wholly in the two hidden rows continues instead of ending play. A legal partly visible I at native y=-1 continues but discards a mino. These related hidden-boundary faults form one minor."
+        },
+        {
+          "severity": "minor",
+          "title": "Restart retains the old randomizer partial bag",
+          "detail": "After natural top-out and reset, seed 1 opens T I L Z S O I instead of seven distinct types; seeds 2 and 42 also fail. Fresh-game bags and other restart state pass."
+        }
+      ],
+      "summary": "Correct SRS and fresh perfect clears; spin qualification, chained PCs, lock clocks, soft entry, hidden locking and restart bags have edge defects"
     }
   ]
 }
