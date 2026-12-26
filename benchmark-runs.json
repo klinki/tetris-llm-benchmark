@@ -6793,6 +6793,53 @@
         "commit": "daebbbb2c85dbf199a913f218f0ce19822c12bee",
         "modified": false
       }
+    },
+    {
+      "id": "glm-5.4-high",
+      "label": "GLM-5.4 (high)",
+      "order": 1510,
+      "project_dir": "glm-5.4-high",
+      "harness": "t3_opencode",
+      "harness_label": "T3 Code / OpenCode",
+      "provider": "opencode-go",
+      "provider_label": "opencode-go",
+      "model": "glm-5.4",
+      "session_id": "ses_d4cfe8c07ffegEtw4JxAo71uDh",
+      "t3_thread_id": "thread:project:6f5ef601-ca9a-4125-bd87-093fad1b6deb:d7e295ab-8fd0-47f5-980e-f0a9776b3f17",
+      "expected_cwd": "/Users/david/tetris-bench/runs/0cec713f90d7/tetris",
+      "expected_cwd_basename": "tetris",
+      "reasoning_variant": "high",
+      "web": "open",
+      "cutoff": {
+        "through_user_message": 1,
+        "exclude_inter_message_wait": true
+      },
+      "overhead": {
+        "kind": "unknown"
+      },
+      "spec": {
+        "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "commit": "a5356bb37943f54e272ec858eb8870a1c1b2708e",
+        "modified": false
+      },
+      "isolation": {
+        "outside_access": [
+          {
+            "time": "2026-12-26T15:41:37.284Z",
+            "tool": "read",
+            "kind": "path",
+            "reference": "/Users/david/.codex/AGENTS.md"
+          },
+          {
+            "time": "2026-12-26T15:54:12.568Z",
+            "tool": "command_execution",
+            "kind": "command",
+            "reference": "/Users/david/.local/share/opencode/shell/88ce9fd5e36da1dd78f12c20fa5976bf19f14526/sh_2b30e3ade001gKQivADvYUfLyE.out"
+          }
+        ],
+        "review": "Reviewed 2026-12-26 by the orchestrator (Claude Opus 5.6) from T3's session record and the native OpenCode session: one read of ~/.codex/AGENTS.md and one of OpenCode's own output file for a shell command this agent had started. OpenCode passes the user's global ~/.claude/CLAUDE.md, whose only content is the reference `@~/.codex/AGENTS.md`, and the model opened it to follow that reference. The file holds only generic upstream pull-request git rules; it names no benchmark, run or result. The output file held three browser log lines and a missing-screenshot message from the agent's own headless Brave check. Its temporary folder tetris-check already held a node_modules folder from before the run; the agent listed the folder but did not use it. No other run's files or results were read. Imported with --allow-outside."
+      },
+      "web_root": "dist"
     }
   ]
 }
