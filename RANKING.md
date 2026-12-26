@@ -1,6 +1,6 @@
 # Tetris Implementation Quality Ranking
 
-This ranking evaluates 145 implementations against [`TETRIS.md`](TETRIS.md). Quality is scored independently of generation time and token use; efficiency data appears only as non-scoring context.
+This ranking evaluates 147 implementations against [`TETRIS.md`](TETRIS.md). Quality is scored independently of generation time and token use; efficiency data appears only as non-scoring context.
 
 **November 4 scoring amendment:** [HD-SPIN-1](.audit/SPEC.md) adopts the earlier
 hard-drop interpretation. The [consistency review](.audit/hard-drop-rule-review.md)
@@ -335,21 +335,23 @@ Scores and confirmed bugs are recorded in [`ranking.json`](ranking.json); this t
 | 128 | GPT-6.3 Astra (medium) | 4.0 | 5.0 | 9.0 | 9.5 | 9.0 | **6.25** | 3 major, 3 minor |
 | 129 | GPT-6.3 Astra (low) | 4.0 | 4.5 | 9.0 | 9.5 | 8.0 | **6.05** | 3 major, 3 minor |
 | 130 | GPT-6 Luna (high) | 6.0 | 1.5 | 7.5 | 8.5 | 8.5 | **5.90** | 2 major, 2 minor |
-| 131 | GPT-6 Luna (low) | 4.5 | 4.0 | 7.0 | 8.5 | 8.0 | **5.65** | 3 major, 2 minor |
-| 132 | MiniMax M3.1 Flash (low) | 3.5 | 4.5 | 8.5 | 8.5 | 8.0 | **5.65** | 2 major, 7 minor |
-| 133 | Beam | 6.0 | 4.5 | 5.0 | 6.5 | 6.5 | **5.60** | 2 major, 2 minor |
-| 134 | GPT-5.6 Sol (low) | 3.0 | 4.5 | 8.5 | 9.0 | 8.5 | **5.55** | 3 major, 5 minor |
-| 135 | GPT-5.6 Terra (high) | 3.5 | 3.5 | 8.5 | 9.0 | 8.0 | **5.50** | 3 major, 4 minor |
-| 136 | GLM-5.3-Flash (low) | 2.0 | 3.5 | 8.5 | 8.5 | 8.0 | **4.85** | 5 major, 1 minor |
-| 137 | Hy4 Flash (none) | 0.0 | 7.0 | 9.0 | 8.5 | 6.5 | **4.70** | 1 critical, 2 major, 6 minor |
-| 138 | GPT-5.6 Terra (medium) | 3.0 | 1.5 | 7.5 | 8.5 | 8.0 | **4.65** | 3 major, 5 minor |
-| 139 | GPT-5.6 Terra (low) | 2.0 | 4.0 | 7.0 | 8.5 | 8.0 | **4.65** | 3 major, 7 minor |
-| 140 | GPT-5.6 Luna (low) | 1.5 | 3.0 | 7.0 | 8.5 | 8.0 | **4.25** | 4 major, 5 minor |
-| 141 | GPT-5.6 Luna (medium) | 0.0 | 5.0 | 8.5 | 8.5 | 6.5 | **4.20** | 1 critical, 2 major, 2 minor |
-| 142 | Nemotron | 0.0 | 6.0 | 6.5 | 8.5 | 6.5 | **4.00** | 1 critical, 2 major, 2 minor |
-| 143 | GPT-6 Luna (medium) | 0.0 | 3.5 | 8.0 | 8.5 | 6.5 | **3.80** | 1 critical, 3 major, 1 minor |
-| 144 | Beam (medium) | 0.0 | 3.5 | 8.0 | 8.5 | 6.5 | **3.80** | 1 critical, 4 major, 3 minor |
-| 145 | Beam (low) | 0.0 | 0.0 | 7.0 | 9.0 | 6.5 | **2.95** | 7 major, 4 minor |
+| 131 | Muse Ember 1.1 (medium) | 2.0 | 7.0 | 9.0 | 8.5 | 9.0 | **5.75** | 2 major, 10 minor |
+| 132 | GPT-6 Luna (low) | 4.5 | 4.0 | 7.0 | 8.5 | 8.0 | **5.65** | 3 major, 2 minor |
+| 133 | MiniMax M3.1 Flash (low) | 3.5 | 4.5 | 8.5 | 8.5 | 8.0 | **5.65** | 2 major, 7 minor |
+| 134 | Beam | 6.0 | 4.5 | 5.0 | 6.5 | 6.5 | **5.60** | 2 major, 2 minor |
+| 135 | GPT-5.6 Sol (low) | 3.0 | 4.5 | 8.5 | 9.0 | 8.5 | **5.55** | 3 major, 5 minor |
+| 136 | GPT-5.6 Terra (high) | 3.5 | 3.5 | 8.5 | 9.0 | 8.0 | **5.50** | 3 major, 4 minor |
+| 137 | Muse Ember 1.1 (minimal) | 4.0 | 4.5 | 6.5 | 7.5 | 8.0 | **5.35** | 2 major, 6 minor |
+| 138 | GLM-5.3-Flash (low) | 2.0 | 3.5 | 8.5 | 8.5 | 8.0 | **4.85** | 5 major, 1 minor |
+| 139 | Hy4 Flash (none) | 0.0 | 7.0 | 9.0 | 8.5 | 6.5 | **4.70** | 1 critical, 2 major, 6 minor |
+| 140 | GPT-5.6 Terra (medium) | 3.0 | 1.5 | 7.5 | 8.5 | 8.0 | **4.65** | 3 major, 5 minor |
+| 141 | GPT-5.6 Terra (low) | 2.0 | 4.0 | 7.0 | 8.5 | 8.0 | **4.65** | 3 major, 7 minor |
+| 142 | GPT-5.6 Luna (low) | 1.5 | 3.0 | 7.0 | 8.5 | 8.0 | **4.25** | 4 major, 5 minor |
+| 143 | GPT-5.6 Luna (medium) | 0.0 | 5.0 | 8.5 | 8.5 | 6.5 | **4.20** | 1 critical, 2 major, 2 minor |
+| 144 | Nemotron | 0.0 | 6.0 | 6.5 | 8.5 | 6.5 | **4.00** | 1 critical, 2 major, 2 minor |
+| 145 | GPT-6 Luna (medium) | 0.0 | 3.5 | 8.0 | 8.5 | 6.5 | **3.80** | 1 critical, 3 major, 1 minor |
+| 146 | Beam (medium) | 0.0 | 3.5 | 8.0 | 8.5 | 6.5 | **3.80** | 1 critical, 4 major, 3 minor |
+| 147 | Beam (low) | 0.0 | 0.0 | 7.0 | 9.0 | 6.5 | **2.95** | 7 major, 4 minor |
 <!-- ranking-table:end -->
 
 Muse Spark 1.3 has two medium runs: the reference-assisted
@@ -3537,7 +3539,7 @@ Confirmed findings:
 
 Exact fixtures, coverage and scoring rationale are in the [GPT-6 Luna audit](.audit/gpt6-luna-review.md).
 
-### 131. GPT-6 Luna (low) — 5.65
+### 132. GPT-6 Luna (low) — 5.65
 
 Summary: **Wrong SRS pivots, basic-only scoring and gravity; erased next previews and hidden phone hold**.
 
@@ -3555,7 +3557,7 @@ Confirmed findings:
 
 Exact fixtures, coverage and scoring rationale are in the [GPT-6 Luna audit](.audit/gpt6-luna-review.md).
 
-### 132. MiniMax M3.1 Flash (low) — 5.65
+### 133. MiniMax M3.1 Flash (low) — 5.65
 
 Independent GPT-6.1 Sol xhigh audit,2026-11-12. Full evidence and calibrated
 criteria: [MiniMax review](.audit/minimax-m31-flash-review.md#low).
@@ -3578,7 +3580,7 @@ Own-suite coverage and test omissions, disposable adapters, exact expected/actua
 results, numeric browser evidence and limits are recorded in the linked review.
 Added audit tests earn no own-suite credit. No delivered file was repaired.
 
-### 133. Beam — 5.60
+### 134. Beam — 5.60
 
 Strengths:
 
@@ -3597,7 +3599,7 @@ Test gaps and rationale:
 - Only five small tests cover board dimensions, initial spawn/queue, generic matrix rotation, one bag, and a full-row clear. There are no real input/rotation, drop, hold restriction, timing, scoring, top-out/restart, or browser assertions.
 - Broad `any` casts, duplicate rendering paths, unused imports, and empty placeholder helpers lower code quality. The implementation remains small, but dead code weakens local reasoning. Presentation is basic and readable, with a small board and little accessibility support.
 
-### 134. GPT-5.6 Sol (low) — 5.55
+### 135. GPT-5.6 Sol (low) — 5.55
 
 Run ID: `gpt-5.6-sol-low`. Summary: **Inverted kicks, incomplete scoring and slow gravity; lock/reset clocks, hidden lock-out and stretched phone hold**.
 
@@ -3627,7 +3629,7 @@ Confirmed findings:
 
 Exact fixtures, browser evidence, limits and supplied generation/isolation context: [GPT-5.6 Sol audit](.audit/gpt56-sol-review.md).
 
-### 135. GPT-5.6 Terra (high) — 5.50
+### 136. GPT-5.6 Terra (high) — 5.50
 
 Run ID: `gpt-5.6-terra-high`. Summary: **Inverted vertical kicks and incomplete scoring; slow high-level gravity, refresh, hold-clock and phone gaps**.
 
@@ -3657,7 +3659,7 @@ Confirmed findings:
 
 Full fixtures, scoring rationale, limitations and generation context: [gpt56 terra audit](.audit/gpt56-terra-review.md).
 
-### 136. GLM-5.3-Flash (low) — 4.85
+### 138. GLM-5.3-Flash (low) — 4.85
 
 Run ID: `glm-5.3-flash-free-low`. Summary: **Canonical SRS, but hold, gravity/frame timing, scoring and blocked spawn fail; previews overlap and clip**.
 
@@ -3682,7 +3684,7 @@ Code **8.5**, simplicity **8.5**: 737 source TS lines, strict unused checks, fou
 
 Exact reproducible fixtures, browser measurements and generation/isolation context are in the [GLM audit](.audit/glm-review.md).
 
-### 138. GPT-5.6 Terra (medium) — 4.65
+### 140. GPT-5.6 Terra (medium) — 4.65
 
 Run ID: `gpt-5.6-terra-medium`. Summary: **Text-only smoke test; generic kicks, basic scoring, gravity and lock timing fail; phone next clips**.
 
@@ -3714,7 +3716,7 @@ Confirmed findings:
 
 Full fixtures, scoring rationale, limitations and generation context: [gpt56 terra audit](.audit/gpt56-terra-review.md).
 
-### 139. GPT-5.6 Terra (low) — 4.65
+### 141. GPT-5.6 Terra (low) — 4.65
 
 Run ID: `gpt-5.6-terra-low`. Summary: **Canonical shapes, but generic kicks, basic scoring, wrong clocks, hidden lock-out and presentation defects**.
 
@@ -3750,7 +3752,7 @@ Confirmed findings:
 
 Full fixtures, scoring rationale, limitations and generation context: [gpt56 terra audit](.audit/gpt56-terra-review.md).
 
-### 140. GPT-5.6 Luna (low) — 4.25
+### 142. GPT-5.6 Luna (low) — 4.25
 
 Run ID: `gpt-5.6-luna-low`. Summary: **Non-SRS rotations, broken hold, basic scoring and wrong timing; phone state clips**.
 
@@ -3782,7 +3784,7 @@ Confirmed findings:
 
 Exact fixtures, browser evidence, limits and supplied generation/isolation context: [GPT-5.6 Luna audit](.audit/gpt56-luna-review.md).
 
-### 141. GPT-5.6 Luna (medium) — 4.20
+### 143. GPT-5.6 Luna (medium) — 4.20
 
 Run ID: `gpt-5.6-luna-medium`. Summary: **Build/tests pass, but a CSS module import prevents browser startup; source scoring and gravity fail**.
 
@@ -3806,7 +3808,7 @@ Confirmed findings:
 
 Exact fixtures, browser evidence, limits and supplied generation/isolation context: [GPT-5.6 Luna audit](.audit/gpt56-luna-review.md).
 
-### 142. Nemotron — 4.00
+### 144. Nemotron — 4.00
 
 Strengths:
 
@@ -3828,7 +3830,7 @@ Test gaps and rationale:
 
 Detailed reproductions for all five imports are in the [October audit record](.audit/october-review.md).
 
-### 143. GPT-6 Luna (medium) — 3.80
+### 145. GPT-6 Luna (medium) — 3.80
 
 Summary: **Does not build or start; diagnostic source has wrong SRS, scoring and gravity**.
 
@@ -3846,7 +3848,7 @@ Confirmed findings:
 
 Exact fixtures, coverage and scoring rationale are in the [GPT-6 Luna audit](.audit/gpt6-luna-review.md).
 
-### 144. Beam (medium) — 3.80
+### 146. Beam (medium) — 3.80
 
 Summary: **CommonJS prevents browser startup; diagnostic SRS, scoring, gravity, lock clocks and supporting UI fail**.
 
@@ -3894,7 +3896,7 @@ Confirmed findings:
 
 Exact fixtures, score arithmetic, browser evidence, context and limits: [audit record](.audit/beam-efforts-review.md).
 
-### 145. Beam (low) — 2.95
+### 147. Beam (low) — 2.95
 
 Summary: **Basic falling blocks; missing hold/ghost/next/SRS, incomplete scoring, wrong gravity and broken restart**.
 
@@ -4046,7 +4048,7 @@ Scores (correctness/tests/code/simplicity/browser UX) are **5.5/7.0/9.0/8.5/7.5*
 - **Minor — Lock-reset allowance is consumed in air and retained at lower rows.** Sixteen successful alternating horizontal moves in air spend all 15 lock resets. Descent to the floor does not restore them: after 450 ms contact, a legal move and another 60 ms lock the piece instead of granting a fresh 500 ms delay. An additional real ledge descent after exhausting fifteen grounded actions also retains the spent allowance at a genuinely lower floor. Two support cells remain plus four locked O minos after 400ms, move, 120ms, instead of keeping the O active. Both manifestations share one reset-state deduction.
 - **Minor — The phone layout clips the left of the playfield.** At 390x844 document width is 453 px and the 304px-wide board begins at x=-39. Its left columns and the right support panel are clipped. Desktop controls also extend below the initial 800px viewport; the numeric phone clipping is the presentation deduction.
 
-### 137. Hy4 Flash (none) — 4.70
+### 139. Hy4 Flash (none) — 4.70
 
 Scores (correctness/tests/code/simplicity/browser UX) are **0.0/7.0/9.0/8.5/6.5**.
 
@@ -5886,3 +5888,107 @@ hashed and deleted. All 14 / 12 delivered-file hashes excluding STATISTICS.md
 remain unchanged. Temporary copies, owned servers/browsers/logs/PNGs and the
 shared preview tab were cleaned. Reviewer identity and native session are
 verified in the linked review/evidence; accounting and archive work are separate.
+
+
+## Muse Ember 1.1 minimal and medium — December 26, 2026
+
+Independent GPT-6.1 Sol xhigh [review](.audit/muse-ember-11-minimal-medium-review.md),
+[fresh-copy runner](.audit/run-muse-ember-11-minimal-medium-audit.py),
+[engine probes](.audit/muse-ember-11-minimal-medium-audit.mjs),
+[browser probes](.audit/muse-ember-11-minimal-medium-browser.cjs) and
+[evidence](.audit/muse-ember-11-minimal-medium-evidence.json).
+Native reviewer session `01a2b2ee-5ea2-7950-bd2f-17c9ae6ce418` was verified
+from its own `turn_context` as `gpt-6.1-sol`, `xhigh`. Both pass fresh offline
+locked installs/builds, unchanged delivered suites and Chromium startup.
+High, xhigh and max remain unscored, outside this audit. Prior scores are unchanged.
+
+### 137. Muse Ember 1.1 (minimal) — 5.35
+
+**C 4.0 / Tests 4.5 / Code 6.5 / Simplicity 7.5 / UX 8.0**; weighted **5.35**.
+
+- **Major — Eighteen non-I states use incorrect geometry and rotation pivots.** All JLSTZ matrices have four rows but three columns; rotation treats them as 4×4. Exact local SRS comparison fails 18 of 28 states, including all J/L/T states and three S/Z states each. J/L handed shapes are exchanged. Native kick lists pass; their presence does not repair the geometry.
+- **Major — Zero-line spins, mini classification and perfect-clear bonuses are incomplete.** Legal native T r1 (2,21), real CCW to grounded r0 (3,21): mini/full zero-line locks score 0/0 rather than 100/400; mini/full singles score 800/800 rather than 200/800, through both Space and timed lock. Perfect clears 1/2/3/4 score 100/300/500/800 rather than 900/1500/2300/2800. One grouped advanced-scoring deduction.
+- **Minor — Landing frames count airborne time toward lock delay.** O one row above contact reaches the floor at 1000 ms, then locks at 1400 ms with 100 ms updates instead of at least 1500 ms. Millisecond and 144 Hz browser controls reproduce the early lock; already-grounded 499/500 ms and reset 15 pass.
+- **Minor — Airborne updates erase exhausted retained lock time.** After fifteen legal O ledge moves and 400 ms grounded, move off support, wait 50 ms airborne and return without descending. The timer becomes 0 and the piece gets another 500 ms instead of retaining 100 ms; actual keys agree.
+- **Minor — Lower descent never renews the reset allowance.** After fifteen O ledge moves and a 490 ms wait, leave support and fall six rows to a genuinely lower position. lockResets remains 15 rather than renewing to 0; update and stepDown reset only the timer.
+- **Minor — Wholly hidden locks do not end play.** Grounded native T r0 (0,0), support (1,3), next I independently open: zero-distance Space stores all four minos in hidden rows 1..2 and spawns I with over=false instead of lock-out. Ordinary blocked spawns and terminal guards pass.
+- **Minor — Pause and focus loss leave gameplay input active.** P shows Paused but 1100 ms still moves O down one row; Left moves and Space locks for 30 points under the overlay. Holding Left through window blur continues auto-repeat. These are grouped input-suspension failures.
+- **Minor — Phone support panels are clipped.** At 390×844 the 304×604 framed board fits at (43,61), but hold starts x=-89, next spans x=379..479, and score/help have negative left bounds; document width is 495. Desktop layouts fit.
+
+Compact but densely written engine with non-SRS geometry, incomplete scoring, lock-state errors, missing hidden lock-out, ineffective pause and clipped phone support.
+
+### 131. Muse Ember 1.1 (medium) — 5.75
+
+**C 2.0 / Tests 7.0 / Code 9.0 / Simplicity 8.5 / UX 9.0**; weighted **5.75**.
+
+- **Major — Five ordered I kick transitions are incorrect.** I transitions 2→1, 2→3, 3→2, 3→0 and 0→3 disagree with the SRS oracle. Floor I r0 (3,22), actual CCW remains r0 instead of reaching r3 (2,20). Thirty sampled and eighteen forced rotations diverge; all 28 states and 43 other lists pass.
+- **Major — Blocked spawns relocate above the stack.** With next or held T and blockers at x=3..5 in rows 3 and 4, spawning searches upward past its blocked standard position and places T r0 (3,1) with gameOver=false. Actual Space/C reproduce relocation rather than blocked-spawn top-out; fully blocked buffers and terminal guards work.
+- **Minor — Mini T-spins receive full-spin scores.** Legal final-rotation minis score 400 without a clear and 800 for a single rather than 100/200, through Space and timed locking. All four facing mini controls fail; full spins work. The classifier returns only a boolean.
+- **Minor — Travelling hard drops retain stale spin eligibility.** T r0 (0,7), blockers (0,21),(0,23),(2,23), real CW then fourteen-row hard drop: scores 428 instead of 28 under HD-SPIN-1. Manual soft translation cancels eligibility and zero-distance full spins correctly preserve it.
+- **Minor — Chained Tetris perfect clears miss the special bonus.** Marker-preserving Tetris, no-clear lock, then Tetris perfect clear totals 4000 instead of 5200. The final bonus remains 2000 rather than the chained 3200; fresh perfect clears and ordinary B2B/combo/old-level arithmetic pass.
+- **Minor — Soft-drop entry spends old normal-gravity time.** After 800 ms normal waiting, Down plus a 1 ms frame moves O sixteen rows and awards sixteen points instead of starting a fresh accelerated interval. Zero prior waiting is clean; actual-key browser controls agree.
+- **Minor — Moving off support renews exhausted lock state.** After fifteen O ledge moves and a 400 ms wait, moving off support immediately resets timer/resets from 400/15 to 0/0. Returning after 50 ms without descent gets another 500 ms rather than 100 ms. Upward-kick/above-low fall controls likewise lose retained state; one grouped finding.
+- **Minor — Downward kicks do not renew the reset allowance.** T r0 (4,17), specified fifth-kick pocket and twelve successful lateral moves: real CW reaches new-lowest r1 (3,19) with reset count 13 instead of renewed 0. Actual keys agree; genuinely lower gravity descent does renew.
+- **Minor — Restart keeps a partial old randomizer bag.** Seed 2 naturally tops out after twelve placements; reset then seven actual spawns are T,Z,Z,L,S,T,O, only five types. Seed 42 likewise has five. reset empties the queue but retains the randomizer private bag; initial 100 live bags pass.
+- **Minor — Paused lateral input still moves pieces.** P freezes simulation, but Left changes O from x=3 to x=2 behind PAUSED. pressDirection is ungated for keyboard and pointer arrows; Space correctly remains blocked. Actual keyboard path reproduces at all viewports.
+- **Minor — Horizontal repeat speed depends on refresh rate.** handleAutoRepeat adds a fixed 16 ms per frame. With isolated idle input state, holding Left for 300 ms from I r1 x=5 ends at x=1 at 60 Hz and x=-2 at 144 Hz, instead of equal travel. Gravity works at both rates.
+- **Minor — Phone support panels are clipped.** At 390×844 the 302×602 framed board fits at (44,16), but hold starts x=-59 and next spans about x=379.8..466.2; score/help cross the negative left edge. Document width is 466. Touch controls and desktop layouts fit.
+
+Readable modular engine with substantial exact smoke coverage and phone controls, but wrong I kicks, spawn relocation, scoring edges, lock-state and restart errors, input defects and clipped support panels.
+
+Minimal's nine smoke groups / 35 test lines earn tests 4.5: weak bag/shape/wall,
+lower-bound hard points, stored-hold restriction, helper gravity, actual single,
+blocked spawn and eventual lock, with no precise timing or advanced integration.
+Its dense whole-method lines, redundant shape/spawn setup and contradictory
+comments limit code 6.5 / simplicity 7.5. Plain readable desktop grid/ghost,
+five previews, stats/help/restart and overlays earn UX 8.0.
+Medium's 17 exact cases / 241 test lines earn tests 7.0: real I kick, CW/CCW,
+exact drops/welded cells, gravity/soft timing, grounded/reset boundaries,
+retrieved hold, normal/Tetris/PC/B2B/combo/real-spin and level integration.
+It omits cap/retained/lower-row/contact/restart-bag/input/full-SRS coverage and
+encodes the chained-PC/mini gaps. Focused readable strict modules earn code 9.0 /
+simplicity 8.5; shaded blocks, clear DOM stats, five previews, live messages,
+elapsed time, blur cleanup and phone pointer buttons earn UX 9.0. Confirmed
+behavior defects are deducted only from correctness, without a second UX/code
+penalty. The linked review explains calibration and exact coordinates.
+
+### Muse Ember minimal / medium task conformance
+
+| Requirement | Minimal | Medium |
+|---|:---:|:---:|
+| Starts; TypeScript; no runtime dependencies | ✅ | ✅ |
+| Seven types and distinct colors | ✅ | ✅ |
+| All 28 canonical SRS local states | ◐ | ✅ |
+| All 48 ordered kick lists / native first-fit rotations | ✅ | ◐ |
+| Required move/rotate/drop/hold/R keys | ✅ | ✅ |
+| Initial seven-bags, hold restriction/retrieval, obstructed ghost, five next previews | ✅ | ✅ |
+| Fresh restart opening seven-bag | ✅ | ◐ |
+| Normal clears, ordinary Tetris B2B/combo and pre-clear levels | ✅ | ✅ |
+| Full/mini spin qualification, history and advanced scoring | ◐ | ◐ |
+| Fresh perfect-clear bonuses | ◐ | ✅ |
+| Chained Tetris perfect-clear bonus | ◐ | ◐ |
+| Grounded 499/500 ms and full reset 15 interval | ✅ | ✅ |
+| Landing contact timing | ◐ | ✅ |
+| Exhausted airborne/above-low retained clock/cap | ◐ | ◐ |
+| New-lowest reset renewal through gravity | ◐ | ✅ |
+| New-lowest reset renewal through downward kicks | Not certified: altered geometry | ◐ |
+| Gravity/levels and unchanged 60/144 Hz gravity callbacks | ✅ | ✅ |
+| Fresh actual-key soft-drop entry | ✅ | ◐ |
+| Wholly hidden lock-out | ◐ | ✅ |
+| Blocked normal/held spawns | ✅ | ◐ |
+| Terminal guards and basic R restart | ✅ | ✅ |
+| Advertised pause freezes gameplay input | ◐ | ◐ |
+| Isolated 60/144 Hz horizontal repeat | ✅ | ◐ |
+| Phone board/hold/next/stats/help accessible | ◐ | ◐ |
+
+All 427 / 457 canonical outcome records plus supplemental native controls agree
+between Node and served Chromium at 1280×800 / 390×844 and desktop DPR 2.
+Four forced candidates per run remain explicitly unconstructed. Minimal has
+13 incompatible canonical fixture groups; those setup failures are not bugs
+or conformance passes. Native legal controls establish its spin/PC, hidden-lock,
+spawn/terminal, B2B and descent findings. Full canonical spin-triple/promotion
+certification is unavailable with its altered geometry. All 24 final screenshots
+were visually inspected, hashed and deleted. All 9 / 12 delivered-file hashes
+excluding STATISTICS.md remain unchanged. Copied server port literals are restored;
+all owned temp copies/processes/logs/PNGs are cleaned. Quota recording and archival
+remain separate orchestrator work.

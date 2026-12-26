@@ -5165,6 +5165,134 @@
         }
       ],
       "summary": "Compact seeded engine with precise contact timing; two I kick lists, incomplete advanced scoring, lock allowance and retained-clock edges, soft-entry burst and phone-clipped support limit conformance"
+    },
+    {
+      "run_id": "muse-ember-1.1-minimal",
+      "audited": "2026-12-26",
+      "scores": {
+        "correctness": 4.0,
+        "tests": 4.5,
+        "code": 6.5,
+        "simplicity": 7.5,
+        "browser_ux": 8.0
+      },
+      "bugs": [
+        {
+          "severity": "major",
+          "title": "Eighteen non-I states use incorrect geometry and rotation pivots",
+          "detail": "All JLSTZ matrices have four rows but three columns; rotation treats them as 4\u00d74. Exact local SRS comparison fails 18 of 28 states, including all J/L/T states and three S/Z states each. J/L handed shapes are exchanged. Native kick lists pass; their presence does not repair the geometry."
+        },
+        {
+          "severity": "major",
+          "title": "Zero-line spins, mini classification and perfect-clear bonuses are incomplete",
+          "detail": "Legal native T r1 (2,21), real CCW to grounded r0 (3,21): mini/full zero-line locks score 0/0 rather than 100/400; mini/full singles score 800/800 rather than 200/800, through both Space and timed lock. Perfect clears 1/2/3/4 score 100/300/500/800 rather than 900/1500/2300/2800. One grouped advanced-scoring deduction."
+        },
+        {
+          "severity": "minor",
+          "title": "Landing frames count airborne time toward lock delay",
+          "detail": "O one row above contact reaches the floor at 1000 ms, then locks at 1400 ms with 100 ms updates instead of at least 1500 ms. Millisecond and 144 Hz browser controls reproduce the early lock; already-grounded 499/500 ms and reset 15 pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Airborne updates erase exhausted retained lock time",
+          "detail": "After fifteen legal O ledge moves and 400 ms grounded, move off support, wait 50 ms airborne and return without descending. The timer becomes 0 and the piece gets another 500 ms instead of retaining 100 ms; actual keys agree."
+        },
+        {
+          "severity": "minor",
+          "title": "Lower descent never renews the reset allowance",
+          "detail": "After fifteen O ledge moves and a 490 ms wait, leave support and fall six rows to a genuinely lower position. lockResets remains 15 rather than renewing to 0; update and stepDown reset only the timer."
+        },
+        {
+          "severity": "minor",
+          "title": "Wholly hidden locks do not end play",
+          "detail": "Grounded native T r0 (0,0), support (1,3), next I independently open: zero-distance Space stores all four minos in hidden rows 1..2 and spawns I with over=false instead of lock-out. Ordinary blocked spawns and terminal guards pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Pause and focus loss leave gameplay input active",
+          "detail": "P shows Paused but 1100 ms still moves O down one row; Left moves and Space locks for 30 points under the overlay. Holding Left through window blur continues auto-repeat. These are grouped input-suspension failures."
+        },
+        {
+          "severity": "minor",
+          "title": "Phone support panels are clipped",
+          "detail": "At 390\u00d7844 the 304\u00d7604 framed board fits at (43,61), but hold starts x=-89, next spans x=379..479, and score/help have negative left bounds; document width is 495. Desktop layouts fit."
+        }
+      ],
+      "summary": "Compact but densely written engine with non-SRS geometry, incomplete scoring, lock-state errors, missing hidden lock-out, ineffective pause and clipped phone support."
+    },
+    {
+      "run_id": "muse-ember-1.1-medium",
+      "audited": "2026-12-26",
+      "scores": {
+        "correctness": 2.0,
+        "tests": 7.0,
+        "code": 9.0,
+        "simplicity": 8.5,
+        "browser_ux": 9.0
+      },
+      "bugs": [
+        {
+          "severity": "major",
+          "title": "Five ordered I kick transitions are incorrect",
+          "detail": "I transitions 2\u21921, 2\u21923, 3\u21922, 3\u21920 and 0\u21923 disagree with the SRS oracle. Floor I r0 (3,22), actual CCW remains r0 instead of reaching r3 (2,20). Thirty sampled and eighteen forced rotations diverge; all 28 states and 43 other lists pass."
+        },
+        {
+          "severity": "major",
+          "title": "Blocked spawns relocate above the stack",
+          "detail": "With next or held T and blockers at x=3..5 in rows 3 and 4, spawning searches upward past its blocked standard position and places T r0 (3,1) with gameOver=false. Actual Space/C reproduce relocation rather than blocked-spawn top-out; fully blocked buffers and terminal guards work."
+        },
+        {
+          "severity": "minor",
+          "title": "Mini T-spins receive full-spin scores",
+          "detail": "Legal final-rotation minis score 400 without a clear and 800 for a single rather than 100/200, through Space and timed locking. All four facing mini controls fail; full spins work. The classifier returns only a boolean."
+        },
+        {
+          "severity": "minor",
+          "title": "Travelling hard drops retain stale spin eligibility",
+          "detail": "T r0 (0,7), blockers (0,21),(0,23),(2,23), real CW then fourteen-row hard drop: scores 428 instead of 28 under HD-SPIN-1. Manual soft translation cancels eligibility and zero-distance full spins correctly preserve it."
+        },
+        {
+          "severity": "minor",
+          "title": "Chained Tetris perfect clears miss the special bonus",
+          "detail": "Marker-preserving Tetris, no-clear lock, then Tetris perfect clear totals 4000 instead of 5200. The final bonus remains 2000 rather than the chained 3200; fresh perfect clears and ordinary B2B/combo/old-level arithmetic pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Soft-drop entry spends old normal-gravity time",
+          "detail": "After 800 ms normal waiting, Down plus a 1 ms frame moves O sixteen rows and awards sixteen points instead of starting a fresh accelerated interval. Zero prior waiting is clean; actual-key browser controls agree."
+        },
+        {
+          "severity": "minor",
+          "title": "Moving off support renews exhausted lock state",
+          "detail": "After fifteen O ledge moves and a 400 ms wait, moving off support immediately resets timer/resets from 400/15 to 0/0. Returning after 50 ms without descent gets another 500 ms rather than 100 ms. Upward-kick/above-low fall controls likewise lose retained state; one grouped finding."
+        },
+        {
+          "severity": "minor",
+          "title": "Downward kicks do not renew the reset allowance",
+          "detail": "T r0 (4,17), specified fifth-kick pocket and twelve successful lateral moves: real CW reaches new-lowest r1 (3,19) with reset count 13 instead of renewed 0. Actual keys agree; genuinely lower gravity descent does renew."
+        },
+        {
+          "severity": "minor",
+          "title": "Restart keeps a partial old randomizer bag",
+          "detail": "Seed 2 naturally tops out after twelve placements; reset then seven actual spawns are T,Z,Z,L,S,T,O, only five types. Seed 42 likewise has five. reset empties the queue but retains the randomizer private bag; initial 100 live bags pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Paused lateral input still moves pieces",
+          "detail": "P freezes simulation, but Left changes O from x=3 to x=2 behind PAUSED. pressDirection is ungated for keyboard and pointer arrows; Space correctly remains blocked. Actual keyboard path reproduces at all viewports."
+        },
+        {
+          "severity": "minor",
+          "title": "Horizontal repeat speed depends on refresh rate",
+          "detail": "handleAutoRepeat adds a fixed 16 ms per frame. With isolated idle input state, holding Left for 300 ms from I r1 x=5 ends at x=1 at 60 Hz and x=-2 at 144 Hz, instead of equal travel. Gravity works at both rates."
+        },
+        {
+          "severity": "minor",
+          "title": "Phone support panels are clipped",
+          "detail": "At 390\u00d7844 the 302\u00d7602 framed board fits at (44,16), but hold starts x=-59 and next spans about x=379.8..466.2; score/help cross the negative left edge. Document width is 466. Touch controls and desktop layouts fit."
+        }
+      ],
+      "summary": "Readable modular engine with substantial exact smoke coverage and phone controls, but wrong I kicks, spawn relocation, scoring edges, lock-state and restart errors, input defects and clipped support panels."
     }
   ]
 }

@@ -2106,3 +2106,42 @@ MiMo honors PORT, while only Muse's copied server port literal is changed and
 restored. Every owned temporary copy/server/browser/log/PNG and the shared
 preview tab was cleaned. `--engine-only`, `--effort mimo|muse`, `--record` and
 interactive `--review` are supported. Prior scores are unchanged.
+
+## Muse Ember 1.1 minimal / medium — December 26, 2026
+
+The [independent review](muse-ember-11-minimal-medium-review.md) scores
+`muse-ember-1.1-minimal` **5.35** (4.0/4.5/6.5/7.5/8.0; two majors, six minors)
+and `muse-ember-1.1-medium` **5.75** (2.0/7.0/9.0/8.5/9.0; two majors, ten minors).
+Actual reviewer **GPT-6.1 Sol xhigh**, native session
+`01a2b2ee-5ea2-7950-bd2f-17c9ae6ce418`, was verified from the reviewer's own
+Codex `turn_context`. Minimal has incorrect non-I geometry, broad scoring
+omissions, contact/retained/renewal errors, missing hidden lock-out, ineffective
+input suspension and clipped phone support. Medium has five wrong I kick lists,
+blocked-spawn relocation, three scoring edges, soft entry, retained/renewal and
+restart-bag errors, paused lateral input, refresh-dependent repeat and clipped
+phone support. **High, xhigh and max remain unscored**, outside this review.
+
+```sh
+python3 .audit/run-muse-ember-11-minimal-medium-audit.py --offline
+```
+
+The [runner](run-muse-ember-11-minimal-medium-audit.py),
+[engine probes](muse-ember-11-minimal-medium-audit.mjs),
+[browser probes](muse-ember-11-minimal-medium-browser.cjs) and
+[evidence](muse-ember-11-minimal-medium-evidence.json) record 28 states,
+48 kick lists, 672 sampled and 236 forced rotations, 100 live bags and
+hold/ghost/drop/scoring/gravity/clock/top-out/restart checks per delivery.
+Four candidate fixtures per run remain explicitly unconstructed. Minimal's
+altered shapes make 13 canonical fixture groups illegal; setup failures are
+recorded separately and native legal controls supply spin, hidden-lock,
+spawn/terminal, B2B/PC and descent evidence. They are never counted as extra
+bugs or presented as passing canonical certification. All **427 / 457** canonical
+outcome records plus supplemental native outcomes agree between Node and
+served Chromium at desktop, phone and DPR 2. Fresh offline locked installs,
+builds and unchanged suites pass (minimal's nine smoke groups; medium's
+17 cases). Independent npm workflows run concurrently; timing/browser probes
+run serially. All **24 final screenshots** were inspected, hashed and deleted.
+All **9 / 12** delivery hashes excluding STATISTICS.md remain unchanged.
+Only copied server port literals change and are restored. Every owned temp
+copy/server/browser/log/PNG was removed; unrelated dev servers were untouched.
+Prior scores are unchanged. Quota recording and archival belong to the parent.
