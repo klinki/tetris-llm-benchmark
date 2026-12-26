@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tetris</title><style>
+body{background:#0b0b12;color:#eee;font-family:system-ui,sans-serif;display:flex;justify-content:center;min-height:100vh;margin:0;padding:20px;box-sizing:border-box}
+main{display:flex;gap:16px;align-items:flex-start} h1{font-size:28px;margin:0 0 8px;text-align:center}
+.panel{background:#171724;border:1px solid #333;border-radius:8px;padding:10px;text-align:center;min-width:110px}
+.panel h3{margin:4px 0 8px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#aaa}
+canvas#board{background:#111;border:2px solid #444;border-radius:4px}
+.stat{display:flex;justify-content:space-between;margin:6px 0}.overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(0,0,0,.75);text-align:center;border-radius:4px}
+.wrap{position:relative} button{background:#333;color:#fff;border:1px solid #555;border-radius:6px;padding:8px 14px;cursor:pointer;width:100%;margin-top:8px}
+small{color:#999;line-height:1.5}
+</style></head><body><main>
+<div><div class="panel"><h3>Hold (C)</h3><canvas id="hold" width="100" height="70"></canvas></div>
+<div class="panel" style="margin-top:12px"><div class="stat"><span>Score</span><b id="score">0</b></div><div class="stat"><span>Lines</span><b id="lines">0</b></div><div class="stat"><span>Level</span><b id="level">1</b></div><div id="combo" style="color:#fc0;min-height:18px"></div><div id="clear" style="color:#0f0;min-height:18px"></div><button id="restartBtn">Restart (R)</button></div>
+<div class="panel" style="margin-top:12px"><small>←/→ move · ↑/X rotate CW<br>Z rotate CCW · ↓ soft drop<br>Space hard drop · C hold<br>P pause · R restart after game over</small></div></div>
+<div><h1>TETRIS</h1><div class="wrap"><canvas id="board" width="300" height="600"></canvas><div class="overlay" id="over"><h2>Game Over</h2><p>Press R to restart</p></div><div class="overlay" id="pause"><h2>Paused</h2><p>Press P to resume</p></div></div></div>
+<div class="panel"><h3>Next</h3><canvas id="next0" width="100" height="70"></canvas><canvas id="next1" width="100" height="70"></canvas><canvas id="next2" width="100" height="70"></canvas><canvas id="next3" width="100" height="70"></canvas><canvas id="next4" width="100" height="70"></canvas></div>
+</main><script type="module" src="dist/main.js"></script></body></html>

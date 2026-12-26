@@ -1,0 +1,1 @@
+{"name":"tetrisjs","version":"1.0.0","type":"module","private":true,"scripts":{"build":"tsc","start":"node server.mjs","test":"npm run build && node dist/test.js"},"devDependencies":{"@types/node":"^26.6.12","typescript":"^5.5.0"}}
