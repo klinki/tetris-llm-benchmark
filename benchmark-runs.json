@@ -6677,6 +6677,35 @@
         "commit": "0771fc98d7b5b9198c8ea1881ef9e99d4ff1567b",
         "modified": false
       }
+    },
+    {
+      "id": "muse-ember-1.1-medium",
+      "label": "Muse Ember 1.1 (medium)",
+      "order": 1470,
+      "project_dir": "muse-ember-1.1-medium",
+      "harness": "t3_opencode",
+      "harness_label": "T3 Code / OpenCode",
+      "provider": "opencode-go",
+      "provider_label": "opencode-go",
+      "model": "muse-ember-1.1",
+      "session_id": "ses_d4d1e96deffeLonad24r2U9q3p",
+      "t3_thread_id": "thread:project:04182ae4-438e-4ee5-a2fa-7a4ba260b1b5:d04e447f-58f4-4ea5-8777-623acc91cd77",
+      "expected_cwd": "/Users/david/tetris-bench/runs/793d152e77b2/tetris",
+      "expected_cwd_basename": "tetris",
+      "reasoning_variant": "medium",
+      "web": "open",
+      "cutoff": {
+        "through_user_message": 1,
+        "exclude_inter_message_wait": true
+      },
+      "overhead": {
+        "kind": "unknown"
+      },
+      "spec": {
+        "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "commit": "e8573301f80004f29c12e3fef5e9ee2901e16de0",
+        "modified": false
+      }
     }
   ]
 }

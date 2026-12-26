@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tetris</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="panel" id="hold-panel">
+      <h2>Hold <span class="key-hint">[C]</span></h2>
+      <canvas id="hold" width="120" height="84"></canvas>
+      <div class="stats">
+        <div><span>Score</span><strong id="score">0</strong></div>
+        <div><span>Level</span><strong id="level">1</strong></div>
+        <div><span>Lines</span><strong id="lines">0</strong></div>
+        <div><span>Time</span><strong id="time">00:00</strong></div>
+      </div>
+      <button id="btn-restart" type="button">Restart [R]</button>
+      <div class="controls-help">
+        <p><kbd>&larr;</kbd><kbd>&rarr;</kbd> move</p>
+        <p><kbd>&darr;</kbd> soft drop</p>
+        <p><kbd>&uarr;</kbd> / <kbd>X</kbd> rotate</p>
+        <p><kbd>Z</kbd> / <kbd>Ctrl</kbd> rotate CCW</p>
+        <p><kbd>Space</kbd> hard drop</p>
+        <p><kbd>C</kbd> hold</p>
+        <p><kbd>P</kbd> pause</p>
+      </div>
+    </section>
+
+    <section class="board-wrap">
+      <div id="message" aria-live="polite"></div>
+      <canvas id="board" width="300" height="600"></canvas>
+      <div id="overlay">
+        <h1 id="overlay-title">GAME OVER</h1>
+        <p id="overlay-text">Press R to restart.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Next</h2>
+      <canvas id="next" width="120" height="360"></canvas>
+    </section>
+  </main>
+
+  <div class="touch-controls">
+    <button id="btn-left" type="button" aria-label="Move left">&#9664;</button>
+    <button id="btn-rotate-ccw" type="button" aria-label="Rotate counterclockwise">&#8630;</button>
+    <button id="btn-down" type="button" aria-label="Soft drop">&#9660;</button>
+    <button id="btn-rotate-cw" type="button" aria-label="Rotate clockwise">&#8631;</button>
+    <button id="btn-right" type="button" aria-label="Move right">&#9654;</button>
+    <button id="btn-hold" type="button">Hold</button>
+    <button id="btn-drop" type="button">Drop</button>
+  </div>
+
+  <script type="module" src="dist/main.js"></script>
+</body>
+</html>
