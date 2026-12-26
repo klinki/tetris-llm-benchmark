@@ -5455,6 +5455,50 @@
         }
       ],
       "summary": "Canonical SRS and complete mini/B2B/perfect-clear scoring; later-level gravity is too fast, with stale travelling-drop spin credit, soft-entry jumps and contact/reset-renewal/retention errors."
+    },
+    {
+      "run_id": "glm-5.4-high",
+      "audited": "2026-12-26",
+      "scores": {
+        "correctness": 7.0,
+        "tests": 7.5,
+        "code": 9.0,
+        "simplicity": 8.5,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "Travelling hard drops retain T-spin credit",
+          "detail": "A real CW rotation followed by fourteen hard-drop rows into a three-corner pocket scores 128 rather than 28 under HD-SPIN-1. Zero-distance full/mini controls and manual-soft cancellation work."
+        },
+        {
+          "severity": "minor",
+          "title": "Non-clearing locks break back-to-back",
+          "detail": "Tetris, no-clear lock, Tetris totals 1600 rather than 2000. A final perfect clear totals 3600 rather than 5200 because the chain was lost; consecutive B2B perfect clears score correctly. Zero-line spins also reset the chain."
+        },
+        {
+          "severity": "minor",
+          "title": "Soft-drop entry spends preceding gravity time",
+          "detail": "After 800 ms normal waiting, actual Down then 1 ms moves and scores 17 rows rather than the intentional one immediate row. The old accumulator is consumed at the accelerated interval."
+        },
+        {
+          "severity": "minor",
+          "title": "Airborne updates erase retained lock time",
+          "detail": "After fifteen resets and 400 ms grounded, a same-height ledge departure and return grants 500 ms rather than retaining 100. An upward kick above the old low also erases 490 ms, while its exhausted cap remains 15."
+        },
+        {
+          "severity": "minor",
+          "title": "Lower descent does not renew the reset allowance",
+          "detail": "Ordinary descent to a new lowest floor leaves fifteen used resets; a subsequent move cannot renew the 500 ms delay. A downward fifth SRS kick similarly leaves thirteen used resets rather than zero. Both paths lack lowest-row allowance renewal."
+        },
+        {
+          "severity": "minor",
+          "title": "Phone canvas scales nonuniformly",
+          "detail": "At 390\u00d7844, the 600\u00d7636 canvas displays at 358\u00d7636. Board cells become approximately 16.71\u00d728, and hold/next cells and text share aspect ratio 0.596667 rather than 1. The complete cabinet and help remain visible."
+        }
+      ],
+      "summary": "Readable canonical Tetris with 26 passing tests, exact gravity and a 40-row field; stale hard-drop spin credit, B2B continuity, soft-entry timing, lock retention/renewal and stretched phone cells remain."
     }
   ]
 }

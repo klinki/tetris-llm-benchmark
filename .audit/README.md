@@ -2220,3 +2220,36 @@ PNG is removed and unrelated dev servers are untouched. Phone layout reflows
 without horizontal clipping but requires substantial vertical scrolling.
 Headless tab switching does not establish OS focus transfer; target-correct
 window blur confirms release. Quota recording and archival belong to the parent.
+
+## GLM-5.4 high — December 26, 2026
+
+The [independent review](glm54-high-review.md) scores high **7.80**
+(7.0/7.5/9.0/8.5/8.5; six minor findings). Actual reviewer **GPT-6.1 Sol xhigh**,
+native session `01a2b33f-b56a-7663-a936-cf5036286d9e`, was verified from the
+reviewer's own Codex `turn_context`. Canonical SRS, all 20 formula-based
+gravity levels, ordinary spin classification, fresh/consecutive B2B perfect
+clears, hidden lock-out and restart bags pass. Travelling hard-drop spin
+credit, B2B continuity across non-clears, soft-entry phase, airborne lock-clock
+retention, lower reset renewal and phone canvas distortion remain. Only this
+run is newly scored; all 150 prior entries stay unchanged.
+
+```sh
+python3 .audit/run-glm54-high-audit.py --offline
+```
+
+The [runner](run-glm54-high-audit.py), [engine probes](glm54-high-audit.mjs),
+[browser probes](glm54-high-browser.cjs) and [evidence](glm54-high-evidence.json)
+record offline locked install/build and all 26 unchanged own passes, 28 states,
+48 kick lists, 672 sampled and 236 forced rotations, 100 live bags and exact
+engine/scoring/clock fixtures. Four T candidates remain explicitly unconstructed.
+All 477 engine outcomes agree with served Chromium at 1280×800 / 390×844 and
+desktop DPR 2. Real required keys, aligned keyboard/frame clocks, 60/144 Hz
+gravity, per-level formula traces, timed DAS/handover, repeat suppression,
+window-blur release, game over and R support the audit. Six final screenshots
+were opened, inspected, hashed and deleted. The whole phone cabinet fits but
+its cells stretch to aspect ratio 0.596667. All 18 delivered hashes excluding
+STATISTICS.md stay unchanged. Own tests and Node probes run concurrently;
+browser timing checks run serially. Only copied server ports change and are
+restored; all owned copies/processes/logs/PNGs are removed, and the shared
+preview tab was closed. Registry, pricing and statistics are preserved.
+Quota recording and isolated run-project archival remain parent work.
