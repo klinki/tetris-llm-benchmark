@@ -174,6 +174,7 @@ remain recorded completion steps.
 | — | [Muse Ember 1.1 (medium)](muse-ember-1.1-medium/STATISTICS.md) | `muse-ember-1.1` | `medium` | T3 Code / OpenCode | Pending | 876,556 | $0.02 | 2m 11.477s | Not ranked yet |
 | — | [Muse Ember 1.1 (high)](muse-ember-1.1-high/STATISTICS.md) | `muse-ember-1.1` | `high` | T3 Code / OpenCode | Pending | 563,962 | $0.01 | 1m 33.019s | Not ranked yet |
 | — | [Muse Ember 1.1 (xhigh)](muse-ember-1.1-xhigh/STATISTICS.md) | `muse-ember-1.1` | `xhigh` | T3 Code / OpenCode | Pending | 1,579,137 | $0.02 | 2m 41.687s | Not ranked yet |
+| — | [Muse Ember 1.1 (max)](muse-ember-1.1-max/STATISTICS.md) | `muse-ember-1.1` | `max` | T3 Code / OpenCode | Pending | 4,097,940 | $0.03 | 5m 23.882s | Not ranked yet |
 
 **† Claude Opus 5.5 (medium, original):** Kept as a reference. This original medium run worked inside the benchmark repository and read its README, including the results table with other runs' scores and main defects, before implementing; it may have realized it was being rated, so it is not an independent comparison. The isolated re-run, Claude Opus 5.5 (medium), is the comparable medium result.
 
