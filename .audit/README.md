@@ -2145,3 +2145,37 @@ All **9 / 12** delivery hashes excluding STATISTICS.md remain unchanged.
 Only copied server port literals change and are restored. Every owned temp
 copy/server/browser/log/PNG was removed; unrelated dev servers were untouched.
 Prior scores are unchanged. Quota recording and archival belong to the parent.
+
+## Muse Ember 1.1 high / xhigh — December 26, 2026
+
+The [independent review](muse-ember-11-high-xhigh-review.md) scores high **6.55**
+(4.5/6.0/9.0/9.0/8.5; one major, eight minors) and xhigh **7.00**
+(5.5/6.5/9.0/8.5/8.5; nine minors). Actual reviewer **GPT-6.1 Sol xhigh**, native
+session `01a2b31d-9f52-7160-b1c4-e31e8548eb20`, was verified from the reviewer's
+own Codex `turn_context`. High has two swapped I kick lists, mini-B2B and
+chained-PC errors, stale soft-entry time, reset renewal/retention errors,
+held-input release failure, a persistent overlay and phone clipping. Xhigh's
+SRS and soft entry pass; its mini/history/PC scoring edges, contact/renewal/
+retention, premature partial-hidden top-out, stuck inputs and persistent
+overlay remain. **Muse Ember max and GLM-5.4 high remain unscored.**
+
+```sh
+python3 .audit/run-muse-ember-11-high-xhigh-audit.py --offline
+```
+
+The [runner](run-muse-ember-11-high-xhigh-audit.py),
+[engine probes](muse-ember-11-high-xhigh-audit.mjs),
+[browser probes](muse-ember-11-high-xhigh-browser.cjs) and
+[evidence](muse-ember-11-high-xhigh-evidence.json) record 28 states, 48 kick lists,
+672 sampled and 236 forced rotations, 100 live bags and complete delivered
+npm workflows per run. Four static-stack T kick candidates remain explicitly
+unconstructed. All 457 Node outcomes per run agree with served Chromium at
+1280×800 / 390×844 and desktop DPR 2. Actual required keys, natural gravity,
+unchanged 60/144 Hz callbacks and 21 inspected final screenshots support the
+findings. All 10 / 12 delivery hashes excluding STATISTICS.md remain unchanged.
+Independent install/build/test/engine work runs concurrently; browser timing
+checks run serially. Only copied server ports change and are restored; every
+owned temp copy/server/browser/log/PNG is removed. Actual headless tab switching
+did not emit window blur; target-correct synthetic events plus source inspection
+establish held-input failures. Prior scores are unchanged. Quota recording and
+archival remain the parent's work.

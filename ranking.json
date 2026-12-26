@@ -5293,6 +5293,124 @@
         }
       ],
       "summary": "Readable modular engine with substantial exact smoke coverage and phone controls, but wrong I kicks, spawn relocation, scoring edges, lock-state and restart errors, input defects and clipped support panels."
+    },
+    {
+      "run_id": "muse-ember-1.1-high",
+      "audited": "2026-12-26",
+      "scores": {
+        "correctness": 4.5,
+        "tests": 6.0,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "major",
+          "title": "Two ordered I kick lists are interchanged",
+          "detail": "KICKS_I uses the 0\u21923 list for 3\u21920 and vice versa. Empty field, I r0 (3,38), Z: actual stays r0 (3,38), expected r3 (2,36). All 28 normalized states and 46 other ordered kick lists pass; 18 of 672 sampled rotations and eight of 236 additional forced candidates diverge."
+        },
+        {
+          "severity": "minor",
+          "title": "Mini line clears break back-to-back",
+          "detail": "Two legal rotated mini singles score 200 then 250 rather than 200 then 350. awardPoints leaves difficult=false in its mini branch. Ordinary mini classification, full spins, Tetris B2B, combos and no-clear B2B continuity pass. Hard-drop and timed-lock mini chains agree."
+        },
+        {
+          "severity": "minor",
+          "title": "Chained Tetris perfect clears miss the special bonus",
+          "detail": "A marker-preserving Tetris, a no-clear placement to break combo, then a Tetris perfect clear total 4000 instead of 5200: the second PC bonus is 2000 rather than 3200. Fresh perfect clears correctly score 900/1500/2300/2800."
+        },
+        {
+          "severity": "minor",
+          "title": "Starting soft drop spends old gravity time",
+          "detail": "O normalized (3,20), fifty 16 ms normal updates, then actual Down and 1 ms: actual 16 rows and 16 points, expected no accelerated rows before a fresh 50 ms interval. With zero prior waiting, entry is clean. update shares its accumulated normal time with the faster interval."
+        },
+        {
+          "severity": "minor",
+          "title": "A downward kick does not renew the reset allowance",
+          "detail": "T r0 (4,33); fill rows 35..37 except (4,35),(4,36),(5,36),(4,37), add (4,33),(4,38). Twelve successful alternating Right/Left moves followed by real CW use kick five to new-lowest r1 (3,35). Actual reset count 13, expected 0. Normal genuinely lower gravity descent renews it."
+        },
+        {
+          "severity": "minor",
+          "title": "Falling above the previous low erases exhausted lock state",
+          "detail": "L r1 (2,33), blockers (5,34),(6,35),(4,36). Update 1 ms, fifteen alternating Right/Left moves starting Right, wait 490 ms. Real CCW fourth kick reaches airborne r0 (3,31). It initially retains 490 ms/15 resets, but falling one row to (3,32), still above the previous occupied low, changes both to zero and grants 500 ms rather than the remaining 10 ms. Same-height ledge return without descent passes."
+        },
+        {
+          "severity": "minor",
+          "title": "Focus loss leaves held inputs active",
+          "detail": "O normalized (3,22): hold Left, dispatch window blur, advance the unchanged RAF callback 300 ms without keyup. Actual x=-1 instead of the initial one-step x=2. Down plus window blur continues three soft rows and awards three points in 150 ms. main.ts has no focus-loss cleanup."
+        },
+        {
+          "severity": "minor",
+          "title": "Game-over overlay stays visible during active play",
+          "detail": "After fresh load, gameOver=false and #gameover.hidden=true, but computed display is grid and Game Over covers the live board. styles.css .gameover overrides the HTML hidden presentation. Reproduced at desktop, 390\u00d7844 and DPR 2, including natural gravity and restart."
+        },
+        {
+          "severity": "minor",
+          "title": "Phone layout clips the board and next panel",
+          "detail": "At 390\u00d7844, document width is 574 px. Board content is 300\u00d7600 at (145,122), ending at x=445; next spans x=485..551 and help x=471..565. The fixed flex layout cannot show the whole field and next queue in the initial viewport. Desktop fits."
+        }
+      ],
+      "summary": "Readable compact engine with broad scoring, but two I kick lists, mini B2B and chained PC errors, lock-state/input faults, a persistent overlay and phone clipping."
+    },
+    {
+      "run_id": "muse-ember-1.1-xhigh",
+      "audited": "2026-12-26",
+      "scores": {
+        "correctness": 5.5,
+        "tests": 6.5,
+        "code": 9.0,
+        "simplicity": 8.5,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "Mini T-spins receive full-spin scores",
+          "detail": "Legal final-rotation minis score 400 without a clear and 800 for a single, expected 100/200; all four mini facings overpay. Hard-drop and timed locks agree. isTSpin returns a boolean. Full zero/single/double/triple controls pass; the second mini single scores 1250 rather than 350 as a consequence of the same classification error."
+        },
+        {
+          "severity": "minor",
+          "title": "Travelling hard drops retain stale spin credit",
+          "detail": "T r0 (0,7), blockers (0,21),(0,23),(2,23). Real CW reaches r1, ghost at (0,21); hard-drop fourteen rows. Actual 428, expected 28 drop points under HD-SPIN-1. hardDrop never cancels lastMoveWasRotate after travel. Fourteen manual soft rows correctly score 14, and zero-travel full spins correctly retain credit."
+        },
+        {
+          "severity": "minor",
+          "title": "Chained Tetris perfect clears miss the special bonus",
+          "detail": "A marker-preserving Tetris, a no-clear placement to break combo, then a Tetris perfect clear total 4000 instead of 5200. The ordinary 2000 PC bonus is used rather than the special 3200 chained bonus. Fresh PC tiers, ordinary B2B/combo and pre-clear multipliers pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Landing frames count airborne time toward lock delay",
+          "detail": "At level one put O normalized (3,21) one row above the floor; ten updates of 100 ms contact at 1000 ms, but lock at 1400 rather than 1500 ms. update adds all dtMs after moving down. Actual browser 100 ms callbacks contact at 1100 and lock at 1500, only 400 ms later; 144 Hz also loses a landing frame. Already-grounded 499/500 ms passes."
+        },
+        {
+          "severity": "minor",
+          "title": "A downward kick does not renew the reset allowance",
+          "detail": "T r0 (4,17); fill rows 19..21 except (4,19),(4,20),(5,20),(4,21), add (4,17),(4,22). Twelve alternating Right/Left moves followed by actual CW use kick five to new-lowest r1 (3,19). Actual resets 13, expected 0. Genuinely lower gravity descent correctly renews them."
+        },
+        {
+          "severity": "minor",
+          "title": "Airborne time and above-low falls erase retained lock state",
+          "detail": "O normalized (-1,16), supports (0,18),(1,18); fifteen alternating Right/Left moves, wait 400 ms, Right off support, advance 50 ms, Left back without descent. Actual grants 500 ms, expected 100. update clears lockTimer while airborne. A legal exhausted L upward-kick/above-low return also clears the 490 ms timer, and moveDown resets the exhausted cap to 0 despite never exceeding its earlier low. These are one retained-state finding."
+        },
+        {
+          "severity": "minor",
+          "title": "A partly hidden lock incorrectly ends the game",
+          "detail": "T r1 (6,3), blockers (7,6),(8,6), next I with independently open native spawn (3,2). Zero-distance hard drop stores all six cells but gameOver becomes true and active null. Only one T cell is hidden and the others are visible; play should continue. lockPiece tests whether any mino is above HIDDEN_ROWS rather than all. Whole-hidden lock-out and blocked spawns pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Focus loss leaves held inputs active",
+          "detail": "O normalized (3,6): hold Left, dispatch window blur, advance unchanged RAF 300 ms without keyup. Actual x=-1 rather than initial one-step x=2. Down likewise continues three rows/points during 150 ms after blur. The cleanup listener is on document; window blur does not bubble to it. Actual headless tab switching does not emit window blur, so the deterministic target-correct event and source inspection establish this finding."
+        },
+        {
+          "severity": "minor",
+          "title": "Game-over overlay stays visible during active play",
+          "detail": "Fresh gameOver=false and #overlay.hidden=true, yet computed display is flex and GAME OVER dims/covers the live field. Inline .overlay CSS overrides the HTML hidden presentation. Desktop, phone and DPR 2 screenshots reproduce it. Pause correctly freezes simulation and keyboard actions, but returning from pause leaves its visible overlay because of the same CSS defect."
+        }
+      ],
+      "summary": "Readable modular engine with correct SRS and fresh soft-drop timing, but spin/PC scoring edges, lock-state and partial-hidden errors, stuck input and a persistent overlay."
     }
   ]
 }
