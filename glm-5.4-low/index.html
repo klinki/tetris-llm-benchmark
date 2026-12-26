@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TetrisJS</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #14141c;
+      color: #c8c8d4;
+      font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      min-height: 100vh;
+      box-sizing: border-box;
+      padding: 16px;
+    }
+    canvas {
+      border-radius: 8px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+      max-width: 100%;
+      height: auto;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 20px;
+      font-size: 13px;
+      color: #8a8a9a;
+    }
+    kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border: 1px solid #3a3a48;
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      background: #22222e;
+      color: #e8e8f0;
+      font-family: inherit;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div class="controls">
+    <span><kbd>←</kbd><kbd>→</kbd> move</span>
+    <span><kbd>↑</kbd>/<kbd>X</kbd> rotate</span>
+    <span><kbd>Z</kbd>/<kbd>Ctrl</kbd> rotate the other way</span>
+    <span><kbd>↓</kbd> soft drop</span>
+    <span><kbd>Space</kbd> hard drop</span>
+    <span><kbd>C</kbd> hold</span>
+    <span><kbd>R</kbd> restart</span>
+  </div>
+  <script type="module" src="dist/src/main.js"></script>
+</body>
+</html>
