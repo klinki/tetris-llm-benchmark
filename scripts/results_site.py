@@ -327,7 +327,7 @@ def run_page(run: dict[str, Any], results: dict[str, Any], repo: str | None, gam
             "<code>package-lock.json</code>, so its dependencies were installed with <code>npm install</code> "
             "at build time rather than from pinned versions.</div>"
         )
-    if run.get("interrupted", {}).get("kind") == "provider_limit":
+    if (run.get("interrupted") or {}).get("kind") == "provider_limit":
         notes.append(
             '<div class="callout"><strong>Cut off by a usage limit.</strong> '
             f'{esc(run["interrupted"]["reason"])} Time is measured to '
