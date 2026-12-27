@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TetrisJS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <aside class="panel">
+      <h2>Hold</h2>
+      <canvas id="hold"></canvas>
+      <dl class="stats">
+        <dt>Score</dt><dd id="score">0</dd>
+        <dt>Level</dt><dd id="level">1</dd>
+        <dt>Lines</dt><dd id="lines">0</dd>
+      </dl>
+    </aside>
+    <canvas id="board"></canvas>
+    <aside class="panel">
+      <h2>Next</h2>
+      <canvas id="next"></canvas>
+    </aside>
+  </main>
+  <p class="controls">
+    <span><kbd>←</kbd><kbd>→</kbd> move</span>
+    <span><kbd>↑</kbd>/<kbd>X</kbd> rotate</span>
+    <span><kbd>Z</kbd>/<kbd>Ctrl</kbd> rotate back</span>
+    <span><kbd>↓</kbd> soft drop</span>
+    <span><kbd>Space</kbd> hard drop</span>
+    <span><kbd>C</kbd> hold</span>
+    <span><kbd>R</kbd> restart</span>
+  </p>
+  <script type="module" src="dist/main.js"></script>
+</body>
+</html>

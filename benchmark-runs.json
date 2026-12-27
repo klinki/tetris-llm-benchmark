@@ -6840,6 +6840,57 @@
         "review": "Reviewed 2026-12-26 by the orchestrator (Claude Opus 5.6) from T3's session record and the native OpenCode session: one read of ~/.codex/AGENTS.md and one of OpenCode's own output file for a shell command this agent had started. OpenCode passes the user's global ~/.claude/CLAUDE.md, whose only content is the reference `@~/.codex/AGENTS.md`, and the model opened it to follow that reference. The file holds only generic upstream pull-request git rules; it names no benchmark, run or result. The output file held three browser log lines and a missing-screenshot message from the agent's own headless Brave check. Its temporary folder tetris-check already held a node_modules folder from before the run; the agent listed the folder but did not use it. No other run's files or results were read. Imported with --allow-outside."
       },
       "web_root": "dist"
+    },
+    {
+      "id": "glm-5.4-max",
+      "label": "GLM-5.4 (max)",
+      "order": 1520,
+      "project_dir": "glm-5.4-max",
+      "harness": "t3_opencode",
+      "harness_label": "T3 Code / OpenCode",
+      "provider": "opencode-go",
+      "provider_label": "opencode-go",
+      "model": "glm-5.4",
+      "session_id": "ses_d47352163ffe2uraUgj3i4573D",
+      "t3_thread_id": "thread:project:9839a06b-ff00-480d-9979-e4bb5543f04f:5fa7a1b9-85fa-4b11-b9a1-a6b221100236",
+      "expected_cwd": "/Users/david/tetris-bench/runs/1cec513750f5/tetris",
+      "expected_cwd_basename": "tetris",
+      "reasoning_variant": "max",
+      "web": "open",
+      "cutoff": {
+        "through_user_message": 1,
+        "exclude_inter_message_wait": true
+      },
+      "overhead": {
+        "kind": "unknown"
+      },
+      "spec": {
+        "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "commit": "792e3bdf9931e40b51afaed41693955a2915708d",
+        "modified": false
+      },
+      "isolation": {
+        "outside_access": [
+          {
+            "time": "2026-12-27T18:37:23.032Z",
+            "tool": "read",
+            "kind": "path",
+            "reference": "/Users/david/.codex/AGENTS.md"
+          }
+        ],
+        "review": "Reviewed 2026-12-27 by the orchestrator (Claude Opus 5.6) from T3's session record: the only access outside the workspace was one read of ~/.codex/AGENTS.md. OpenCode passes the user's global ~/.claude/CLAUDE.md, whose only content is the reference `@~/.codex/AGENTS.md`, and the model opened it to follow that reference. The file holds only generic upstream pull-request git rules; it names no benchmark, run or result. No other run's files or results were read. Imported with --allow-outside."
+      },
+      "interrupted": {
+        "kind": "provider_limit",
+        "reason": "The OpenCode Go quota ran out after 22 minutes, while the agent was checking its last drawing fix. The game was built and its own tests passed, but the agent never declared the work finished. It is scored as it stood at the cutoff.",
+        "implementation_end": "2026-12-27T18:59:19.424Z"
+      },
+      "t3_notification_turns": [
+        {
+          "ordinal": 2,
+          "message": "Background task completed."
+        }
+      ]
     }
   ]
 }
