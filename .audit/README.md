@@ -2253,3 +2253,38 @@ browser timing checks run serially. Only copied server ports change and are
 restored; all owned copies/processes/logs/PNGs are removed, and the shared
 preview tab was closed. Registry, pricing and statistics are preserved.
 Quota recording and isolated run-project archival remain parent work.
+
+## GLM-5.4 max — December 27, 2026
+
+The [independent review](glm54-max-review.md) scores max **7.60**
+(6.5/7.5/9.0/8.5/8.5; seven minor findings). Actual reviewer **GPT-6.1 Sol xhigh**,
+native session `01a2b94d-344f-7543-b53d-0954f278049e`, was verified from the
+reviewer's own Codex `turn_context`. Canonical SRS, travelling/zero-travel
+spin history, ordinary mini/full/B2B/combo scoring, hidden lock-out and
+ordinary lower-row reset renewal pass. Missing perfect clears, soft-entry
+phase, early contact time, airborne retained-clock erasure, one spent reset
+after a downward kick, restart bag reuse and clipped phone panels remain.
+All 151 prior ranking entries retain identical data. The live level-15 cap
+is explicit and unscored under the established Astra calibration.
+
+```sh
+python3 .audit/run-glm54-max-audit.py --offline
+```
+
+The [runner](run-glm54-max-audit.py), [engine probes](glm54-max-audit.mjs),
+[browser probes](glm54-max-browser.cjs) and [evidence](glm54-max-evidence.json)
+record offline locked install/build and all five unchanged own smoke suites /
+252 assertions, 28 states, 48 kick lists, 672 sampled and 236 forced rotations,
+100 live bags and exact independent scoring/gravity/clock expectations. Four
+T candidates remain explicitly unconstructed. All 506 engine records agree
+with served Chromium at 1280×800 / 390×844 and desktop DPR 2. Formula helpers
+are checked at every level 1–20; actual fall and 60 Hz traces record requested
+and effective levels, including the delivered cap at 15. Real required keys,
+60/144 Hz gravity, DAS/handover, repeat suppression, blur release, game over
+and R support the audit. Six final screenshots were opened, inspected,
+hashed and deleted. The phone board fits with square cells, but hold/HUD
+are off the left and most of next is beyond the right edge. All 23 delivery
+hashes excluding STATISTICS.md stay unchanged. Only the copied server port
+changes and is restored; all owned copies/processes/logs/PNGs are removed,
+and the shared preview tab was closed. Registry, pricing and statistics
+are preserved. Quota recording and isolated project archival remain parent work.

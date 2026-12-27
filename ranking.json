@@ -5499,6 +5499,55 @@
         }
       ],
       "summary": "Readable canonical Tetris with 26 passing tests, exact gravity and a 40-row field; stale hard-drop spin credit, B2B continuity, soft-entry timing, lock retention/renewal and stretched phone cells remain."
+    },
+    {
+      "run_id": "glm-5.4-max",
+      "audited": "2026-12-27",
+      "scores": {
+        "correctness": 6.5,
+        "tests": 7.5,
+        "code": 9.0,
+        "simplicity": 8.5,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "minor",
+          "title": "Perfect-clear bonuses are absent",
+          "detail": "Fresh single/double/triple/Tetris perfect clears score 100/300/500/800 instead of 900/1500/2300/2800; Tetris/no-clear/Tetris-PC totals 2000 rather than 5200. Normal, spin, combo and B2B scoring otherwise work."
+        },
+        {
+          "severity": "minor",
+          "title": "Soft-drop entry spends preceding normal-gravity time",
+          "detail": "After 800 ms normal waiting, real Down followed by a 1 ms frame moves 16 rows and awards 16 points instead of starting a fresh 50 ms soft interval. Zero-wait entry moves no rows."
+        },
+        {
+          "severity": "minor",
+          "title": "Landing frames charge pre-contact time to lock delay",
+          "detail": "O one row above the floor receives 990 ms in 10 ms parts, then 16 ms and 483 ms: it remains active at 1489 ms, then welds four cells at 1490 rather than 1500 ms. The full landing-frame delta is charged as grounded."
+        },
+        {
+          "severity": "minor",
+          "title": "Airborne updates erase exhausted retained lock time",
+          "detail": "Fifteen grounded moves, 400 ms and a same-height ledge return grant a fresh 500 ms rather than retaining 100 ms. An exhausted upward kick also erases 490 ms; its reset count correctly remains 15."
+        },
+        {
+          "severity": "minor",
+          "title": "A downward kick immediately spends one renewed reset",
+          "detail": "A real fifth kick to a new lowest row leaves one used reset rather than zero. After 14 further rotations, a 490 ms wait and the fifteenth rotation, 20 ms welds four cells instead of granting a renewed 500 ms delay. Ordinary lower gravity descent renews correctly."
+        },
+        {
+          "severity": "minor",
+          "title": "Restart reuses the partially consumed old bag",
+          "detail": "After natural top-out at seeded RNG values 1, 2 and 42, restart opening sequences OJZLTJI, TZSOISJ and TJZZSOI each contain only six distinct kinds. Reset clears the queue and board but retains the partially consumed SevenBag."
+        },
+        {
+          "severity": "minor",
+          "title": "The fixed phone cabinet clips hold, HUD and next",
+          "detail": "At 390\u00d7844 the document is 523 px wide. The board fits at x=45, but hold is wholly outside the viewport at x=\u2212120 and next extends from x=378 to 486; HUD labels and most digits are also offscreen. Desktop and DPR 2 fit."
+        }
+      ],
+      "summary": "Readable modular engine with canonical SRS and full/mini/B2B/combo scoring; missing perfect clears, timing/reset/restart edges and clipped phone panels"
     }
   ]
 }
