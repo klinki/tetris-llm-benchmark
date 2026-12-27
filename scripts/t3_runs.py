@@ -610,6 +610,30 @@ def items_started_after(t3_home: Path, thread_id: str, after_ms: float) -> list[
     return found
 
 
+def usage_limit_error(t3_home: Path, thread_id: str) -> str | None:
+    """The message of a thread's error saying that the provider's usage limit ran out, if it has one."""
+    with closing(connect(t3_home)) as connection:
+        rows = connection.execute(
+            "SELECT payload_json FROM orchestration_v2_projection_turn_items WHERE thread_id=? AND type='error' ORDER BY ordinal",
+            (thread_id,),
+        ).fetchall()
+    for row in rows:
+        if re.search(r"\blimit is used up\b", row["payload_json"]):
+            return row["payload_json"]
+    return None
+
+
+def first_turn_end(t3_home: Path, record: dict[str, Any]) -> str | None:
+    """When the benchmark turn of a run ended, as T3 recorded it."""
+    with closing(connect(t3_home)) as connection:
+        thread = thread_for(connection, record)
+        row = thread and connection.execute(
+            "SELECT completed_at FROM orchestration_v2_projection_provider_turns WHERE thread_id=? ORDER BY ordinal LIMIT 1",
+            (thread["thread_id"],),
+        ).fetchone()
+    return row["completed_at"] if row else None
+
+
 def provider_logs(t3_home: Path, thread_id: str) -> list[Path]:
     """A thread's provider event logs. T3 writes the `:` of IDs such as `mcp:<uuid>` as `-` in the file name.
 

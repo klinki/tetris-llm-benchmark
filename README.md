@@ -290,7 +290,10 @@ harness interrupted because the agent blocked on one tool call (Qwen3.8 Flash
 medium ran its server in the foreground) is declared `interrupted`
 (`import --interrupted-at <time the call started> --interrupted-reason "<why>"`):
 time ends when that call started, nothing else may start after it, and the
-harness's partial usage counts every model call made before the stop. A run whose own server
+harness's partial usage counts every model call made before the stop. A run
+whose provider ran out of quota mid-turn, and which the user chose to keep
+(GLM-5.4 max), is imported with `--provider-limit "<state of the work>"`: it is
+scored as it stood at the cutoff, and time ends when the turn failed. A run whose own server
 publishes only its build folder is declared with `web_root` (e.g. `dist`), and
 the site serves that folder as the game; `static_aliases` are now applied
 before the site looks for `index.html`, so a server that maps `/` to

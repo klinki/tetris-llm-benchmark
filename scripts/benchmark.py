@@ -246,6 +246,7 @@ def load_manifest(root: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
         interrupted = run.get("interrupted")
         if interrupted is not None and not (
             run["harness"].startswith("t3_") and not run.get("t3_subagents") and isinstance(interrupted, dict)
+            and interrupted.get("kind", "blocked_call") in {"blocked_call", "provider_limit"}
             and isinstance(interrupted.get("reason"), str) and interrupted["reason"]
             and isinstance(interrupted.get("implementation_end"), str) and parse_iso_ms(interrupted["implementation_end"])
         ):
@@ -1512,7 +1513,8 @@ def collect_t3_opencode(run: dict[str, Any], t3_home: Path, codex_home: Path | N
         if variants != [run["reasoning_variant"]]:
             raise BenchmarkError(f"T3 reasoning variant mismatch for {run['id']}: {variants}")
     interrupted = run.get("interrupted")
-    expected_status = "interrupted" if interrupted else "completed"
+    provider_limit = bool(interrupted) and interrupted.get("kind") == "provider_limit"
+    expected_status = "failed" if provider_limit else "interrupted" if interrupted else "completed"
     if record["status"] != expected_status or turn.get("status") != expected_status or not record["completed_at"]:
         raise BenchmarkError(f"T3 turn has no {expected_status} response for {run['id']}")
     if run["overhead"].get("kind") != "unknown":
@@ -1523,7 +1525,13 @@ def collect_t3_opencode(run: dict[str, Any], t3_home: Path, codex_home: Path | N
             raise BenchmarkError(f"T3 delegated working-directory instruction mismatch for {run['id']}")
     start_ms = parse_iso_ms(users[0]["created_at"])
     end_ms = parse_iso_ms(record["completed_at"])
-    if interrupted:
+    if provider_limit:
+        # The provider refused the next model call; the turn's own end is the end of the work.
+        if parse_iso_ms(interrupted["implementation_end"]) != end_ms:
+            raise BenchmarkError(f"implementation_end for {run['id']} is not when the provider stopped the turn")
+        if not t3_runs.usage_limit_error(t3_home, run["t3_thread_id"]):
+            raise BenchmarkError(f"The turn of {run['id']} did not fail on a provider usage limit")
+    elif interrupted:
         # The harness stopped a turn the agent had left blocked on a tool call; time ends when that call started.
         end_ms = parse_iso_ms(interrupted["implementation_end"])
         if end_ms > parse_iso_ms(record["completed_at"]):
@@ -1738,7 +1746,12 @@ def render_statistics(result: RunResult) -> str:
             lines.append(f"- Actions outside the benchmark: {run['external_actions']}")
         if run.get("earlier_attempts"):
             lines.append(f"- Earlier attempts, not counted: {run['earlier_attempts']}")
-        if run.get("interrupted"):
+        if run.get("interrupted", {}).get("kind") == "provider_limit":
+            lines.append(
+                f"- Cut off by the provider's usage limit at `{run['interrupted']['implementation_end']}`: "
+                f"{run['interrupted']['reason']}"
+            )
+        elif run.get("interrupted"):
             lines.append(
                 f"- Interrupted by the harness; time ends at `{run['interrupted']['implementation_end']}`: "
                 f"{run['interrupted']['reason']}"
@@ -2392,6 +2405,10 @@ def append_manifest_entry(root: Path, entry: dict[str, Any]) -> str:
 def interrupted_option(args: argparse.Namespace) -> dict[str, str] | None:
     if bool(args.interrupted_at) != bool(args.interrupted_reason):
         raise BenchmarkError("--interrupted-at and --interrupted-reason go together")
+    if args.provider_limit and args.interrupted_at:
+        raise BenchmarkError("--provider-limit and --interrupted-at exclude each other")
+    if args.provider_limit:
+        return {"kind": "provider_limit", "reason": args.provider_limit}  # import adds when the turn ended
     if not args.interrupted_at:
         return None
     return {"implementation_end": iso_ms(parse_iso_ms(args.interrupted_at)), "reason": args.interrupted_reason}
@@ -2410,7 +2427,12 @@ def import_t3_run(
 ) -> dict[str, Any]:
     t3_home = homes[3]
     state, detail = t3_runs.run_status(t3_home, record)
-    if interrupted and not (state == "failed" and detail == "the provider turn ended as interrupted"):
+    if interrupted and interrupted.get("kind") == "provider_limit":
+        ended_at = t3_runs.first_turn_end(t3_home, record)
+        if not (state == "failed" and detail == "the provider turn ended as failed" and ended_at):
+            raise BenchmarkError(f"--provider-limit only applies to a turn the provider ended, not: {state} ({detail})")
+        interrupted = {**interrupted, "implementation_end": ended_at}
+    elif interrupted and not (state == "failed" and detail == "the provider turn ended as interrupted"):
         raise BenchmarkError(f"--interrupted-at only applies to a turn the harness interrupted, not: {state} ({detail})")
     if state != "completed" and not interrupted:
         raise BenchmarkError(f"{record['key']} is not finished: {state} ({detail})")
@@ -3084,6 +3106,11 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     import_parser.add_argument(
         "--reconcile-native-usage", action="store_true",
         help="Reconcile partial T3 usage against complete matching OpenCode SQLite v2 message/session counts",
+    )
+    import_parser.add_argument(
+        "--provider-limit", metavar="DESCRIPTION",
+        help="Import a turn that failed because the provider's usage limit ran out, recording the state of the work; "
+        "the time ends when the turn failed",
     )
     import_parser.add_argument("--interrupted-reason", metavar="DESCRIPTION", help="What blocked the agent")
     import_parser.add_argument(

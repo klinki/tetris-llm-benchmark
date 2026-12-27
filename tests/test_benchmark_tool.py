@@ -542,6 +542,33 @@ class T3CollectorTests(unittest.TestCase):
         with self.assertRaisesRegex(benchmark.BenchmarkError, "more than one blocked tool call"):
             benchmark.collect_t3_opencode(early, self.home)
 
+    def test_a_turn_cut_off_by_a_usage_limit_is_timed_to_its_failure(self) -> None:
+        self.turn["status"] = "failed"
+        self.turn["turnTokenUsage"]["usageStatus"] = "partial"
+        self.save_turn()
+        end = "2026-01-01T00:00:04.000Z"
+        with closing(sqlite3.connect(self.database)) as connection, connection:
+            connection.execute("UPDATE orchestration_v2_projection_provider_turns SET status='failed', completed_at=?", (end,))
+            connection.execute("CREATE TABLE orchestration_v2_projection_turn_items "
+                               "(thread_id TEXT, type TEXT, payload_json TEXT, ordinal INTEGER)")
+            connection.execute("INSERT INTO orchestration_v2_projection_turn_items VALUES ('app-thread', 'error', ?, 1)",
+                               (json.dumps({"message": "Your limit is used up."}),))
+        with self.assertRaisesRegex(benchmark.BenchmarkError, "no completed response"):
+            benchmark.collect_t3_opencode(self.run, self.home)
+        stop = {"kind": "provider_limit", "implementation_end": end, "reason": "Quota ran out."}
+        result = benchmark.collect_t3_opencode({**self.run, "interrupted": stop}, self.home)
+        self.assertEqual((result.active_elapsed_ms, result.tested.total), (3000, 140))
+        self.assertIn(f"- Cut off by the provider's usage limit at `{end}`: Quota ran out.",
+                      benchmark.render_statistics(result))
+        early = {**stop, "implementation_end": "2026-01-01T00:00:03.000Z"}
+        with self.assertRaisesRegex(benchmark.BenchmarkError, "not when the provider stopped"):
+            benchmark.collect_t3_opencode({**self.run, "interrupted": early}, self.home)
+        # Any other provider failure is not a usage limit.
+        with closing(sqlite3.connect(self.database)) as connection, connection:
+            connection.execute("UPDATE orchestration_v2_projection_turn_items SET payload_json='{\"message\": \"Timeout\"}'")
+        with self.assertRaisesRegex(benchmark.BenchmarkError, "did not fail on a provider usage limit"):
+            benchmark.collect_t3_opencode({**self.run, "interrupted": stop}, self.home)
+
     def test_rejects_ambiguous_provider_turn(self) -> None:
         with closing(sqlite3.connect(self.database)) as connection, connection:
             connection.execute("""
