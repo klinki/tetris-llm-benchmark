@@ -6891,6 +6891,46 @@
           "message": "Background task completed."
         }
       ]
+    },
+    {
+      "id": "step-5-low",
+      "label": "Step 5 (low)",
+      "order": 1530,
+      "project_dir": "step-5-low",
+      "harness": "t3_opencode",
+      "harness_label": "T3 Code / OpenCode",
+      "provider": "opencode-go",
+      "provider_label": "opencode-go",
+      "model": "step-5",
+      "session_id": "ses_d3c677b13ffe98zj7RtXP3G98f",
+      "t3_thread_id": "thread:project:7051e9b8-b4fc-42cf-81a7-45a01a425a49:e8a4e176-53d0-4ffb-8940-3530ca218724",
+      "expected_cwd": "/Users/david/tetris-bench/runs/f30117e43dea/tetris",
+      "expected_cwd_basename": "tetris",
+      "reasoning_variant": "low",
+      "web": "open",
+      "cutoff": {
+        "through_user_message": 1,
+        "exclude_inter_message_wait": true
+      },
+      "overhead": {
+        "kind": "unknown"
+      },
+      "spec": {
+        "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "commit": "44c9fd8f62aea71d8d0f3a10a5dfc057bc526aa9",
+        "modified": false
+      },
+      "isolation": {
+        "outside_access": [
+          {
+            "time": "2026-12-29T21:00:49.210Z",
+            "tool": "read",
+            "kind": "path",
+            "reference": "/Users/david/.local/share/opencode/shell/519edf9bbbb6ae55e794b295b631815a1ed21d2e/sh_2c39b0af8001xssgQYygyC2oZD.out"
+          }
+        ],
+        "review": "Reviewed 2026-12-29 by the orchestrator (Claude Opus 5.6) from T3's session record: the only access outside the workspace was one read of OpenCode's own output file for a shell command this agent had started (`npm test && node server.mjs`). It held only that command's test and server output. No other run's files or results were read. Imported with --allow-outside."
+      }
     }
   ]
 }
