@@ -321,7 +321,7 @@
       "evidence": "third-party",
       "source": "https://models.dev/api.json",
       "checked": "2026-12-08",
-      "note": "Rates from the OpenCode model catalog (models.dev) for both opencode-go/step-5 and openrouter/stepfun/step-5, checked December 8, 2026; used as the API comparison estimate, not the OpenCode Go subscription charge. Runs select opencode-go/step-5, which exposes no reasoning variants, so it runs at its default."
+      "note": "Rates from the OpenCode model catalog (models.dev) for both opencode-go/step-5 and openrouter/stepfun/step-5, checked December 8, 2026; used as the API comparison estimate, not the OpenCode Go subscription charge. Runs select opencode-go/step-5. It exposed no reasoning variants on December 8, so that run used its default; low, medium, high, xhigh and max were selectable by December 28, 2026, at the same catalog rates."
     },
     "subq-savant-1.4-free": {
       "label": "SubQ Savant 1.4",
