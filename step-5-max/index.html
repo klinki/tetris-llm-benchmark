@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080c18" />
+    <meta
+      name="description"
+      content="A dependency-free, Guideline-compliant Tetris game built with TypeScript."
+    />
+    <title>TetrisJS — Find your flow</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <main class="app">
+      <header class="topbar">
+        <div class="brand" aria-label="TetrisJS">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div>
+            <div class="brand-name">TETRIS<span>JS</span></div>
+            <div class="brand-tagline">Find your flow</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="status-pill" id="status-pill" data-status="ready">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="status-text">Ready</span>
+          </div>
+          <button class="icon-button pause-button" id="pause-button" type="button" aria-label="Pause game" title="Pause (P)" disabled>
+            Ⅱ
+          </button>
+          <button class="sound-button" id="sound-toggle" type="button" aria-pressed="true" title="Toggle sound">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9v6h4l5 4V5L8 9H4Z"></path>
+              <path class="sound-waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"></path>
+              <path class="sound-slash" d="m17 9 5 6m0-6-5 6"></path>
+            </svg>
+            <span id="sound-label">Sound on</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="game-layout" aria-label="Tetris game">
+        <aside class="sidebar left-sidebar">
+          <section class="panel hold-panel" id="hold-panel" aria-labelledby="hold-heading">
+            <div class="panel-heading">
+              <h2 id="hold-heading">Hold</h2>
+              <kbd>C</kbd>
+            </div>
+            <canvas id="hold-canvas" class="hold-canvas" aria-label="Held piece"></canvas>
+            <p class="panel-hint">Save a piece for later</p>
+          </section>
+
+          <div class="stats">
+            <section class="panel score-panel">
+              <div class="stat-label">Score</div>
+              <div class="score-value" id="score-value">0</div>
+            </section>
+            <div class="stat-grid">
+              <section class="panel stat-panel">
+                <div class="stat-label">Level</div>
+                <div class="stat-value" id="level-value">1</div>
+              </section>
+              <section class="panel stat-panel">
+                <div class="stat-label">Lines</div>
+                <div class="stat-value" id="lines-value">0</div>
+              </section>
+            </div>
+            <section class="panel best-panel">
+              <span class="best-icon" aria-hidden="true">★</span>
+              <span class="stat-label">Personal best</span>
+              <strong id="best-value">0</strong>
+            </section>
+          </div>
+
+          <div class="tip-card">
+            <span class="tip-label">Quick tip</span>
+            <p>Keep your stack flat and leave a lane for the long piece.</p>
+          </div>
+        </aside>
+
+        <section class="board-column" aria-label="Play field">
+          <div class="board-frame" id="board-frame">
+            <canvas
+              id="board-canvas"
+              class="board-canvas"
+              width="300"
+              height="600"
+              aria-label="Tetris board, 10 columns by 20 rows"
+            >
+              Your browser needs canvas support to play TetrisJS.
+            </canvas>
+
+            <div class="game-overlay" id="game-overlay">
+              <div class="overlay-card">
+                <div class="overlay-kicker" id="overlay-kicker">Ready to play</div>
+                <h1 id="overlay-title">Find your flow.</h1>
+                <p id="overlay-copy">Stack the pieces, clear the lines, and chase your best score.</p>
+                <button class="primary-button" id="overlay-action" type="button">Start game</button>
+                <span class="overlay-shortcut">or press <kbd>Enter</kbd></span>
+              </div>
+            </div>
+          </div>
+          <div class="board-caption">
+            <span>10 × 20</span>
+            <span>Guideline rules</span>
+          </div>
+        </section>
+
+        <aside class="sidebar right-sidebar">
+          <section class="panel next-panel" aria-labelledby="next-heading">
+            <div class="panel-heading">
+              <h2 id="next-heading">Next</h2>
+              <span class="queue-count">5</span>
+            </div>
+            <div class="next-list">
+              <canvas data-next aria-label="Next piece"></canvas>
+              <canvas data-next aria-label="Second next piece"></canvas>
+              <canvas data-next aria-label="Third next piece"></canvas>
+              <canvas data-next aria-label="Fourth next piece"></canvas>
+              <canvas data-next aria-label="Fifth next piece"></canvas>
+            </div>
+          </section>
+
+          <section class="panel controls-panel" aria-labelledby="controls-heading">
+            <div class="panel-heading">
+              <h2 id="controls-heading">Controls</h2>
+            </div>
+            <dl class="control-list">
+              <div><dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Move</dd></div>
+              <div><dt><kbd>↑</kbd><kbd>X</kbd></dt><dd>Rotate right</dd></div>
+              <div><dt><kbd>Z</kbd><kbd>Ctrl</kbd></dt><dd>Rotate left</dd></div>
+              <div><dt><kbd>↓</kbd></dt><dd>Soft drop</dd></div>
+              <div><dt><kbd>Space</kbd></dt><dd>Hard drop</dd></div>
+              <div><dt><kbd>C</kbd></dt><dd>Hold</dd></div>
+              <div><dt><kbd>P</kbd></dt><dd>Pause</dd></div>
+            </dl>
+          </section>
+        </aside>
+
+        <section class="touch-controls" aria-label="Touch controls">
+          <button type="button" data-action="hold" aria-label="Hold piece">Hold</button>
+          <button type="button" data-action="rotate-ccw" aria-label="Rotate counterclockwise">↺</button>
+          <button type="button" data-action="left" aria-label="Move left">←</button>
+          <button type="button" data-action="soft-drop" aria-label="Soft drop">↓</button>
+          <button type="button" data-action="right" aria-label="Move right">→</button>
+          <button type="button" data-action="rotate-cw" aria-label="Rotate clockwise">↻</button>
+          <button type="button" class="touch-drop" data-action="hard-drop" aria-label="Hard drop">Drop</button>
+        </section>
+      </section>
+
+      <footer class="footer">
+        <span>Built with TypeScript. No runtime dependencies.</span>
+        <span>7-bag · SRS · Ghost · Hold · Lock delay</span>
+      </footer>
+    </main>
+
+    <div class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
