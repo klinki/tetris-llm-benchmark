@@ -6931,6 +6931,35 @@
         ],
         "review": "Reviewed 2026-12-29 by the orchestrator (Claude Opus 5.6) from T3's session record: the only access outside the workspace was one read of OpenCode's own output file for a shell command this agent had started (`npm test && node server.mjs`). It held only that command's test and server output. No other run's files or results were read. Imported with --allow-outside."
       }
+    },
+    {
+      "id": "step-5-high",
+      "label": "Step 5 (high)",
+      "order": 1540,
+      "project_dir": "step-5-high",
+      "harness": "t3_opencode",
+      "harness_label": "T3 Code / OpenCode",
+      "provider": "opencode-go",
+      "provider_label": "opencode-go",
+      "model": "step-5",
+      "session_id": "ses_d3c646eeaffefhl0GeNeP6UqI3",
+      "t3_thread_id": "thread:project:ed6cea46-76f6-4038-9b07-f3713044533f:a4ac9716-610f-4074-8d5d-7c91fa0c8c8a",
+      "expected_cwd": "/Users/david/tetris-bench/runs/57df740796d8/tetris",
+      "expected_cwd_basename": "tetris",
+      "reasoning_variant": "high",
+      "web": "open",
+      "cutoff": {
+        "through_user_message": 1,
+        "exclude_inter_message_wait": true
+      },
+      "overhead": {
+        "kind": "unknown"
+      },
+      "spec": {
+        "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "commit": "b1c8cec94bbf41a5f02f16b7c66dc5b552a1061b",
+        "modified": false
+      }
     }
   ]
 }

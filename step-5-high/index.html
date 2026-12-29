@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>TetrisJS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>TETRIS<span>JS</span></h1>
+      <p class="tagline">Stack. Clear. Repeat.</p>
+    </header>
+
+    <section class="game" aria-label="Tetris game">
+      <aside class="panel left-panel">
+        <div class="panel-block">
+          <h2>HOLD</h2>
+          <canvas id="hold" width="144" height="96" aria-label="Held piece"></canvas>
+          <span class="hint">Press C</span>
+        </div>
+        <div class="panel-block stats">
+          <div><span>SCORE</span><strong id="score">0</strong></div>
+          <div><span>LEVEL</span><strong id="level">1</strong></div>
+          <div><span>LINES</span><strong id="lines">0</strong></div>
+        </div>
+      </aside>
+
+      <div class="board-wrap">
+        <canvas id="board" width="300" height="600" aria-label="Tetris playfield, 10 columns by 20 rows" tabindex="0"></canvas>
+        <div id="overlay" class="overlay hidden">
+          <h2 id="overlay-title">Paused</h2>
+          <p id="overlay-text">Press P or Escape to resume</p>
+          <button id="overlay-button" type="button">Resume</button>
+        </div>
+      </div>
+
+      <aside class="panel right-panel">
+        <div class="panel-block next-block">
+          <h2>NEXT</h2>
+          <canvas id="next" width="144" height="384" aria-label="Next five pieces"></canvas>
+        </div>
+        <button id="pause" class="secondary" type="button">Pause <kbd>P</kbd></button>
+      </aside>
+    </section>
+
+    <section class="controls" aria-label="Controls">
+      <span><kbd>←</kbd><kbd>→</kbd> Move</span>
+      <span><kbd>↑</kbd><kbd>X</kbd> Rotate CW</span>
+      <span><kbd>Z</kbd><kbd>Ctrl</kbd> Rotate CCW</span>
+      <span><kbd>↓</kbd> Soft drop</span>
+      <span><kbd>Space</kbd> Hard drop</span>
+      <span><kbd>C</kbd> Hold</span>
+      <span><kbd>R</kbd> Restart</span>
+    </section>
+    <p class="announcement" id="announcement" aria-live="polite"></p>
+  </main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

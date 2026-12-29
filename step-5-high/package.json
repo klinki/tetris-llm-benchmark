@@ -1,0 +1,14 @@
+{
+  "name": "tetrisjs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dependency-free browser Tetris with Guideline rules",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-assets.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "npm run build && tsc -p tsconfig.tests.json && node build/test/tests/tetris.test.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}
