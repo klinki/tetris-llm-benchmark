@@ -6930,7 +6930,9 @@
           }
         ],
         "review": "Reviewed 2026-12-29 by the orchestrator (Claude Opus 5.6) from T3's session record: the only access outside the workspace was one read of OpenCode's own output file for a shell command this agent had started (`npm test && node server.mjs`). It held only that command's test and server output. No other run's files or results were read. Imported with --allow-outside."
-      }
+      },
+      "web_root": "dist",
+      "known_browser_failure": "The run's own server serves only dist/, but its build never copies index.html or style.css there, so opening the game returns 404 Not found."
     },
     {
       "id": "step-5-high",
@@ -6960,7 +6962,8 @@
         "commit": "b1c8cec94bbf41a5f02f16b7c66dc5b552a1061b",
         "modified": false
       },
-      "web_root": "dist"
+      "web_root": "dist",
+      "known_browser_failure": "The game's constructor fires a restart event before the page has assigned the game object, so the script stops with `Cannot read properties of undefined (reading 'gameOver')` and the game never starts."
     }
   ]
 }

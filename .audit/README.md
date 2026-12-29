@@ -2288,3 +2288,38 @@ hashes excluding STATISTICS.md stay unchanged. Only the copied server port
 changes and is restored; all owned copies/processes/logs/PNGs are removed,
 and the shared preview tab was closed. Registry, pricing and statistics
 are preserved. Quota recording and isolated project archival remain parent work.
+
+## Step 5 low and high — December 29, 2026
+
+The [independent review](step-5-low-high-review.md) scores low **4.45**
+(0.0/5.5/9.0/9.0/6.5) and high **4.55** (0.0/6.0/9.0/9.0/6.5).
+Both fail delivered startup despite passing npm workflows: low serves dist
+without copying its root HTML/CSS and returns 404; high's constructor callback
+reads game before assignment and throws before any rendering or controls.
+Actual reviewer **GPT-6.1 Sol xhigh**, native session
+`01a2c39e-9fb8-7541-8d8d-3fc2350e29a4`, was verified from its own turn_context.
+
+Low has one critical, two major and seven minor findings; high has one critical,
+two major and six minor. Diagnostic engines reveal low's inverted SRS kicks,
+broad scoring omissions in both, high's wrong gravity table and update phases,
+and lock/B2B/partial-hidden errors. Low also suppresses horizontal key repeats
+and skips the fourth phone preview. Repaired diagnostic pages are identified
+explicitly and earn no delivered startup pass. Registry browser-failure
+recommendations are in the review; registry/pricing/statistics stay unchanged.
+
+```sh
+python3 .audit/run-step-5-low-high-audit.py --offline
+```
+
+The [runner](run-step-5-low-high-audit.py),
+[engine probes](step-5-low-high-audit.mjs),
+[browser support](step-5-low-high-browser.cjs) and
+[evidence](step-5-low-high-evidence.json) record 511 Node records per run,
+matching shared desktop/390×844 Chromium digests, independent gravity at
+all levels 1–20, 28 SRS states, 48 kick lists, 672 sampled and 236 constructed
+rotations, 100 live bags and exact scoring/timing/hidden fixtures. Four T
+candidates remain unconstructed. Low's 12 own smoke blocks and high's 19 cases
+pass unchanged. Seven returned screenshots were inspected. All 27 delivered
+hashes excluding STATISTICS.md match, and all owned temporary copies, servers,
+logs and the shared browser tab were removed. Prior ranking entries remain
+unchanged. Audit quota recording and run-project archival belong to the parent.

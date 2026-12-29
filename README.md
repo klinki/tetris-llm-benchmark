@@ -171,14 +171,14 @@ remain recorded completion steps.
 | 144 | [Hy4 Flash (none)](hy4-flash-free-none/STATISTICS.md) | `hy4-flash-free` | `none` | T3 Code / OpenCode | **4.70** | 1,408,009 | — | 3m 46.644s | CommonJS browser startup failure; shifted L rotation, absent spin/PC scoring, gravity/reset/top-out/storage/input defects and phone overflow |
 | 145 | [GPT-5.6 Terra (medium)](gpt-5.6-terra-medium/STATISTICS.md) | `gpt-5.6-terra` | `medium` | T3 Code / Codex | **4.65** | 396,017 | $0.23 | 2m 12.950s | Text-only smoke test; generic kicks, basic scoring, gravity and lock timing fail; phone next clips |
 | 146 | [GPT-5.6 Terra (low)](gpt-5.6-terra-low/STATISTICS.md) | `gpt-5.6-terra` | `low` | T3 Code / Codex | **4.65** | 178,320 | $0.16 | 45.685s | Canonical shapes, but generic kicks, basic scoring, wrong clocks, hidden lock-out and presentation defects |
-| 147 | [GPT-5.6 Luna (low)](gpt-5.6-luna-low/STATISTICS.md) | `gpt-5.6-luna` | `low` | T3 Code / Codex | **4.25** | 195,984 | $0.02 | 41.388s | Non-SRS rotations, broken hold, basic scoring and wrong timing; phone state clips |
-| 148 | [GPT-5.6 Luna (medium)](gpt-5.6-luna-medium/STATISTICS.md) | `gpt-5.6-luna` | `medium` | T3 Code / Codex | **4.20** | 378,157 | $0.02 | 1m 5.368s | Build/tests pass, but a CSS module import prevents browser startup; source scoring and gravity fail |
-| 149 | [Nemotron](nemotron/STATISTICS.md) | `nvidia/nemotron-3.5-super-vl:free` | `thinking` | T3 Code / OpenCode | **4.00** | 1,851,716 | $0.20 | 9m 8.773s | Does not start in the browser: imports lack .js extensions |
-| 150 | [GPT-6 Luna (medium)](gpt-6-luna-medium/STATISTICS.md) | `gpt-6-luna` | `medium` | T3 Code / Codex | **3.80** | 160,641 | $0.01 | 1m 35.743s | Does not build or start; diagnostic source has wrong SRS, scoring and gravity |
-| 151 | [Beam (medium)](beam-free-medium/STATISTICS.md) | `beam-free` | `medium` | T3 Code / OpenCode | **3.80** | 419,090 | — | 38.039s | CommonJS prevents browser startup; diagnostic SRS, scoring, gravity, lock clocks and supporting UI fail |
-| 152 | [Beam (low)](beam-free-low/STATISTICS.md) | `beam-free` | `low` | T3 Code / OpenCode | **2.95** | 82,729 | — | 16.402s | Basic falling blocks; missing hold/ghost/next/SRS, incomplete scoring, wrong gravity and broken restart |
-| — | [Step 5 (low)](step-5-low/STATISTICS.md) | `step-5` | `low` | T3 Code / OpenCode | Pending | 2,318,888 | $0.43 | 2m 49.192s | Not ranked yet |
-| — | [Step 5 (high)](step-5-high/STATISTICS.md) | `step-5` | `high` | T3 Code / OpenCode | Pending | 2,071,985 | $0.39 | 2m 51.887s | Not ranked yet |
+| 147 | [Step 5 (high)](step-5-high/STATISTICS.md) | `step-5` | `high` | T3 Code / OpenCode | **4.55** | 2,071,985 | $0.39 | 2m 51.887s | Canonical SRS and readable modules with 19 passing tests; constructor callback crashes browser startup, with scoring, gravity, lock-state and hidden-cell errors. |
+| 148 | [Step 5 (low)](step-5-low/STATISTICS.md) | `step-5` | `low` | T3 Code / OpenCode | **4.45** | 2,318,888 | $0.43 | 2m 49.192s | Readable modular engine and touch UI; the delivered server returns 404, with inverted SRS kicks, incomplete scoring, lock-state errors and keyboard/phone preview defects. |
+| 149 | [GPT-5.6 Luna (low)](gpt-5.6-luna-low/STATISTICS.md) | `gpt-5.6-luna` | `low` | T3 Code / Codex | **4.25** | 195,984 | $0.02 | 41.388s | Non-SRS rotations, broken hold, basic scoring and wrong timing; phone state clips |
+| 150 | [GPT-5.6 Luna (medium)](gpt-5.6-luna-medium/STATISTICS.md) | `gpt-5.6-luna` | `medium` | T3 Code / Codex | **4.20** | 378,157 | $0.02 | 1m 5.368s | Build/tests pass, but a CSS module import prevents browser startup; source scoring and gravity fail |
+| 151 | [Nemotron](nemotron/STATISTICS.md) | `nvidia/nemotron-3.5-super-vl:free` | `thinking` | T3 Code / OpenCode | **4.00** | 1,851,716 | $0.20 | 9m 8.773s | Does not start in the browser: imports lack .js extensions |
+| 152 | [GPT-6 Luna (medium)](gpt-6-luna-medium/STATISTICS.md) | `gpt-6-luna` | `medium` | T3 Code / Codex | **3.80** | 160,641 | $0.01 | 1m 35.743s | Does not build or start; diagnostic source has wrong SRS, scoring and gravity |
+| 153 | [Beam (medium)](beam-free-medium/STATISTICS.md) | `beam-free` | `medium` | T3 Code / OpenCode | **3.80** | 419,090 | — | 38.039s | CommonJS prevents browser startup; diagnostic SRS, scoring, gravity, lock clocks and supporting UI fail |
+| 154 | [Beam (low)](beam-free-low/STATISTICS.md) | `beam-free` | `low` | T3 Code / OpenCode | **2.95** | 82,729 | — | 16.402s | Basic falling blocks; missing hold/ghost/next/SRS, incomplete scoring, wrong gravity and broken restart |
 
 **† Claude Opus 5.5 (medium, original):** Kept as a reference. This original medium run worked inside the benchmark repository and read its README, including the results table with other runs' scores and main defects, before implementing; it may have realized it was being rated, so it is not an independent comparison. The isolated re-run, Claude Opus 5.5 (medium), is the comparable medium result.
 
@@ -282,7 +282,8 @@ relative, because the site is served under a project path. A path the run's
 own server maps to another file is declared as `static_aliases` in
 [`benchmark-runs.json`](benchmark-runs.json) and copied into place. Each run
 page names any such change. Nemotron is published unfixed: it is declared as a
-`known_browser_failure`, and the browser check confirms it still fails. A run
+`known_browser_failure`, and the browser check confirms it still fails; that
+includes a run whose own server has no page to open (Step 5 low). A run
 delivered without `package-lock.json` is declared `missing_lockfile` and
 installed with `npm install` instead of `npm ci`. A run whose own build fails is
 declared `known_build_failure` (`import --build-failure "<why>"`): `npm test`

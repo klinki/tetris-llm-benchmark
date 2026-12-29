@@ -5548,6 +5548,129 @@
         }
       ],
       "summary": "Readable modular engine with canonical SRS and full/mini/B2B/combo scoring; missing perfect clears, timing/reset/restart edges and clipped phone panels"
+    },
+    {
+      "run_id": "step-5-low",
+      "audited": "2026-12-29",
+      "scores": {
+        "correctness": 0.0,
+        "tests": 5.5,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 6.5
+      },
+      "bugs": [
+        {
+          "severity": "critical",
+          "title": "The delivered server has no HTML or CSS to serve",
+          "detail": "Fresh npm install, npm run build, npm test and npm start succeed, but server.mjs serves dist while tsc leaves index.html and style.css at the project root. GET /, /index.html and /style.css each returns 404; /main.js returns 200. Chromium shows only the 404 message at desktop and phone sizes."
+        },
+        {
+          "severity": "major",
+          "title": "The SRS geometry, vertical kicks and O spawn are wrong",
+          "detail": "I rotation 3 occupies local x=2 instead of x=1. All 48 ordered non-O kick lists invert the vertical offsets when applied. A floor T at r0 (3,18) rotates to r1 (3,16), expected (2,17), and floor I refuses both rotations. O spawns in columns 3 and 4 rather than centered columns 4 and 5."
+        },
+        {
+          "severity": "major",
+          "title": "Advanced scoring is incomplete and retains travelling spin credit",
+          "detail": "Zero-line full/mini spins score 0 rather than 400/100; a mini single scores 800 rather than 200; perfect clears score ordinary 100/300/500/800 instead of 900/1500/2300/2800. Real CW followed by a fourteen-row hard drop clearing a single scores 828 rather than 128. The spin check never tests the piece type: a real J rotation and hard drop clearing a single scores 806 with the label T-Spin Single rather than 106, and L, S and Z do the same. These are one broad scoring group; no extra HD-SPIN-1 deduction."
+        },
+        {
+          "severity": "minor",
+          "title": "Non-clearing placements break back-to-back",
+          "detail": "A non-perfect Tetris, no-clear lock and second non-perfect Tetris total 1600 rather than 2000. No-clear locks unconditionally set backToBack=false; ordinary consecutive Tetrises and combo arithmetic work."
+        },
+        {
+          "severity": "minor",
+          "title": "Landing frames count airborne time toward lock delay",
+          "detail": "Level-one O one row above the floor contacts at 1000 ms in 100 ms updates but locks at 1400 rather than 1500 ms. The precise 990/16/483/1 ms fixture locks at 1490 ms. Already-grounded 499/500 ms and fifteen resets work."
+        },
+        {
+          "severity": "minor",
+          "title": "Airborne updates erase an exhausted retained lock clock",
+          "detail": "Canonical O (-1,12), supports (0,14),(1,14): fifteen alternating moves, 400 ms wait, Right off support, 50 ms airborne and Left back grant another 500 ms rather than retaining 100 ms. update zeroes lockClock whenever airborne."
+        },
+        {
+          "severity": "minor",
+          "title": "Lower descent never renews the reset allowance",
+          "detail": "Canonical O (-1,12), support (1,14): exhaust fifteen grounded moves, leave the ledge and fall to y=18. lockResets remains 15 rather than renewing to 0; a subsequent successful floor move cannot reset the delay."
+        },
+        {
+          "severity": "minor",
+          "title": "Partial hidden locks discard a cell and end play",
+          "detail": "T r1 (6,-1), supports (7,2),(8,2), independently open next I: zero-drop stores five rather than six total cells and ends the game, though three T cells are visible. Whole-hidden lock-out and blocked spawn work."
+        },
+        {
+          "severity": "minor",
+          "title": "Held horizontal keys do not repeat",
+          "detail": "The keyboard handler returns on event.repeat for every key except ArrowDown and supplies no DAS/ARR alternative. One initial Left plus two repeat Left events moves from x=3 to x=2 rather than x=0. Separate taps work."
+        },
+        {
+          "severity": "minor",
+          "title": "Phone previews skip the fourth upcoming piece",
+          "detail": "At 390\u00d7844, .next-preview:nth-child(5) hides #next-4 because the heading is child one. #next-5 remains visible directly after #next-3, so the displayed sequence skips a piece. The board and supporting panels otherwise fit."
+        }
+      ],
+      "summary": "Readable modular engine and touch UI; the delivered server returns 404, with inverted SRS kicks, incomplete scoring, lock-state errors and keyboard/phone preview defects."
+    },
+    {
+      "run_id": "step-5-high",
+      "audited": "2026-12-29",
+      "scores": {
+        "correctness": 0.0,
+        "tests": 6.0,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 6.5
+      },
+      "bugs": [
+        {
+          "severity": "critical",
+          "title": "The browser entry crashes before assigning the game",
+          "detail": "All delivered npm workflows pass and the server returns HTML, CSS and modules, but the constructor reset emits restart before game is assigned. onEvent calls updateOverlay, which reads game.gameOver and throws Cannot read properties of undefined. All canvases remain transparent; required keys and Pause are inert in desktop and phone Chromium."
+        },
+        {
+          "severity": "major",
+          "title": "Advanced scoring uses the wrong spin table and omits bonuses",
+          "detail": "Full spin single/double/triple scores 400/800/1200 rather than 800/1200/1600; zero-line spins score 0 and mini classification is absent. Perfect clears receive ordinary line points. A real CW and fourteen-row single-clearing hard drop score 428 rather than 128; fourteen manual soft rows then zero-drop score 414 rather than 114. These are one broad scoring group including stale spin history."
+        },
+        {
+          "severity": "major",
+          "title": "The gravity table diverges from the Guideline curve",
+          "detail": "Actual periods at levels 10\u201316 are 72/51/36/25/17/12/8 ms instead of 64.152/42.976/28.218/18.153/11.439/7.059/4.264 ms. Levels 17\u201320 stay at 8 ms. Independent formula boundaries and actual falls were measured at every level 1\u201320."
+        },
+        {
+          "severity": "minor",
+          "title": "A multi-row gravity update moves only one row",
+          "detail": "update retains the original piece reference throughout its while loop, repeatedly assigning the same y+1. At level 15 an update of 35.364 ms moves one row instead of five; at 60 Hz the first frame moves one instead of two. Even its own 12 ms interval permits two rows in 35.364 ms. This refresh-dependent timing defect is distinct from the gravity-table error."
+        },
+        {
+          "severity": "minor",
+          "title": "Successful horizontal moves and rotations postpone gravity",
+          "detail": "Fresh O at y=0 receives twenty 100 ms updates interleaved with legal alternating lateral moves. Actual y=0 rather than y=2 at level one because every successful move clears dropTimer. Rotations do the same, allowing repeated input to stall falling."
+        },
+        {
+          "severity": "minor",
+          "title": "Non-clearing placements break back-to-back",
+          "detail": "A non-perfect Tetris, no-clear ordinary lock and second non-perfect Tetris total 1600 rather than 2000. The no-row branch clears backToBack unless it calls the placement a T-spin."
+        },
+        {
+          "severity": "minor",
+          "title": "Airborne updates erase an exhausted retained lock clock",
+          "detail": "After fifteen moves and 400 ms grounded, a same-height ledge departure and return grants 500 ms rather than retaining 100 ms. An exhausted L upward kick also erases 490 ms and grants a fresh 500 ms after recontact above its previous low."
+        },
+        {
+          "severity": "minor",
+          "title": "Lower descent and downward kicks do not renew resets",
+          "detail": "An exhausted O drops from a ledge to the floor with lockResets still 15 rather than 0. T r0 (4,13), filled rows 15\u201317 except (4,15),(4,16),(5,16),(4,17), plus (4,13),(4,18): twelve alternating moves and real CW fifth kick reach new-lowest r1 (3,15) with 13 resets rather than 0."
+        },
+        {
+          "severity": "minor",
+          "title": "A partly hidden lock silently loses its hidden cell",
+          "detail": "T r1 (6,-1), supports (7,2),(8,2), open next I: zero-drop correctly continues but stores five rather than six total cells. The above-field T cell is discarded. Whole-hidden lock-out and blocked spawn work."
+        }
+      ],
+      "summary": "Canonical SRS and readable modules with 19 passing tests; constructor callback crashes browser startup, with scoring, gravity, lock-state and hidden-cell errors."
     }
   ]
 }

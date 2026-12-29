@@ -13,6 +13,7 @@
 - Model responses: Not verified
 - Tool calls/results: Not verified
 - Model/API and tool errors: Not verified
+- Known browser failure: The game's constructor fires a restart event before the page has assigned the game object, so the script stops with `Cannot read properties of undefined (reading 'gameOver')` and the game never starts.
 - Start: `2026-12-29T21:01:21.878Z`
 - Implementation end: `2026-12-29T21:04:13.765Z`
 - Elapsed: 2m 51.887s

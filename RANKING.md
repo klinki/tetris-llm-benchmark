@@ -1,6 +1,6 @@
 # Tetris Implementation Quality Ranking
 
-This ranking evaluates 152 implementations against [`TETRIS.md`](TETRIS.md). Quality is scored independently of generation time and token use; efficiency data appears only as non-scoring context.
+This ranking evaluates 154 implementations against [`TETRIS.md`](TETRIS.md). Quality is scored independently of generation time and token use; efficiency data appears only as non-scoring context.
 
 **November 4 scoring amendment:** [HD-SPIN-1](.audit/SPEC.md) adopts the earlier
 hard-drop interpretation. The [consistency review](.audit/hard-drop-rule-review.md)
@@ -351,12 +351,14 @@ Scores and confirmed bugs are recorded in [`ranking.json`](ranking.json); this t
 | 144 | Hy4 Flash (none) | 0.0 | 7.0 | 9.0 | 8.5 | 6.5 | **4.70** | 1 critical, 2 major, 6 minor |
 | 145 | GPT-5.6 Terra (medium) | 3.0 | 1.5 | 7.5 | 8.5 | 8.0 | **4.65** | 3 major, 5 minor |
 | 146 | GPT-5.6 Terra (low) | 2.0 | 4.0 | 7.0 | 8.5 | 8.0 | **4.65** | 3 major, 7 minor |
-| 147 | GPT-5.6 Luna (low) | 1.5 | 3.0 | 7.0 | 8.5 | 8.0 | **4.25** | 4 major, 5 minor |
-| 148 | GPT-5.6 Luna (medium) | 0.0 | 5.0 | 8.5 | 8.5 | 6.5 | **4.20** | 1 critical, 2 major, 2 minor |
-| 149 | Nemotron | 0.0 | 6.0 | 6.5 | 8.5 | 6.5 | **4.00** | 1 critical, 2 major, 2 minor |
-| 150 | GPT-6 Luna (medium) | 0.0 | 3.5 | 8.0 | 8.5 | 6.5 | **3.80** | 1 critical, 3 major, 1 minor |
-| 151 | Beam (medium) | 0.0 | 3.5 | 8.0 | 8.5 | 6.5 | **3.80** | 1 critical, 4 major, 3 minor |
-| 152 | Beam (low) | 0.0 | 0.0 | 7.0 | 9.0 | 6.5 | **2.95** | 7 major, 4 minor |
+| 147 | Step 5 (high) | 0.0 | 6.0 | 9.0 | 9.0 | 6.5 | **4.55** | 1 critical, 2 major, 6 minor |
+| 148 | Step 5 (low) | 0.0 | 5.5 | 9.0 | 9.0 | 6.5 | **4.45** | 1 critical, 2 major, 7 minor |
+| 149 | GPT-5.6 Luna (low) | 1.5 | 3.0 | 7.0 | 8.5 | 8.0 | **4.25** | 4 major, 5 minor |
+| 150 | GPT-5.6 Luna (medium) | 0.0 | 5.0 | 8.5 | 8.5 | 6.5 | **4.20** | 1 critical, 2 major, 2 minor |
+| 151 | Nemotron | 0.0 | 6.0 | 6.5 | 8.5 | 6.5 | **4.00** | 1 critical, 2 major, 2 minor |
+| 152 | GPT-6 Luna (medium) | 0.0 | 3.5 | 8.0 | 8.5 | 6.5 | **3.80** | 1 critical, 3 major, 1 minor |
+| 153 | Beam (medium) | 0.0 | 3.5 | 8.0 | 8.5 | 6.5 | **3.80** | 1 critical, 4 major, 3 minor |
+| 154 | Beam (low) | 0.0 | 0.0 | 7.0 | 9.0 | 6.5 | **2.95** | 7 major, 4 minor |
 <!-- ranking-table:end -->
 
 Muse Spark 1.3 has two medium runs: the reference-assisted
@@ -3757,7 +3759,7 @@ Confirmed findings:
 
 Full fixtures, scoring rationale, limitations and generation context: [gpt56 terra audit](.audit/gpt56-terra-review.md).
 
-### 147. GPT-5.6 Luna (low) — 4.25
+### 149. GPT-5.6 Luna (low) — 4.25
 
 Run ID: `gpt-5.6-luna-low`. Summary: **Non-SRS rotations, broken hold, basic scoring and wrong timing; phone state clips**.
 
@@ -3789,7 +3791,7 @@ Confirmed findings:
 
 Exact fixtures, browser evidence, limits and supplied generation/isolation context: [GPT-5.6 Luna audit](.audit/gpt56-luna-review.md).
 
-### 148. GPT-5.6 Luna (medium) — 4.20
+### 150. GPT-5.6 Luna (medium) — 4.20
 
 Run ID: `gpt-5.6-luna-medium`. Summary: **Build/tests pass, but a CSS module import prevents browser startup; source scoring and gravity fail**.
 
@@ -3813,7 +3815,7 @@ Confirmed findings:
 
 Exact fixtures, browser evidence, limits and supplied generation/isolation context: [GPT-5.6 Luna audit](.audit/gpt56-luna-review.md).
 
-### 149. Nemotron — 4.00
+### 151. Nemotron — 4.00
 
 Strengths:
 
@@ -3835,7 +3837,7 @@ Test gaps and rationale:
 
 Detailed reproductions for all five imports are in the [October audit record](.audit/october-review.md).
 
-### 150. GPT-6 Luna (medium) — 3.80
+### 152. GPT-6 Luna (medium) — 3.80
 
 Summary: **Does not build or start; diagnostic source has wrong SRS, scoring and gravity**.
 
@@ -3853,7 +3855,7 @@ Confirmed findings:
 
 Exact fixtures, coverage and scoring rationale are in the [GPT-6 Luna audit](.audit/gpt6-luna-review.md).
 
-### 151. Beam (medium) — 3.80
+### 153. Beam (medium) — 3.80
 
 Summary: **CommonJS prevents browser startup; diagnostic SRS, scoring, gravity, lock clocks and supporting UI fail**.
 
@@ -3901,7 +3903,7 @@ Confirmed findings:
 
 Exact fixtures, score arithmetic, browser evidence, context and limits: [audit record](.audit/beam-efforts-review.md).
 
-### 152. Beam (low) — 2.95
+### 154. Beam (low) — 2.95
 
 Summary: **Basic falling blocks; missing hold/ghost/next/SRS, incomplete scoring, wrong gravity and broken restart**.
 
@@ -6315,3 +6317,40 @@ STATISTICS.md stay unchanged; copied server ports are restored and all
 owned copies/processes/logs/PNGs and the shared preview tab are removed.
 Exact evidence, calibration and limits are in the linked review. No model
 generation, commit or project archive was performed by the reviewer.
+
+### 148. Step 5 (low) — 4.45
+
+[Independent audit](.audit/step-5-low-high-review.md), [evidence](.audit/step-5-low-high-evidence.json).
+
+Readable modular engine and touch UI; the delivered server returns 404, with inverted SRS kicks, incomplete scoring, lock-state errors and keyboard/phone preview defects.
+
+- **Critical: The delivered server has no HTML or CSS to serve.** Fresh npm install, npm run build, npm test and npm start succeed, but server.mjs serves dist while tsc leaves index.html and style.css at the project root. GET /, /index.html and /style.css each returns 404; /main.js returns 200. Chromium shows only the 404 message at desktop and phone sizes.
+- **Major: The SRS geometry, vertical kicks and O spawn are wrong.** I rotation 3 occupies local x=2 instead of x=1. All 48 ordered non-O kick lists invert the vertical offsets when applied. A floor T at r0 (3,18) rotates to r1 (3,16), expected (2,17), and floor I refuses both rotations. O spawns in columns 3 and 4 rather than centered columns 4 and 5.
+- **Major: Advanced scoring is incomplete and retains travelling spin credit.** Zero-line full/mini spins score 0 rather than 400/100; a mini single scores 800 rather than 200; perfect clears score ordinary 100/300/500/800 instead of 900/1500/2300/2800. Real CW followed by a fourteen-row hard drop clearing a single scores 828 rather than 128. The spin check never tests the piece type: a real J rotation and hard drop clearing a single scores 806 with the label T-Spin Single rather than 106, and L, S and Z do the same. These are one broad scoring group; no extra HD-SPIN-1 deduction.
+- **Minor: Non-clearing placements break back-to-back.** A non-perfect Tetris, no-clear lock and second non-perfect Tetris total 1600 rather than 2000. No-clear locks unconditionally set backToBack=false; ordinary consecutive Tetrises and combo arithmetic work.
+- **Minor: Landing frames count airborne time toward lock delay.** Level-one O one row above the floor contacts at 1000 ms in 100 ms updates but locks at 1400 rather than 1500 ms. The precise 990/16/483/1 ms fixture locks at 1490 ms. Already-grounded 499/500 ms and fifteen resets work.
+- **Minor: Airborne updates erase an exhausted retained lock clock.** Canonical O (-1,12), supports (0,14),(1,14): fifteen alternating moves, 400 ms wait, Right off support, 50 ms airborne and Left back grant another 500 ms rather than retaining 100 ms. update zeroes lockClock whenever airborne.
+- **Minor: Lower descent never renews the reset allowance.** Canonical O (-1,12), support (1,14): exhaust fifteen grounded moves, leave the ledge and fall to y=18. lockResets remains 15 rather than renewing to 0; a subsequent successful floor move cannot reset the delay.
+- **Minor: Partial hidden locks discard a cell and end play.** T r1 (6,-1), supports (7,2),(8,2), independently open next I: zero-drop stores five rather than six total cells and ends the game, though three T cells are visible. Whole-hidden lock-out and blocked spawn work.
+- **Minor: Held horizontal keys do not repeat.** The keyboard handler returns on event.repeat for every key except ArrowDown and supplies no DAS/ARR alternative. One initial Left plus two repeat Left events moves from x=3 to x=2 rather than x=0. Separate taps work.
+- **Minor: Phone previews skip the fourth upcoming piece.** At 390×844, .next-preview:nth-child(5) hides #next-4 because the heading is child one. #next-5 remains visible directly after #next-3, so the displayed sequence skips a piece. The board and supporting panels otherwise fit.
+
+Correctness 0.0, own tests 5.5, code 9.0, simplicity 9.0, browser UX 6.5; weighted **4.45**. Delivered npm workflows pass, but desktop and phone startup fail. Engine/browser diagnostic probes use explicit disposable repairs; they do not establish delivered play. Existing-ground timing, bags, hold, ghosts and restart are covered; low's SRS and both runs' scoring/lock boundaries fail as listed. All delivery hashes remain unchanged and audit resources were removed.
+
+### 147. Step 5 (high) — 4.55
+
+[Independent audit](.audit/step-5-low-high-review.md), [evidence](.audit/step-5-low-high-evidence.json).
+
+Canonical SRS and readable modules with 19 passing tests; constructor callback crashes browser startup, with scoring, gravity, lock-state and hidden-cell errors.
+
+- **Critical: The browser entry crashes before assigning the game.** All delivered npm workflows pass and the server returns HTML, CSS and modules, but the constructor reset emits restart before game is assigned. onEvent calls updateOverlay, which reads game.gameOver and throws Cannot read properties of undefined. All canvases remain transparent; required keys and Pause are inert in desktop and phone Chromium.
+- **Major: Advanced scoring uses the wrong spin table and omits bonuses.** Full spin single/double/triple scores 400/800/1200 rather than 800/1200/1600; zero-line spins score 0 and mini classification is absent. Perfect clears receive ordinary line points. A real CW and fourteen-row single-clearing hard drop score 428 rather than 128; fourteen manual soft rows then zero-drop score 414 rather than 114. These are one broad scoring group including stale spin history.
+- **Major: The gravity table diverges from the Guideline curve.** Actual periods at levels 10–16 are 72/51/36/25/17/12/8 ms instead of 64.152/42.976/28.218/18.153/11.439/7.059/4.264 ms. Levels 17–20 stay at 8 ms. Independent formula boundaries and actual falls were measured at every level 1–20.
+- **Minor: A multi-row gravity update moves only one row.** update retains the original piece reference throughout its while loop, repeatedly assigning the same y+1. At level 15 an update of 35.364 ms moves one row instead of five; at 60 Hz the first frame moves one instead of two. Even its own 12 ms interval permits two rows in 35.364 ms. This refresh-dependent timing defect is distinct from the gravity-table error.
+- **Minor: Successful horizontal moves and rotations postpone gravity.** Fresh O at y=0 receives twenty 100 ms updates interleaved with legal alternating lateral moves. Actual y=0 rather than y=2 at level one because every successful move clears dropTimer. Rotations do the same, allowing repeated input to stall falling.
+- **Minor: Non-clearing placements break back-to-back.** A non-perfect Tetris, no-clear ordinary lock and second non-perfect Tetris total 1600 rather than 2000. The no-row branch clears backToBack unless it calls the placement a T-spin.
+- **Minor: Airborne updates erase an exhausted retained lock clock.** After fifteen moves and 400 ms grounded, a same-height ledge departure and return grants 500 ms rather than retaining 100 ms. An exhausted L upward kick also erases 490 ms and grants a fresh 500 ms after recontact above its previous low.
+- **Minor: Lower descent and downward kicks do not renew resets.** An exhausted O drops from a ledge to the floor with lockResets still 15 rather than 0. T r0 (4,13), filled rows 15–17 except (4,15),(4,16),(5,16),(4,17), plus (4,13),(4,18): twelve alternating moves and real CW fifth kick reach new-lowest r1 (3,15) with 13 resets rather than 0.
+- **Minor: A partly hidden lock silently loses its hidden cell.** T r1 (6,-1), supports (7,2),(8,2), open next I: zero-drop correctly continues but stores five rather than six total cells. The above-field T cell is discarded. Whole-hidden lock-out and blocked spawn work.
+
+Correctness 0.0, own tests 6.0, code 9.0, simplicity 9.0, browser UX 6.5; weighted **4.55**. Delivered npm workflows pass, but desktop and phone startup fail. Engine/browser diagnostic probes use explicit disposable repairs; they do not establish delivered play. Existing-ground timing, bags, hold, ghosts and restart are covered; low's SRS and both runs' scoring/lock boundaries fail as listed. All delivery hashes remain unchanged and audit resources were removed.

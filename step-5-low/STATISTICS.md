@@ -13,6 +13,7 @@
 - Model responses: Not verified
 - Tool calls/results: Not verified
 - Model/API and tool errors: Not verified
+- Known browser failure: The run's own server serves only dist/, but its build never copies index.html or style.css there, so opening the game returns 404 Not found.
 - Start: `2026-12-29T20:58:01.775Z`
 - Implementation end: `2026-12-29T21:00:50.967Z`
 - Elapsed: 2m 49.192s
