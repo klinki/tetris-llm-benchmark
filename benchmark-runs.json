@@ -6959,7 +6959,8 @@
         "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
         "commit": "b1c8cec94bbf41a5f02f16b7c66dc5b552a1061b",
         "modified": false
-      }
+      },
+      "web_root": "dist"
     }
   ]
 }
