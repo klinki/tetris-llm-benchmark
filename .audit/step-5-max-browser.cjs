@@ -1,0 +1,60 @@
+// Installed Playwright only; unchanged game/input/RAF bodies, observation handles appended to copied dist.
+const {chromium}=require('../node_modules/playwright');
+const assert=require('node:assert/strict');
+const {resolve}=require('node:path');
+const {pathToFileURL}=require('node:url');
+async function main(base,dir){
+ const audit=await import(pathToFileURL(resolve(__dirname,'step-5-max-audit.mjs')));
+ const browser=await chromium.launch({headless:true}),out={browser:browser.version(),instrumentation:'Natural start/play then controlled performance/RAF with actual delivered callbacks and real key presses. Only copied dist receives observation handles.',views:{}};
+ const shutdown=async()=>{await browser.close();process.exit(130);};process.once('SIGTERM',shutdown);process.once('SIGINT',shutdown);
+ try{for(const[name,width,height,dpr]of[['desktop',1280,800,1],['mobile',390,844,2],['desktop-dpr2',1280,800,2]]){
+  const context=await browser.newContext({viewport:{width,height},hasTouch:name==='mobile',deviceScaleFactor:dpr});
+  try{
+   const page=await context.newPage(),errors=[],failedAssets=[];
+   page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))failedAssets.push({url:new URL(r.url()).pathname,status:r.status()});});
+   await page.addInitScript(()=>{localStorage.setItem('tetrisjs.sound','off');let seed=31415;Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32);});
+   await page.goto(base,{waitUntil:'networkidle'});await page.screenshot({path:resolve(dir,name+'-ready.png'),fullPage:true});
+   await page.locator('#overlay-action').click();const before=await page.evaluate(()=>({...__auditRaw.game.active}));await page.waitForTimeout(2100);const after=await page.evaluate(()=>({...__auditRaw.game.active}));
+   const natural={rows:after.y-before.y,status:await page.evaluate(()=>__auditRaw.game.status),score:await page.evaluate(()=>__auditRaw.game.score)};assert(natural.rows>=2);assert.equal(natural.status,'playing');
+   await page.screenshot({path:resolve(dir,name+'-natural-play.png'),fullPage:true});
+   await page.addInitScript(()=>{window.__now=0;Object.defineProperty(performance,'now',{value:()=>__now});window.requestAnimationFrame=cb=>{window.__frame=cb;return 1;};});
+   await page.reload({waitUntil:'networkidle'});
+   const engine=await page.evaluate(async({factory,probe,normalize,oracle})=>{
+    const m={};for(const f of ['game','pieces'])Object.assign(m,await import('/'+f+'.js'));
+    (0,eval)('('+normalize+')')(m);
+    const adapter=(0,eval)('('+factory+')'),a=adapter(m,'max',oracle.reference),result=new Function('adapter','m','oracle','return ('+probe+')(m,"max",oracle,adapter)')(adapter,m,oracle);
+    const g=a.wrap(__auditRaw.game),frame=dt=>{__now+=dt;__frame(__now);},advance=(ms,step=10)=>{while(ms>1e-8){const d=Math.min(step,ms);frame(d);ms-=d;}};
+    const fresh=(...args)=>{__auditRaw.resetInput();g.restart();a.clear(g);a.place(g,...args);frame(0);};
+    window.__v={a,m,g,frame,advance,fresh,state:()=>a.snap(g)};fresh();return result;
+   },{factory:audit.adapter.toString(),probe:audit.probes.toString(),normalize:audit.normalize.toString(),oracle:{reference:audit.reference,normalKicks:audit.normalKicks,iKicks:audit.iKicks}});
+   const state=()=>page.evaluate(()=>__v.state()),keys=[];
+   for(const key of ['ArrowLeft','ArrowRight','ArrowUp','x','z','ControlLeft']){await page.evaluate(()=>__v.fresh('T',0,3,4));const before=await state();await page.keyboard.press(key);keys.push({key,before,after:await state()});}
+   for(let i=0;i<keys.length;i++){const k=keys[i];if(i<2)assert.equal(k.after.pose.x,k.before.pose.x+(i?1:-1));else assert.equal(k.after.pose.rotation,i<4?1:3);}
+   const gravityRaf=await page.evaluate(()=>{const records=[];for(let level=1;level<=20;level++){__v.fresh('O',0,3,0);__v.g.lines=(level-1)*10;__v.g.level=level;const formula=1000*(.8-(level-1)*.007)**(level-1),trace=[];let firstFrame=null;for(let n=1;n<=66;n++){__v.frame(1000/60);const rows=__v.g.active.y,expected=Math.min(18,Math.floor((n*1000/60+1e-8)/formula));trace.push({frame:n,rows,expected});if(firstFrame===null&&rows>0)firstFrame=n;if(firstFrame!==null&&n>=6)break;}records.push({level,formula,firstFrame,trace,points:__v.g.score});}return records;});
+   const raf=[];for(const hz of [60,144])for(const[level,ms]of [[1,2100],[2,800],[5,704],[8,526],[10,600],[15,100]]){await page.evaluate(level=>{__v.fresh('O',0,3,0);__v.g.level=level;},level);await page.evaluate(({hz,ms})=>__v.advance(ms,1000/hz),{hz,ms});raf.push({hz,level,ms,after:await state(),formulaRows:Math.min(18,Math.floor(ms/(1000*(.8-(level-1)*.007)**(level-1))))});}
+   const softEntry=[];for(const prior of [0,800]){await page.evaluate(prior=>{__v.fresh('O',0,3,0);__v.advance(prior);},prior);const before=await state();await page.keyboard.down('ArrowDown');await page.evaluate(()=>__v.frame(1));await page.keyboard.up('ArrowDown');const after=await state();softEntry.push({prior,before,after});assert.equal(after.pose.y-before.pose.y,1);assert.equal(after.score,1);}
+   await page.evaluate(()=>__v.fresh('O',0,3,0));await page.keyboard.down('ArrowDown');await page.evaluate(()=>__v.advance(160));await page.keyboard.up('ArrowDown');const soft=await state();assert.equal(soft.score,5);await page.evaluate(()=>__v.advance(999));const released=await state();assert.equal(released.score,5);
+   await page.evaluate(()=>__v.fresh('T',0,3,4));await page.keyboard.press('c');const held=await state();await page.keyboard.press('c');assert.deepEqual(await state(),held);await page.keyboard.press('Space');const dropped=await state();assert(dropped.score>0);await page.keyboard.press('c');assert.equal((await state()).canHold,false);
+   const spins=[];for(const full of [false,true])for(const line of [false,true])for(const timed of [false,true]){
+    await page.evaluate(({full,line})=>{const{a,g,fresh}=__v;fresh('T',3,3,17);a.put(g,5,17);a.put(g,3,19);a.put(g,full?3:5,full?17:19);if(line)for(const x of [0,1,2,6,7,8,9])a.put(g,x,18);},{full,line});
+    await page.keyboard.press('ArrowUp');const rotated=await state();if(timed)await page.evaluate(()=>__v.advance(500,1));else await page.keyboard.press('Space');const after=await state();spins.push({full,line,timed,rotated,after,expected:full?(line?800:400):(line?200:100)});assert.equal(after.score,timed?(full?(line?800:400):100):(line?100:0));
+   }
+   await page.evaluate(()=>{__v.fresh('T',1,3,17);for(const[x,y]of [[4,15],[6,15],[6,17],[3,18],[6,18],[3,16]])__v.a.put(__v.g,x,y);});const fifth={before:await state()};await page.keyboard.press('ArrowUp');fifth.rotated=await state();await page.evaluate(()=>__v.advance(500,1));fifth.after=await state();assert.equal(fifth.after.score,100);
+   const floorKicks=[];for(const[type,key]of [['T','ArrowUp'],['I','ArrowUp'],['I','z']]){await page.evaluate(type=>__v.fresh(type,0,3,18),type);await page.keyboard.press(key);floorKicks.push({type,key,after:await state()});}
+   await page.evaluate(()=>{__v.fresh('O',0,-1,12);__v.a.put(__v.g,0,14);__v.a.put(__v.g,1,14);});for(let i=0;i<15;i++)await page.keyboard.press(i%2?'ArrowLeft':'ArrowRight');await page.evaluate(()=>__v.advance(400));const sameHeight={before:await state()};await page.keyboard.press('ArrowRight');await page.evaluate(()=>__v.advance(50));sameHeight.airborne=await state();await page.keyboard.press('ArrowLeft');sameHeight.returned=await state();assert.equal(sameHeight.before.lockTimer,400);assert.equal(sameHeight.returned.lockTimer,0);
+   await page.evaluate(()=>{__v.fresh('O',0,-1,12);__v.a.put(__v.g,1,14);});for(let i=0;i<15;i++)await page.keyboard.press(i%2?'ArrowLeft':'ArrowRight');await page.evaluate(()=>__v.advance(490));await page.keyboard.press('ArrowRight');await page.evaluate(()=>{let n=0;while(__v.g.active.y<18&&n++<7000)__v.frame(1);});const lower={landed:await state()};await page.evaluate(()=>__v.advance(400));await page.keyboard.press('ArrowLeft');await page.evaluate(()=>__v.advance(100));lower.after=await state();assert.equal(lower.landed.lockResets,15);assert.equal(lower.after.count,5);
+   await page.evaluate(()=>{__v.fresh('T',0,4,13);for(let y=15;y<18;y++)for(let x=0;x<10;x++)if(![[4,15],[4,16],[5,16],[4,17]].some(p=>p[0]===x&&p[1]===y))__v.a.put(__v.g,x,y);__v.a.put(__v.g,4,13);__v.a.put(__v.g,4,18);});for(let i=0;i<12;i++){await page.evaluate(()=>__v.frame(10));await page.keyboard.press(i%2?'ArrowLeft':'ArrowRight');}const lowerKick={before:await state()};await page.keyboard.press('ArrowUp');lowerKick.after=await state();assert.equal(lowerKick.after.lockResets,13);
+   await page.evaluate(()=>{__v.g.restart();__v.g.queue[0]='T';__v.g.holdPiece();__v.a.clear(__v.g);__v.a.put(__v.g,7,2);__v.a.put(__v.g,8,2);});await page.keyboard.press('ArrowUp');for(let i=0;i<3;i++)await page.keyboard.press('ArrowRight');await page.evaluate(()=>__v.g.queue[0]='I');const partial={before:await state()};await page.keyboard.press('Space');partial.after=await state();assert.equal(partial.after.over,true);assert.equal(partial.after.count,5);
+   await page.evaluate(()=>__v.frame(0));await page.waitForTimeout(300);await page.screenshot({path:resolve(dir,name+'-gameover.png'),fullPage:true});const over=await state();for(const key of ['ArrowLeft','ArrowUp','c','Space'])await page.keyboard.press(key);assert.deepEqual(await state(),over);await page.keyboard.press('r');const restart=await state();assert(!restart.over);assert.equal(restart.score,0);assert.equal(restart.count,0);
+   await page.evaluate(()=>__v.fresh('T',0,3,4));await page.keyboard.down('ArrowLeft');await page.evaluate(()=>{dispatchEvent(new KeyboardEvent('keydown',{code:'ArrowLeft',repeat:true,bubbles:true}));__v.advance(100);});await page.keyboard.up('ArrowLeft');const repeated=await state();assert.equal(repeated.pose.x,1);
+   await page.keyboard.press('p');const paused=await state();await page.evaluate(()=>__v.advance(2000));assert.deepEqual(await state(),paused);await page.keyboard.press('p');await page.keyboard.down('ArrowDown');await page.evaluate(()=>dispatchEvent(new Event('blur')));await page.keyboard.up('ArrowDown');const blur=await state();assert.equal(await page.evaluate(()=>__auditRaw.game.status),'paused');
+   await page.evaluate(()=>__v.fresh('T',0,3,4));await page.keyboard.press('c');await page.keyboard.press('Space');await page.evaluate(()=>{__v.g.score=12345;__v.g.lines=12;__v.g.level=2;__v.frame(0);__auditRaw.syncOverlay();});
+   const layout=await page.evaluate(()=>{const rect=e=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height,backing:e instanceof HTMLCanvasElement?[e.width,e.height]:undefined};};return{viewport:[innerWidth,innerHeight],document:[document.documentElement.scrollWidth,document.documentElement.scrollHeight],board:rect(document.getElementById('board-canvas')),hold:rect(document.getElementById('hold-canvas')),next:[...document.querySelectorAll('[data-next]')].map(rect),touch:rect(document.querySelector('.touch-controls')),stats:rect(document.querySelector('.stats')),labels:[...document.querySelectorAll('canvas')].map(e=>e.getAttribute('aria-label'))};});
+   await page.waitForTimeout(300);await page.screenshot({path:resolve(dir,name+'-play.png'),fullPage:true});
+   let touch=null;if(name==='mobile'){await page.locator('[data-action="left"]').scrollIntoViewIfNeeded();const before=await state();await page.locator('[data-action="left"]').click();touch={before,after:await state()};assert.equal(touch.after.pose.x,before.pose.x-1);await page.locator('.next-panel').scrollIntoViewIfNeeded();await page.screenshot({path:resolve(dir,name+'-scrolled.png')});}
+   assert.deepEqual(errors,[]);assert.deepEqual(failedAssets,[]);
+   out.views[name]={engine,natural,keys,gravityRaf,raf,softEntry,soft,released,held,dropped,spins,fifth,floorKicks,sameHeight,lower,lowerKick,partial,over,restart,repeated,paused,blur,layout,touch,errors,failedAssets};
+  }finally{await context.close();}
+ }}finally{await browser.close();}return out;
+}
+main(process.argv[2],process.argv[3]).then(r=>console.log(JSON.stringify(r))).catch(e=>{console.error(e);process.exit(1);});

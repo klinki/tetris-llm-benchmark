@@ -5671,6 +5671,60 @@
         }
       ],
       "summary": "Canonical SRS and readable modules with 19 passing tests; constructor callback crashes browser startup, with scoring, gravity, lock-state and hidden-cell errors."
+    },
+    {
+      "run_id": "step-5-max",
+      "audited": "2026-12-30",
+      "scores": {
+        "correctness": 5.0,
+        "tests": 6.5,
+        "code": 9.0,
+        "simplicity": 8.5,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "major",
+          "title": "Z counterclockwise state contains a disconnected mino",
+          "detail": "Z3 occupies local (1,0),(0,1),(1,1),(2,2), expected (1,0),(0,1),(1,1),(0,2). All 48 kick lists pass, but malformed geometry changes 7 of 672 sampled canonical rotation outcomes and two forced Z kick witnesses."
+        },
+        {
+          "severity": "minor",
+          "title": "Zero-distance hard drop loses T-spin credit and fifth-test promotion is absent",
+          "detail": "A legal final-rotation full zero/single gives 0/100 via Space rather than 400/800; timed/direct locking gives 400/800. Timed fifth-test r1\u2192r2 at (4,15) gives mini 100 rather than promoted full 400. Ordinary timed full/mini and four-facing checks pass; these spin-history edges are grouped."
+        },
+        {
+          "severity": "minor",
+          "title": "Mini line clears use an undersized score table",
+          "detail": "A genuine rotated mini single scores 100 rather than 200 through direct or 500 ms timed locking, isolating the wrong mini base from hard-drop history. Zero-line mini 100 works; mini single/double table entries are 100/200 rather than 200/400."
+        },
+        {
+          "severity": "minor",
+          "title": "Back-to-back four-line perfect clears miss 1200 bonus points",
+          "detail": "A non-PC Tetris followed by a four-line PC awards 3250 rather than 4450 for the second clear (total 4050 rather than 5250). It adds 2000 rather than 3200 PC bonus. Fresh PC tiers, ordinary B2B/combo and old-level crossing work."
+        },
+        {
+          "severity": "minor",
+          "title": "Airborne movement erases the retained exhausted lock clock",
+          "detail": "After 15 grounded moves and 400 ms on a ledge, step off, wait 50 ms and return at the same height: 500 ms remains rather than 100 ms. An exhausted upward L kick likewise loses 490 ms and grants 500 rather than 10 ms after recontact. Grounded timing and ordinary capped resets pass."
+        },
+        {
+          "severity": "minor",
+          "title": "New lower rows do not renew the lock reset allowance",
+          "detail": "After exhausting 15 resets, native gravity from an O ledge to the lower floor retains 15 rather than renewing to 0; a later move fails to reset delay. A real downward fifth-test T kick after 12 resets leaves 13 rather than 0. Gravity and kick manifestations are one renewal finding."
+        },
+        {
+          "severity": "minor",
+          "title": "Partial hidden locking loses a mino and ends the game prematurely",
+          "detail": "Spawn T at (3,-1), CW then Right three times over supports (7,2),(8,2), queue an independently open I, and Space. Grounded T r1 (6,-1) ends the game with 5 stored cells instead of continuing with all 6. Wholly hidden lock-out and blocked spawns pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Mid-level gravity periods diverge beyond integer rounding",
+          "detail": "Levels 5/6/7/8 use 351/255/183/130 ms rather than formula 355.197/262.004/189.677/134.735 ms. Actual 60/144 Hz RAF moves 2 rather than 1 row in 704 ms at level 5 and 4 rather than 3 in 526 ms at level 8. This modest mid-curve error is separate from the recorded, unscored terminal 7 ms floor."
+        }
+      ],
+      "summary": "Readable, polished Tetris with a malformed Z state, spin/mini/PC scoring errors, retained-clock and reset-renewal faults, premature partial lock-out and modest gravity-table errors"
     }
   ]
 }

@@ -2323,3 +2323,34 @@ pass unchanged. Seven returned screenshots were inspected. All 27 delivered
 hashes excluding STATISTICS.md match, and all owned temporary copies, servers,
 logs and the shared browser tab were removed. Prior ranking entries remain
 unchanged. Audit quota recording and run-project archival belong to the parent.
+
+## Step 5 max — December 30, 2026
+
+The [independent review](step-5-max-review.md) scores max **6.80**
+(5.0/6.5/9.0/8.5/8.5; one major and seven minor findings). Actual reviewer
+**GPT-6.1 Sol xhigh**, native session `01a2c409-8191-7420-b161-f458b7fd1a5d`,
+was verified from its own Codex `turn_context`. Delivered startup and all
+18 own smoke tests pass. Z3 has a disconnected mino; zero-drop spin history,
+fifth-test promotion, mini and chained-PC arithmetic, retained lock time,
+lower-row reset renewal, partial lock-out and modest mid-level gravity errors
+remain. Real Down entry clears its phase, and all phone previews remain
+accessible by scrolling; raw-API soft bursts and the terminal floor are unscored.
+
+```sh
+python3 .audit/run-step-5-max-audit.py --offline
+```
+
+The [runner](run-step-5-max-audit.py), [engine probes](step-5-max-audit.mjs),
+[browser probes](step-5-max-browser.cjs) and [evidence](step-5-max-evidence.json)
+record 532 Node outcomes matching served Chromium at 1280×800 DPR 1/2 and
+390×844 DPR 2, all 28 states and 48 ordered kick lists, 672 sampled rotations,
+236 constructed kick fixtures (four T candidates unconstructed), 100 live bags,
+independent scoring/clocks/hidden fixtures and actual falling at every level
+1–20. Natural play precedes synthetic-clock real-key/RAF checks; scrolled
+phone pointer controls and all five previews work. Natural/shared preview and
+13 saved screenshots were inspected, hashed and deleted. All 18 delivered
+hashes excluding STATISTICS.md remain unchanged; all owned copies, servers,
+browsers, logs and images were removed, and the shared preview tab was closed.
+All 154 prior ranking entries retain identical data. Registry, pricing and
+statistics remain unchanged. Reviewer quota recording and isolated project
+archival belong to the orchestrator.
