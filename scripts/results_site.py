@@ -298,8 +298,8 @@ def run_page(run: dict[str, Any], results: dict[str, Any], repo: str | None, gam
     if run.get("known_browser_failure"):
         notes.append(
             '<div class="callout callout-critical"><strong>This build does not start in a browser.</strong> '
-            f"{esc(run['known_browser_failure'])} It is shown exactly as delivered, so the game area stays empty. "
-            "That failure is why it ranks last.</div>"
+            f"{esc(run['known_browser_failure'])} It is published exactly as delivered, so there is nothing to play. "
+            "That failure is why it scores 0 for correctness.</div>"
         )
     if run.get("known_build_failure"):
         notes.append(
@@ -344,6 +344,8 @@ def run_page(run: dict[str, Any], results: dict[str, Any], repo: str | None, gam
 
     if run.get("known_build_failure"):
         play = '<p class="muted">The delivered code does not build, so there is no playable game.</p>'
+    elif game and game.get("missing_page"):
+        play = '<p class="muted">The run\'s own server has no page to open, so there is no playable game.</p>'
     elif game is None:
         play = '<p class="muted">The playable build was not generated for this preview.</p>'
     else:
@@ -565,6 +567,9 @@ def build_game(root: Path, run: dict[str, Any], destination: Path) -> dict[str, 
             raise SiteError(f"{run['id']} static alias {alias} -> {source} is invalid")
         shutil.copyfile(destination / source, target)
     index = destination / "index.html"
+    if not index.is_file() and run.get("known_browser_failure"):
+        # The run's own server has no page to open either; publish its files without adding one.
+        return {"rewritten": [], "asset_rewrites": [], "aliases": {}, "web_root": web_root, "generated": [], "missing_page": True}
     if not index.is_file():
         raise SiteError(f"{run['id']} has no index.html to play")
     text, rewritten = relativize_urls(index.read_text())
