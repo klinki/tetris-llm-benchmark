@@ -181,6 +181,7 @@ remain recorded completion steps.
 | 154 | [Beam (medium)](beam-free-medium/STATISTICS.md) | `beam-free` | `medium` | T3 Code / OpenCode | **3.80** | 419,090 | — | 38.039s | CommonJS prevents browser startup; diagnostic SRS, scoring, gravity, lock clocks and supporting UI fail |
 | 155 | [Beam (low)](beam-free-low/STATISTICS.md) | `beam-free` | `low` | T3 Code / OpenCode | **2.95** | 82,729 | — | 16.402s | Basic falling blocks; missing hold/ghost/next/SRS, incomplete scoring, wrong gravity and broken restart |
 | — | [Step 5 (medium)](step-5-medium/STATISTICS.md) | `step-5` | `medium` | T3 Code / OpenCode | Pending | 1,426,784 | $0.30 | 5m 20.218s | Not ranked yet |
+| — | [Step 5 (xhigh)](step-5-xhigh/STATISTICS.md) | `step-5` | `xhigh` | T3 Code / OpenCode | Pending | 3,298,117 | $0.60 | 5m 29.630s | Not ranked yet |
 
 **† Claude Opus 5.5 (medium, original):** Kept as a reference. This original medium run worked inside the benchmark repository and read its README, including the results table with other runs' scores and main defects, before implementing; it may have realized it was being rated, so it is not an independent comparison. The isolated re-run, Claude Opus 5.5 (medium), is the comparable medium result.
 

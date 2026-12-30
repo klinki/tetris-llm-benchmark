@@ -7039,6 +7039,47 @@
         "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
         "commit": "69dc40479cd1f59c1b8dc8da5fe3139c531ee0cb",
         "modified": false
+      },
+      "web_root": "dist"
+    },
+    {
+      "id": "step-5-xhigh",
+      "label": "Step 5 (xhigh)",
+      "order": 1570,
+      "project_dir": "step-5-xhigh",
+      "harness": "t3_opencode",
+      "harness_label": "T3 Code / OpenCode",
+      "provider": "opencode-go",
+      "provider_label": "opencode-go",
+      "model": "step-5",
+      "session_id": "ses_d372fa4beffe6H3o6GVk6dCi9h",
+      "t3_thread_id": "thread:project:ca489066-ee8e-447e-8c93-face700d1d18:3b48af10-7d7b-4939-be41-fdd55fcbd24e",
+      "expected_cwd": "/Users/david/tetris-bench/runs/ab8a7cffe7af/tetris",
+      "expected_cwd_basename": "tetris",
+      "reasoning_variant": "xhigh",
+      "web": "open",
+      "cutoff": {
+        "through_user_message": 1,
+        "exclude_inter_message_wait": true
+      },
+      "overhead": {
+        "kind": "unknown"
+      },
+      "spec": {
+        "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "commit": "a730a831919db3f6a74cbe234156cf8eb021ea7c",
+        "modified": false
+      },
+      "isolation": {
+        "outside_access": [
+          {
+            "time": "2026-12-30T21:17:11.977Z",
+            "tool": "read",
+            "kind": "path",
+            "reference": "/Users/david/.codex/AGENTS.md"
+          }
+        ],
+        "review": "Reviewed 2026-12-30 by the orchestrator (Claude Opus 5.6) from the native OpenCode session's tool calls: the only access outside the workspace was one read of ~/.codex/AGENTS.md. OpenCode passes the user's global ~/.claude/CLAUDE.md, whose only content is the reference `@~/.codex/AGENTS.md`, and the model opened it to follow that reference. The file holds only generic upstream pull-request git rules; it names no benchmark, run or result. No other run's files or results were read. Imported with --allow-outside."
       }
     }
   ]

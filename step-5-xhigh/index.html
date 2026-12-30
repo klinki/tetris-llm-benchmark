@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="description" content="A modern, dependency-free browser Tetris game." />
+    <title>TetrisJS</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="TetrisJS home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>TETRIS<span class="brand-accent">JS</span></span>
+        </a>
+        <span class="header-note">STACK. CLEAR. REPEAT.</span>
+      </header>
+
+      <main class="game-layout">
+        <aside class="panel stats-panel" aria-label="Game statistics">
+          <div class="stat">
+            <span class="stat-label">Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="stat-row">
+            <div class="stat">
+              <span class="stat-label">Level</span>
+              <strong id="level">01</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Lines</span>
+              <strong id="lines">0</strong>
+            </div>
+          </div>
+          <div class="status-box">
+            <span class="status-dot" id="status-dot"></span>
+            <span id="status" role="status" aria-live="polite">Ready to play</span>
+          </div>
+          <div class="goal">
+            <div><span>Next level</span><span id="level-progress">0 / 10</span></div>
+            <div class="progress-track"><i id="progress"></i></div>
+          </div>
+        </aside>
+
+        <section class="board-section" aria-label="Tetris game">
+          <div class="board-frame">
+            <canvas id="board" width="300" height="600" aria-label="Tetris playfield, 10 columns by 20 rows"></canvas>
+            <div class="overlay" id="overlay">
+              <div class="overlay-content">
+                <span class="eyebrow" id="overlay-eyebrow">THE CLASSIC, REIMAGINED</span>
+                <h1 id="overlay-title">Find your flow.</h1>
+                <p id="overlay-message">Clear lines. Chase combos.<br />Don't let the stack win.</p>
+                <button id="action-button" type="button">Start game <span aria-hidden="true">→</span></button>
+                <small id="overlay-hint">or press Enter</small>
+              </div>
+            </div>
+          </div>
+          <p class="board-caption"><span class="caption-dot"></span> GUIDELINE MODE <span>10 × 20</span></p>
+        </section>
+
+        <aside class="side-stack" aria-label="Pieces and controls">
+          <section class="panel piece-panel">
+            <div class="panel-heading"><h2>Hold</h2><kbd>C</kbd></div>
+            <canvas id="hold" width="144" height="92" aria-label="Held piece"></canvas>
+          </section>
+          <section class="panel piece-panel next-panel">
+            <div class="panel-heading"><h2>Up next</h2><span>5</span></div>
+            <canvas id="next" width="144" height="340" aria-label="Next five pieces"></canvas>
+          </section>
+          <section class="panel controls-panel">
+            <div class="panel-heading"><h2>Controls</h2></div>
+            <dl>
+              <div><dt>Move</dt><dd><kbd>←</kbd><kbd>→</kbd></dd></div>
+              <div><dt>Rotate</dt><dd><kbd>↑</kbd><span>/</span><kbd>X</kbd></dd></div>
+              <div><dt>Rotate back</dt><dd><kbd>Z</kbd><span>/</span><kbd>Ctrl</kbd></dd></div>
+              <div><dt>Soft drop</dt><dd><kbd>↓</kbd></dd></div>
+              <div><dt>Hard drop</dt><dd><kbd>Space</kbd></dd></div>
+              <div><dt>Hold</dt><dd><kbd>C</kbd></dd></div>
+              <div><dt>Pause</dt><dd><kbd>Esc</kbd></dd></div>
+            </dl>
+          </section>
+        </aside>
+      </main>
+
+      <section class="touch-controls" aria-label="Touch controls">
+        <button type="button" data-action="left" aria-label="Move left">←</button>
+        <button type="button" data-action="rotate" aria-label="Rotate clockwise">↻</button>
+        <button type="button" data-action="right" aria-label="Move right">→</button>
+        <button type="button" data-action="down" aria-label="Soft drop">↓</button>
+        <button type="button" data-action="drop" aria-label="Hard drop">DROP</button>
+        <button type="button" data-action="hold" aria-label="Hold piece">HOLD</button>
+      </section>
+
+      <footer class="site-footer">
+        <span>Built with TypeScript. Powered by your reflexes.</span>
+        <span>NO DOWNLOADS · JUST BLOCKS</span>
+      </footer>
+    </div>
+    <script type="module" src="./dist/main.js"></script>
+  </body>
+</html>
