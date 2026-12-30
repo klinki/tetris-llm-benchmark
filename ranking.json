@@ -5725,6 +5725,109 @@
         }
       ],
       "summary": "Readable, polished Tetris with a malformed Z state, spin/mini/PC scoring errors, retained-clock and reset-renewal faults, premature partial lock-out and modest gravity-table errors"
+    },
+    {
+      "run_id": "step-5-medium",
+      "audited": "2026-12-30",
+      "scores": {
+        "correctness": 5.0,
+        "tests": 5.5,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "major",
+          "title": "Advanced scoring omits perfect clears and uses the wrong spin awards",
+          "detail": "At level 1, perfect clears of 1\u20134 rows score 100/300/500/800 instead of 900/1500/2300/2800. Real rotated full spins score 0/400/800/1200 for 0\u20133 rows instead of 400/800/1200/1600; minis are not distinguished. Hard, timed, direct and blocked-soft-then-timed lock routes agree. These form one broad scoring finding."
+        },
+        {
+          "severity": "minor",
+          "title": "New games start at level 0 and award no first-clear points",
+          "detail": "The natural constructor and R restart set level to 0. The first automatic row takes 1240 ms rather than 1000 ms, and a zero-drop non-perfect single scores 0 rather than 100 before raising the level to 1. Normal level-1 scoring and later level crossings pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Hold can be used repeatedly before locking",
+          "detail": "Seed 42 starts with J and S next. C stores J and activates S; another C immediately returns J and holds S without any lock. The expected second hold is inert. Every swap also resets the incoming pose and clocks; there is no once-per-piece gate."
+        },
+        {
+          "severity": "minor",
+          "title": "Landing frames charge airborne time to the lock delay",
+          "detail": "At level 1, O one row above the floor contacts at 1000 ms in 100 ms updates but welds at 1400 rather than 1500 ms. The precise 990/16/483/1 ms fixture welds at 1490 ms. Already-grounded 499/500 ms and all 15 ordinary resets pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Airborne updates erase an exhausted retained lock clock",
+          "detail": "After 15 grounded moves and 400 ms on a ledge, leaving support for 50 ms and returning at the same height grants 500 ms rather than retaining 100 ms. A genuine upward L kick also loses its retained 490 ms before recontact above the old low."
+        },
+        {
+          "severity": "minor",
+          "title": "Reset allowance is spent in the air and never renews at a new low",
+          "detail": "Fifteen legal airborne moves exhaust the allowance before contact: after descent, 490 ms grounded and a successful move, locking follows in 10 rather than 500 ms. A ledge descent to a new lower row leaves resets at 15; a real downward T kick leaves 13 rather than renewing the budget to 0."
+        },
+        {
+          "severity": "minor",
+          "title": "Reachable partly hidden locks lose cells and end play early",
+          "detail": "From the native I spawn, supports at (2,1),(0,1),(3,1), three Left taps and CW reach grounded I r1 (1,-3). With the next O independently open, Space ends the game and stores four cells rather than continuing with seven: three hidden I minos are discarded. Whole-hidden lock-out and blocked spawns pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Next-piece previews stretch square minos into rectangles",
+          "detail": "At 1280\u00d7800, the later 180\u00d7110 preview backings display at 168\u00d762 CSS pixels: their minos are about 1.66 times as wide as tall. The first slot and phone slots use other nonuniform scales. Board and hold scale uniformly, and phone previews show a valid prefix of three pieces."
+        }
+      ],
+      "summary": "Playable responsive game with canonical SRS; incomplete scoring, unrestricted hold, level-zero start, lock-clock and hidden-boundary errors, and stretched previews"
+    },
+    {
+      "run_id": "step-5-xhigh",
+      "audited": "2026-12-30",
+      "scores": {
+        "correctness": 4.5,
+        "tests": 6.0,
+        "code": 9.0,
+        "simplicity": 9.0,
+        "browser_ux": 8.5
+      },
+      "bugs": [
+        {
+          "severity": "major",
+          "title": "Twenty ordered SRS kick lists have wrong vertical offsets",
+          "detail": "All 28 geometry states pass, but JLSTZ transitions 0\u21923, 2\u21923, 3\u21922 and 3\u21920 invert nonzero vertical offsets. This affects 20 of 48 non-O kick lists, 66 of 672 sampled rotations and 58 of 236 constructed kick fixtures. J r0 (0,5), blockers (1,5),(1,7), CCW reaches (1,6) rather than canonical r3 (1,4)."
+        },
+        {
+          "severity": "major",
+          "title": "Spin classification, line-clear awards and travelling history are wrong",
+          "detail": "Full T-spin single/double/triple kinds fall through to ordinary scores 100/300/500 instead of 800/1200/1600. Ordinary zero-line minis score 400 instead of 100; fifth-test full promotion produces mini 100 instead of 400. A genuine rotation followed by a fourteen-row hard drop awards 428 instead of 28. Hard, timed, direct and blocked-soft-then-timed locks establish these as one broad spin-scoring group."
+        },
+        {
+          "severity": "minor",
+          "title": "Level-crossing clears use the new multiplier",
+          "detail": "With nine lines and level 1, an integrated non-perfect single scores 200 instead of 100 before entering level 2. At 19 lines it gives 300 rather than 200. The engine raises level before multiplying the clear, combo and perfect-clear awards."
+        },
+        {
+          "severity": "minor",
+          "title": "Back-to-back four-line perfect clears miss 1200 bonus points",
+          "detail": "A non-perfect Tetris followed by a four-line perfect clear in the same game totals 4050 instead of 5250: the second award adds a 2000 rather than 3200 B2B perfect-clear bonus. Fresh perfect-clear tiers, ordinary B2B continuity/break and combo arithmetic pass."
+        },
+        {
+          "severity": "minor",
+          "title": "Airborne updates erase an exhausted retained lock clock",
+          "detail": "After 15 grounded moves and 400 ms, leaving a ledge for 50 ms and returning grants 500 ms rather than retaining 100 ms. A genuine upward L kick loses 490 ms before recontact above the old low and grants another 500 ms rather than 10 ms."
+        },
+        {
+          "severity": "minor",
+          "title": "Reset allowance is spent in the air and never renews at a new low",
+          "detail": "Fifteen legal airborne moves exhaust resets before contact; after descent, 490 ms grounded and a successful move, locking follows in 10 rather than 500 ms. A ledge descent retains resets 15, and a real downward T kick retains 13 rather than renewing the allowance to 0."
+        },
+        {
+          "severity": "minor",
+          "title": "Reachable partly hidden locks discard the piece and end play early",
+          "detail": "From the native I spawn, supports (2,1),(0,1),(3,1), three Left taps and CW reach grounded I r1 (1,-3). With next O independently open, Space ends play with only the three support cells rather than continuing with seven cells. lockPiece returns on its first negative-y mino before storing any of that I. Whole-hidden lock-out and blocked spawns pass."
+        }
+      ],
+      "summary": "Playable structured game with full previews; wrong JLSTZ vertical kicks, broad spin-scoring errors, wrong level multipliers and chained perfect-clear bonuses, and lock-clock and hidden-boundary errors"
     }
   ]
 }

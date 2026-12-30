@@ -2354,3 +2354,37 @@ browsers, logs and images were removed, and the shared preview tab was closed.
 All 154 prior ranking entries retain identical data. Registry, pricing and
 statistics remain unchanged. Reviewer quota recording and isolated project
 archival belong to the orchestrator.
+
+## Step 5 medium and xhigh — December 30, 2026
+
+The [independent review](step-5-medium-xhigh-review.md) scores medium **6.65**
+(5.0/5.5/9.0/9.0/8.5; one major, seven minor) and xhigh **6.55**
+(4.5/6.0/9.0/9.0/8.5; two major, five minor). Actual reviewer
+**GPT-6.1 Sol xhigh**, native session `01a2c8d6-82dd-7560-8a68-c46601fdcec1`,
+was verified from its own Codex turn_context. Both delivered games start and
+play, and all 12/15 unchanged own tests pass. Medium has broad missing scoring,
+a level-zero start, unrestricted hold, early landing locks, reset-clock/budget
+and partial-hidden errors, plus stretched next previews. Xhigh has 20 wrong
+JLSTZ kick lists, broad spin-scoring errors, new-level multiplication, chained-PC,
+reset-clock/budget and partial-hidden errors. Terminal gravity floors are explicit
+and unscored under the established calibration.
+
+```sh
+python3 .audit/run-step-5-medium-xhigh-audit.py --offline --engine-only
+```
+
+The [runner](run-step-5-medium-xhigh-audit.py),
+[engine probes](step-5-medium-xhigh-audit.mjs),
+[browser support](step-5-medium-xhigh-browser.cjs) and
+[evidence](step-5-medium-xhigh-evidence.json) record 534 Node checks per run,
+matching shared desktop/390×844 Chromium digests, all 28 states/48 kick lists,
+672 sampled and 236 constructed rotations, 100 live bags and independent
+scoring/lock/hidden probes. Four T candidates remain explicitly unconstructed.
+Actual falling is measured at every level 1–20; natural starts and first clears
+retain delivered levels. Shared screenshot timeouts are recorded, with installed
+Playwright/Chromium used for real keys/touch, clean page/assets and images.
+Twelve final PNGs were inspected; all 14 were hashed and deleted. All 27 delivered
+hashes excluding STATISTICS.md remain unchanged. Both temporary servers, random
+copies, browser contexts and shared tabs were removed. All 155 prior ranking
+entries and protected registry/pricing/statistics files are preserved. Reviewer
+quota recording, audit-record and isolated project archival remain parent work.
