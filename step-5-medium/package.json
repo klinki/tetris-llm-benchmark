@@ -1,0 +1,14 @@
+{
+  "name": "tetrisjs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc && node scripts/copy-assets.mjs",
+    "start": "node server.mjs",
+    "test": "npm run build && node tests/logic.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

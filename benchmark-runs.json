@@ -7011,6 +7011,35 @@
         "review": "Reviewed 2026-12-30 by the orchestrator (Claude Opus 5.6) from T3's session record: a file search in ~/.codex for AGENTS.md, which returned file names only, and one read of ~/.codex/AGENTS.md. OpenCode passes the user's global ~/.claude/CLAUDE.md, whose only content is the reference `@~/.codex/AGENTS.md`, and the model opened it to follow that reference. The file holds only generic upstream pull-request git rules; it names no benchmark, run or result. No other run's files or results were read. Imported with --allow-outside."
       },
       "web_root": "dist"
+    },
+    {
+      "id": "step-5-medium",
+      "label": "Step 5 (medium)",
+      "order": 1560,
+      "project_dir": "step-5-medium",
+      "harness": "t3_opencode",
+      "harness_label": "T3 Code / OpenCode",
+      "provider": "opencode-go",
+      "provider_label": "opencode-go",
+      "model": "step-5",
+      "session_id": "ses_d37349a3fffex4BmvO9p93oDui",
+      "t3_thread_id": "thread:project:3edf2d8c-1075-4ef5-9a2d-586479564bb1:63f1f767-e62b-46e5-b8cf-f99ea403adca",
+      "expected_cwd": "/Users/david/tetris-bench/runs/83e56fd56e1a/tetris",
+      "expected_cwd_basename": "tetris",
+      "reasoning_variant": "medium",
+      "web": "open",
+      "cutoff": {
+        "through_user_message": 1,
+        "exclude_inter_message_wait": true
+      },
+      "overhead": {
+        "kind": "unknown"
+      },
+      "spec": {
+        "sha256": "36e2097a78fe8b5646e6216338640831cff0a284cc823c4b1f658991c8d40294",
+        "commit": "69dc40479cd1f59c1b8dc8da5fe3139c531ee0cb",
+        "modified": false
+      }
     }
   ]
 }
